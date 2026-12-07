@@ -1,0 +1,84 @@
+[TEAMS] loaded 136 universities, 11 conferences (source=disc teams.csv)
+[TEAMS] loaded 136 universities, 11 conferences (source=disc teams.csv)
+[CUSTOM] no saved edits; generated 136 default rosters
+[DYN] loaded year 2026 stage 0 user Alabama
+[CFD] frame=60
+[ROSTER] ALA K in play: #92 Q. Taylor (roster slot K: #92 Q. Taylor ovr 92)
+[PBP] GAME START q=1 min auto=1 diff=1
+[CFD] frame=120
+[CFD] frame=180
+[CFD] frame=240
+[PBP] Q1 15:00 ALA 1st&10@OWN 35 | KICKOFF KICK RETURNED | ALA 0 - UTAH 0
+[CFD] frame=300
+[PBP] Q1 14:35 UTAH 1st&10@OWN 9 | GAIN OF 2 YDS | ALA 0 - UTAH 0
+[CFD] frame=360
+[CFD] frame=420
+[PBP] Q1 12:35 UTAH 2nd&8@OWN 11 | GAIN OF 26 YDS | ALA 0 - UTAH 0
+[CFD] frame=480
+[CFD] frame=540
+[PBP] Q1 11:46 UTAH 1st&10@OWN 38 | LOSS OF 3 YDS | ALA 0 - UTAH 0
+[CFD] frame=600
+[PBP] Q1 09:45 UTAH 2nd&13@OWN 35 | GAIN OF 10 YDS | ALA 0 - UTAH 0
+[CFD] frame=660
+[CFD] frame=720
+[PBP] Q1 07:43 UTAH 3rd&2@OWN 45 | GAIN OF 19 YDS | ALA 0 - UTAH 0
+[CFD] frame=780
+Screenshot saved to: test_out/pg1.png
+[CFD] frame=840
+[PBP] Q1 05:45 UTAH 1st&10@OPP 36 | GAIN OF 16 YDS | ALA 0 - UTAH 0
+[CFD] frame=900
+[PBP] Q1 04:01 UTAH 1st&10@OPP 20 | GAIN OF 8 YDS | ALA 0 - UTAH 0
+[PBP] Q1 02:36 UTAH 2nd&2@OPP 11 | LOSS OF 2 YDS | ALA 0 - UTAH 0
+[CFD] frame=960
+[CFD] frame=1020
+[CFD] frame=1080
+[CFD] frame=1140
+[PBP] Q2 15:00 UTAH 3rd&3@OPP 13 | GAIN OF 13 YDS | ALA 0 - UTAH 0
+[PBP] Q2 13:36 UTAH 1st&0@OPP 0 | LOSS OF 1 YDS | ALA 0 - UTAH 0
+[CFD] frame=1200
+[CFD] frame=1260
+[PBP] Q2 11:36 UTAH 2nd&1@OPP 1 | INCOMPLETE PASS | ALA 0 - UTAH 0
+[PBP] Q2 11:32 UTAH 3rd&1@OPP 1 | LOSS OF 1 YDS | ALA 0 - UTAH 0
+[CFD] frame=1320
+[PBP] Q2 09:58 UTAH 4th&2@OPP 2 | LOSS OF 5 YDS | ALA 0 - UTAH 0
+[CFD] frame=1380
+[PBP] Q2 09:14 ALA 1st&10@OWN 8 | GAIN OF 20 YDS | ALA 0 - UTAH 0
+[CFD] frame=1440
+[PBP] Q2 07:33 ALA 1st&10@OWN 27 | GAIN OF 6 YDS | ALA 0 - UTAH 0
+[CFD] frame=1500
+[CFD] frame=1560
+[PBP] Q2 05:42 ALA 2nd&4@OWN 33 | INCOMPLETE PASS | ALA 0 - UTAH 0
+[CFD] frame=1620
+[CFD] frame=1680
+[CFD] frame=1740
+[PBP] Q2 03:57 ALA 3rd&4@OWN 33 | GAIN OF 57 YDS | ALA 0 - UTAH 0
+[CFD] frame=1800
+[CFD] frame=1860
+[PBP] Q2 01:48 ALA 1st&10@OPP 10 | TOUCHDOWN ALA | ALA 6 - UTAH 0
+[CFD] frame=1920
+[CFD] frame=1980
+[PBP] Q2 01:48 ALA 1st&10@OPP 15 | XP GOOD | ALA 7 - UTAH 0
+[CFD] frame=2040
+[CFD] frame=2100
+[CFD] frame=2160
+[PBP] Q2 01:48 ALA 1st&10@OWN 35 | KICKOFF KICK RETURNED | ALA 7 - UTAH 0
+[CFD] frame=2220
+[CFD] frame=2280
+[PBP] Q2 00:55 UTAH 1st&10@OWN 11 | TURNOVER | ALA 7 - UTAH 0
+[CFD] frame=2340
+[CFD] frame=2400
+[CFD] frame=2460
+[PBP] Q3 15:00 ALA 1st&10@OPP 32 | GAIN OF 32 YDS | ALA 7 - UTAH 0
+[CFD] frame=2520
+[CFD] frame=2580
+[CFD] frame=2640
+[PBP] Q3 15:00 UTAH 1st&10@OWN 35 | KICKOFF KICK RETURNED | ALA 7 - UTAH 0
+[CFD] frame=2700
+[CFD] frame=2760
+[PBP] Q3 13:58 ALA 1st&10@OWN 12 | GAIN OF 14 YDS | ALA 7 - UTAH 0
+[CFD] frame=2820
+[PBP] Q3 12:30 ALA 1st&10@OWN 26 | LOSS OF 0 YDS | ALA 7 - UTAH 0
+[CFD] frame=2880
+[CFD] frame=2940
+[CFD] frame=3000
+TIMEOUT (emulated)

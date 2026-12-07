@@ -56,7 +56,18 @@ Known gaps / UNVERIFIED:
 - Realignment edits don't yet drive scheduling (Dynasty is Phase 6).
 - Roster list screen was not individually screenshot-captured (player editor was).
 
-## NOT implemented yet
-Dynasty, recruiting, Road to Glory, tournaments, saves.
+## Phase 6 (Dynasty) — status
+Implemented (`src/dynasty/`): NEW/CONTINUE dynasty (single save slot `ms0:/PSP/SAVEDATA/CFDDYN/DYNASTY.DAT`, autosaved every stage), team pick from the 136-school database, 14-week schedule (every school gets 12 games: round-robin/circulant conference games + non-conference fill, byes, home/away), play your game in the full 3D engine or sim it, sim week / sim to end of season, standings by conference, Top-25 rankings (rating from record, point diff, overall, prestige), league scores browser, schedule with results, roster view with class/overall/potential, conference championship games (conferences with 8+ teams), 12-team College Football Playoff (5 highest-rated conference champions + 7 at-large, seeds 1-4 get byes, R1/QF/SF/final) and ~28 bowl games (fictional names) for other bowl-eligible teams, season summary + history (champion, your record/result, titles), prestige updates, offseason with class progression (FR-SR, potential-driven), graduation, recruiting board (36 prospects, star-cost scholarship offers, commit odds tied to prestige) and AI recruiting classes, new season rollover (year 2025 start).
+Tested (headless PPSSPP logs/screenshots): new dynasty, schedule screen, simming single games, full-season sim (all 136 teams played exactly 12 games; CCGs, CFP bracket, 28 bowls, champion crowned), season summary hub, recruiting board with offers, finish recruiting -> 2026 season with progression, continue-from-save, and CPU-controlled (auto-play) user games run through the real 3D game engine with results recorded back into the dynasty (two consecutive games).
+Known gaps / UNVERIFIED:
+- Only one season + one offseason cycle was simulated end-to-end; multi-year balance (prestige/ovr drift, parity) is NOT tuned or verified. Results of simulated games are a simple rating+noise model, not play-by-play.
+- User-controlled (human) dynasty games were not hand-played in testing, only auto-play through the engine (same Phase 3 verification debt). The user team is always team 0 (home side labels) even in away games.
+- No injuries, coach carousel, transfer portal, awards/Heisman, draft, depth-chart/position changes, or in-season recruiting. Roster is 25 starters only; recruits replace graduating starters at the same position (best-effort).
+- Dynasty freezes conferences at creation (realignment edits during a dynasty are not supported); CFP/bowl pairings are rating-based, not conference-tied; CCG only for conferences with 8+ teams.
+- Single save slot (multi-slot saves are Phase 8). SELECT in the hub toggles CPU auto-play (dev/coach mode).
+- Not tested on real TrimUI hardware.
 
-## Next: Phase 6 — Dynasty mode (schedules from conferences, recruiting, progression, bowls/CFP, history); plus Phase 3/4/5 verification debt above
+## NOT implemented yet
+Road to Glory, tournaments, saves.
+
+## Next: Phase 7 — Road to Glory + Tournament modes; plus Phase 3-6 verification debt above

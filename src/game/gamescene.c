@@ -143,6 +143,11 @@ static void begin_game(void){
   for(int i=0;i<22;i++) if(g_P[i].role==R_K) printf("[ROSTER] %s K in play: #%d %s (roster slot K: #%d %s ovr %d)\n",g_team[g_P[i].team].abbr,g_P[i].number,g_P[i].nm,g_roster[g_team[g_P[i].team].u][24].num,g_roster[g_team[g_P[i].team].u][24].name,g_roster[g_team[g_P[i].team].u][24].ovr);
   printf("[PBP] GAME START q=%d min auto=%d diff=%d\n",QLENS[qlen_i],auto_mode,diff_lvl);
 }
+void gamescene_dynasty(int home,int away,int host,int qi,int diff,int autop){
+  u0=home; u1=away; auto_mode=autop; qlen_i=qi; diff_lvl=diff; kickopt=0; night_i=0; wx_i=0; gs=GS_OPTIONS; camInit=0; camMode=0; nlog=0; halfShown=0;
+  setup_teams(); stad_i=g_univ[host].stad; configure_stadium(); begin_game();
+}
+int gamescene_result(int *a,int *b){ if(gs==GS_FINAL){ *a=G.score[0]; *b=G.score[1]; return 1; } return 0; }
 static void options_update(const Pad *p){
   const int N=10;
   if(p->pressed&PSP_CTRL_DOWN){ optSel=(optSel+1)%N; audio_play(SFX_BLIP); } if(p->pressed&PSP_CTRL_UP){ optSel=(optSel+N-1)%N; audio_play(SFX_BLIP); }
