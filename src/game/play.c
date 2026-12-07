@@ -330,7 +330,7 @@ static void resolve_catch(void){
   /* pass interference chance */
   if(bestR>=0&&bestD>=0&&dd<0.9f&&R()<0.05f){ S.out=(Outcome){.kind=PO_PENALTY,.pen_team=S.def,.pen_yds=0,.pen_type=4,.pen_auto_first=1}; snprintf(S.out.desc,sizeof S.out.desc,"PASS INTERFERENCE, DEFENSE"); S.out.spotX=lx; S.resolved=1; S.dead=1; S.b.st=B_DEAD; return; }
   if(bestR>=0){
-    float air=sqrtf(sq(lx-S.b.fx)+sq(lz-S.b.fz)); float p=0.36f+A[bestR].hnd/100.f*0.60f-clampi((air-11.f)*0.010f,0,0.30f); if(bestD>=0&&dd<1.2f) p-=0.16f+(A[bestD].cov-70)*0.003f; if(dr>1.2f) p-=0.1f; if(p<0.06f)p=0.06f; if(p>0.97f)p=0.97f;
+    float air=sqrtf(sq(lx-S.b.fx)+sq(lz-S.b.fz)); float uAssist=(S.userDef&&!S.focusOnly&&bestD>=0&&bestD==S.userAct)?1.f:0.f; float p=0.36f+A[bestR].hnd/100.f*0.60f-uAssist*0.14f-clampi((air-11.f)*0.010f,0,0.30f); if(bestD>=0&&dd<1.2f) p-=0.16f+(A[bestD].cov-70)*0.003f; if(dr>1.2f) p-=0.1f; if(p<0.06f)p=0.06f; if(p>0.97f)p=0.97f;
     if(R()<p){ if(oob){ say("INCOMPLETE"); S.out=(Outcome){0}; S.out.kind=PO_INCOMPLETE; S.out.spotX=lx; S.resolved=1; S.dead=1; S.b.st=B_DEAD; return; }
       S.catcher=bestR; give_ball(bestR); S.out.is_pass=1; S.passResolved=1; S.b.st=B_HELD; say("COMPLETE"); player_set_clip(&g_P[bestR],A_CATCH); A[bestR].act=A_CATCH; A[bestR].actT=0.3f; if(S.userOff&&!S.focusOnly) S.userAct=bestR; return; }
     if(bestD>=0&&dd<2.4f&&R()<0.45f+A[bestD].hnd*0.003f){ S.intBy=bestD; give_ball(bestD); S.turned=1; S.b.st=B_HELD; printf("[EVT] INT\n"); say("INTERCEPTED!"); if(S.userDef&&!S.focusOnly) S.userAct=bestD; else if(S.userOff) { float bd=1e9f; for(int i=11;i<22;i++){ float d2=dist(i,bestD); (void)d2; } } return; }
@@ -489,7 +489,12 @@ extern int g_qa_fwd;
 static void user_move(int i,const Pad *pd,float dt,float maxf){
   float ix=pd->lx/127.f, iy=-pd->ly/127.f; float mag=sqrtf(ix*ix+iy*iy); if(mag>1) mag=1;
   float fx=g_fx,fz=g_fz,rx=-fz,rz=fx;
-  if(g_qa_fwd&&S.ballTeam==S.off){ float wx=(float)ballTeamDir(), wz=0.55f*sinf(S.t*2.2f+i); iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
+  if((g_qa_fwd&2)&&teamOf(i)==S.def){ /* QA: emulated human defender: cover nearest receiver, then chase ball/carrier */
+    float tx,tz; if(S.b.st==B_PASS){ tx=S.b.tx; tz=S.b.tz; } else if(S.carrier>=0&&S.carrier!=S.qb){ tx=g_P[S.carrier].x; tz=g_P[S.carrier].z; } else { float bd=1e9f; tx=g_P[S.qb].x; tz=g_P[S.qb].z; for(int k=0;k<11;k++){ if(A[k].job!=J_ROUTE) continue; float d2=sq(g_P[k].x-g_P[i].x)+sq(g_P[k].z-g_P[i].z); if(d2<bd){ bd=d2; tx=g_P[k].x; tz=g_P[k].z; } } }
+    float wx=tx-g_P[i].x, wz=tz-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=l>1.0f?1.f:0.f; }
+  else if((g_qa_fwd&4)&&teamOf(i)==S.off&&S.b.st==B_PASS&&i!=S.qb){ /* QA: emulated human receiver runs to the ball */
+    float wx=S.b.tx-g_P[i].x, wz=S.b.tz-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=l>0.6f?1.f:0.f; }
+  else if((g_qa_fwd&1)&&S.ballTeam==S.off){ float wx=(float)ballTeamDir(), wz=0.55f*sinf(S.t*2.2f+i); iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
   float dx=fx*iy+rx*ix, dz=fz*iy+rz*ix;
   if(mag>0.12f){ float l=sqrtf(dx*dx+dz*dz); dx/=l; dz/=l; float sf=maxf*(mag<0.4f?0.35f:mag<0.85f?0.7f:1.0f); steer(i,g_P[i].x+dx*5,g_P[i].z+dz*5,sf,dt); S.inx=dx; S.inz=dz; }
   else { brake(i,dt); S.inx=S.inz=0; }
@@ -508,9 +513,9 @@ static void carrier_actions(int i,const Pad *pd){
 static void tackle_check(void){
   int c=S.carrier; if(c<0||S.b.st!=B_HELD||S.resolved) return; int ct=teamOf(c); Player *cp=&g_P[c]; Act *ca=&A[c]; (void)cp;
   int cand[8],nc=0;
-  for(int i=0;i<22;i++){ if(teamOf(i)==ct||A[i].stun>0||A[i].eng>=0) continue; float r=1.35f+((A[i].act==A_DIVE&&A[i].actT>0)?0.9f:0); if(dist(i,c)<r&&nc<8) cand[nc++]=i; }
+  for(int i=0;i<22;i++){ if(teamOf(i)==ct||A[i].stun>0||A[i].eng>=0) continue; float r=1.35f+((S.userDef&&!S.focusOnly&&i==S.userAct)?0.45f:0)+((A[i].act==A_DIVE&&A[i].actT>0)?0.9f:0); if(dist(i,c)<r&&nc<8) cand[nc++]=i; }
   for(int k=0;k<nc;k++){ int d=cand[k]; Act *da=&A[d]; if(da->cd>0) continue; da->cd=0.3f;
-    float p=0.72f+(da->tac-ca->bt)*0.004f+0.12f*(nc-1); if(S.type==PT_RUN||S.type==PT_PASS){ float prog=S.dir*(g_P[c].x-S.los); p+=clampi((prog-6.f)*0.008f,0,0.12f); } float s=spd(c); p-=clampi((s-5.f)*0.015f,0,0.07f);
+    float p=0.72f+(da->tac-ca->bt)*0.004f+0.12f*(nc-1); if(S.userDef&&!S.focusOnly&&d==S.userAct) p+=0.10f; if(S.type==PT_RUN||S.type==PT_PASS){ float prog=S.dir*(g_P[c].x-S.los); p+=clampi((prog-6.f)*0.008f,0,0.12f); } float s=spd(c); p-=clampi((s-5.f)*0.015f,0,0.07f);
     if(ca->evadeT>0) p-=ca->evade; if(ca->hasRead==2&&ca->actT>0&&k==0) p-=0.30f; if(A[d].act==A_DIVE&&A[d].actT>0) p-=0.08f;
     if(c==S.qb&&S.type==PT_PASS&&!S.qbCrossed) p=0.85f+(da->tac-70)*0.003f;
     if(R()<p){ float fp=clampi(0.05f+(da->str-ca->bt)*0.0005f,0.015f,0.1f); if(c==S.qb&&!S.qbCrossed) fp=0.12f; if(R()<fp) fumble(c,d); else tackled(c,d); return; }
@@ -547,6 +552,9 @@ static void scrimmage_logic(const Pad *pd,float dt){
         user_move(S.qb,pd,dt,0.8f); qa->look=0;
         const unsigned btn[4]={PSP_CTRL_CROSS,PSP_CTRL_CIRCLE,PSP_CTRL_SQUARE,PSP_CTRL_TRIANGLE};
         if(!S.qbCrossed){ for(int k=0;k<4;k++) if((pd->pressed&btn[k])&&k<S.nelig){ throw_to(S.elig[k],0); break; }
+          if((g_qa_fwd&4)&&!S.passThrown&&S.t>=1.4f&&S.nelig>0){ /* QA: emulated human QB: reads after ~1.8s, finds the most open receiver 60% of the time, else a random button */
+            int pick=(int)(R()*S.nelig); if(pick>=S.nelig) pick=S.nelig-1; if(R()<0.6f){ float bo=-1; for(int e=0;e<S.nelig;e++){ int r=S.elig[e]; float op=1e9f; for(int k=11;k<22;k++){ float dd=sqrtf(sq(g_P[k].x-g_P[r].x)+sq(g_P[k].z-g_P[r].z)); if(dd<op) op=dd; } if(op>bo){ bo=op; pick=e; } } }
+            throw_to(S.elig[pick],0); }
           if(!S.passThrown&&(pd->pressed&PSP_CTRL_LTRIGGER)) throw_to(-1,1); }
         else carrier_actions(S.qb,pd);
       } else if(!S.qbCrossed){
