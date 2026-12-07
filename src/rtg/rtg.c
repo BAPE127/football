@@ -30,9 +30,10 @@ static const char *HSM[]={"Eagles","Tigers","Bulldogs","Panthers","Rams","Wildca
 static float urand(void){ R.rng^=R.rng<<13; R.rng^=R.rng>>17; R.rng^=R.rng<<5; return (R.rng&0xffffff)/16777216.f; }
 static int ri(int lo,int hi){ return lo+(int)(urand()*(hi-lo+1)); }
 static float gauss(void){ return (urand()+urand()+urand()-1.5f)*2.f; }
-#define RTGFILE "ms0:/PSP/SAVEDATA/CFDRTG/RTG.DAT"
+const char *save_path(const char *f); void save_mkdir(void);
+#define RTGFILE save_path("RTG.DAT")
 static int has_save(void){ FILE *f=fopen(RTGFILE,"rb"); if(!f) return 0; uint32_t h[2]={0}; int ok=fread(h,sizeof h,1,f)==1&&h[0]==0x43464752&&h[1]==1; fclose(f); return ok; }
-static int rsave(void){ sceIoMkdir("ms0:/PSP",0777); sceIoMkdir("ms0:/PSP/SAVEDATA",0777); sceIoMkdir("ms0:/PSP/SAVEDATA/CFDRTG",0777); FILE *f=fopen(RTGFILE,"wb"); if(!f) return 0; int ok=fwrite(&R,sizeof R,1,f)==1; fclose(f); printf("[RTG] saved (%s stage %d week %d)\n",R.name,R.stage,R.week); return ok; }
+static int rsave(void){ save_mkdir(); FILE *f=fopen(RTGFILE,"wb"); if(!f) return 0; int ok=fwrite(&R,sizeof R,1,f)==1; fclose(f); printf("[RTG] saved (%s stage %d week %d)\n",R.name,R.stage,R.week); return ok; }
 static int rload(void){ FILE *f=fopen(RTGFILE,"rb"); if(!f) return 0; static Rtg t; int ok=fread(&t,sizeof t,1,f)==1&&t.magic==0x43464752&&t.ver==1; fclose(f); if(ok) R=t; return ok; }
 
 enum { RS_START,RS_CREATE,RS_HUB,RS_TRAIN,RS_STATS,RS_OFFERS,RS_HIST,RS_PLAY,RS_RESULT,RS_END };

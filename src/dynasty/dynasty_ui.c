@@ -25,7 +25,7 @@ enum { H_PLAY,H_SIM,H_SEASON,H_SCHED,H_STAND,H_TOP,H_SCORES,H_ROSTER,H_HIST,H_SE
 typedef struct { const char *l; int id; } HItem; static HItem hub[16]; static int nhub;
 static void build_hub(void){
   nhub=0; int o,h,p; int ug=(D.stage<=18)&&dyn_user_game(&o,&h,&p);
-  if(D.stage<=18){ hub[nhub++]=(HItem){ug?"PLAY GAME (3D)":"BYE WEEK - ADVANCE",H_PLAY}; if(ug) hub[nhub++]=(HItem){"SIM THIS GAME",H_SIM}; hub[nhub++]=(HItem){"SIM TO END OF SEASON",H_SEASON}; }
+  if(D.stage<=18){ hub[nhub++]=(HItem){ug?"PLAY GAME (3D)":"BYE WEEK - ADVANCE",H_PLAY}; hub[nhub++]=(HItem){ug?"SIM THIS GAME":"SIM THIS WEEK",H_SIM}; hub[nhub++]=(HItem){"SIM TO END OF SEASON",H_SEASON}; }
   else if(D.stage==19) hub[nhub++]=(HItem){"GO TO RECRUITING",H_REC};
   else { hub[nhub++]=(HItem){"RECRUITING BOARD",H_RECV}; hub[nhub++]=(HItem){"FINISH RECRUITING > NEW SEASON",H_FIN}; }
   hub[nhub++]=(HItem){"SCHEDULE",H_SCHED}; hub[nhub++]=(HItem){"STANDINGS",H_STAND}; hub[nhub++]=(HItem){"TOP 25 RANKINGS",H_TOP}; hub[nhub++]=(HItem){"SCORES",H_SCORES};

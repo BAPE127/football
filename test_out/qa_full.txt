@@ -1,0 +1,19 @@
+PASS  boot: ISO boots to menu, teams read from disc
+PASS  perf: 30 fps virtual, no frames over 2 vblanks
+PASS  save: custom data written
+PASS  save: custom data reloads after reboot
+PASS  slots: switching slot reloads data
+PASS  slots: active slot persists across boot
+PASS  dynasty: new dynasty created
+FAIL  dynasty: every school plays 12 games   (expected /games/team min=12 max=12/ in qa_dyn.log)
+PASS  dynasty: national champion crowned
+PASS  dynasty: continue + recruiting + new season
+PASS  rtg: player created
+PASS  rtg: HS season -> college offers -> commit
+PASS  rtg: full career to draft result
+PASS  tournament: bracket built
+PASS  tournament: sim to champion
+PASS  exhibition: CPU game reaches FINAL
+PASS  exhibition: late frames
+PASS  dynasty: game played in 3D engine and recorded
+---- 17 passed, 1 failed

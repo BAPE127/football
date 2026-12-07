@@ -1,0 +1,551 @@
+[TEAMS] loaded 136 universities, 11 conferences (source=disc teams.csv)
+[TEAMS] loaded 136 universities, 11 conferences (source=disc teams.csv)
+[CUSTOM] no saved edits; generated 136 default rosters
+[CFD] frame=60
+[CFD] frame=120
+[CFD] frame=180
+[ROSTER] OSU K in play: #91 H. Bailey (roster slot K: #91 H. Bailey ovr 99)
+[PBP] GAME START q=1 min auto=1 diff=1
+[CFD] frame=240
+[CFD] frame=300
+[CFD] frame=360
+[PBP] Q1 15:00 OSU 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 0 - MICH 0
+[CFD] frame=420
+[CFD] frame=480
+[PBP] Q1 14:11 MICH 1st&10@OWN 9 | GAIN OF 5 YDS | OSU 0 - MICH 0
+[CFD] frame=540
+[PBP] Q1 12:16 MICH 2nd&5@OWN 15 | GAIN OF 21 YDS | OSU 0 - MICH 0
+[PERF] 600 frames in 20.20 s virtual = 29.7 fps | frames>2 vblanks=8 max=3 | tris avg=5762 max=8524
+[CFD] frame=600
+[PBP] Q1 10:42 MICH 1st&10@OWN 35 | INCOMPLETE PASS | OSU 0 - MICH 0
+[CFD] frame=660
+[CFD] frame=720
+[CFD] frame=780
+[PBP] Q1 09:09 MICH 2nd&10@OWN 35 | GAIN OF 30 YDS | OSU 0 - MICH 0
+[CFD] frame=840
+[PBP] Q1 07:40 MICH 1st&10@OPP 35 | LOSS OF 0 YDS | OSU 0 - MICH 0
+[CFD] frame=900
+[PBP] Q1 05:49 MICH 2nd&10@OPP 35 | INCOMPLETE PASS | OSU 0 - MICH 0
+[CFD] frame=960
+[CFD] frame=1020
+[PBP] Q1 05:03 MICH 3rd&10@OPP 35 | INCOMPLETE PASS | OSU 0 - MICH 0
+[CFD] frame=1080
+[CFD] frame=1140
+[PBP] Q1 05:03 MICH 4th&10@OPP 35 | FIELD GOAL GOOD | OSU 0 - MICH 3
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8524
+[CFD] frame=1200
+[CFD] frame=1260
+[CFD] frame=1320
+[PBP] Q1 05:03 MICH 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 0 - MICH 3
+[CFD] frame=1380
+[CFD] frame=1440
+[PBP] Q1 04:21 OSU 1st&10@OWN 11 | GAIN OF 19 YDS | OSU 0 - MICH 3
+[PBP] Q1 02:52 OSU 1st&10@OWN 30 | LOSS OF 0 YDS | OSU 0 - MICH 3
+[CFD] frame=1500
+[CFD] frame=1560
+[CFD] frame=1620
+[CFD] frame=1680
+[PBP] Q1 00:04 OSU 2nd&10@OWN 30 | GAIN OF 49 YDS | OSU 0 - MICH 3
+[CFD] frame=1740
+[PBP] Q2 14:18 OSU 1st&10@OPP 21 | TOUCHDOWN OSU | OSU 6 - MICH 3
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8524
+[CFD] frame=1800
+[PBP] Q2 14:18 OSU 1st&10@OPP 15 | XP GOOD | OSU 7 - MICH 3
+[CFD] frame=1860
+[CFD] frame=1920
+[CFD] frame=1980
+[CFD] frame=2040
+[PBP] Q2 14:18 OSU 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 7 - MICH 3
+[CFD] frame=2100
+[CFD] frame=2160
+[PBP] Q2 13:23 MICH 1st&10@OWN 11 | GAIN OF 8 YDS | OSU 7 - MICH 3
+[CFD] frame=2220
+[PBP] Q2 11:36 MICH 2nd&2@OWN 19 | INCOMPLETE PASS | OSU 7 - MICH 3
+[CFD] frame=2280
+[CFD] frame=2340
+[PBP] Q2 10:26 MICH 3rd&2@OWN 19 | GAIN OF 16 YDS | OSU 7 - MICH 3
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8524
+[CFD] frame=2400
+[CFD] frame=2460
+[PBP] Q2 08:25 MICH 1st&10@OWN 35 | GAIN OF 25 YDS | OSU 7 - MICH 3
+[CFD] frame=2520
+[PBP] Q2 06:45 MICH 1st&10@OPP 40 | GAIN OF 3 YDS | OSU 7 - MICH 3
+[CFD] frame=2580
+[PBP] Q2 04:57 MICH 2nd&7@OPP 37 | INCOMPLETE PASS | OSU 7 - MICH 3
+[CFD] frame=2640
+[CFD] frame=2700
+[PBP] Q2 04:06 MICH 3rd&7@OPP 37 | GAIN OF 5 YDS | OSU 7 - MICH 3
+[CFD] frame=2760
+[CFD] frame=2820
+[CFD] frame=2880
+[PBP] Q2 01:20 MICH 4th&2@OPP 32 | TOUCHDOWN MICH | OSU 7 - MICH 9
+[CFD] frame=2940
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8524
+[CFD] frame=3000
+[PBP] Q2 01:20 MICH 4th&2@OPP 15 | XP GOOD | OSU 7 - MICH 10
+[CFD] frame=3060
+[CFD] frame=3120
+[CFD] frame=3180
+[PBP] Q2 01:20 MICH 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 7 - MICH 10
+[PBP] Q2 01:20 OSU 1st&10@OWN 10 | PENALTY: OFFSIDE, DEFENSE | OSU 7 - MICH 10
+[CFD] frame=3240
+[CFD] frame=3300
+[PBP] Q2 00:26 OSU 1st&5@OWN 15 | GAIN OF 26 YDS | OSU 7 - MICH 10
+[CFD] frame=3360
+[CFD] frame=3420
+[CFD] frame=3480
+[CFD] frame=3540
+[PBP] Q3 15:00 MICH 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 7 - MICH 10
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8514 max=8524
+[CFD] frame=3600
+[PBP] Q3 14:06 OSU 1st&10@OWN 8 | GAIN OF 7 YDS | OSU 7 - MICH 10
+[CFD] frame=3660
+[CFD] frame=3720
+[PBP] Q3 12:18 OSU 2nd&3@OWN 15 | GAIN OF 2 YDS | OSU 7 - MICH 10
+[CFD] frame=3780
+[CFD] frame=3840
+[PBP] Q3 10:15 OSU 3rd&1@OWN 17 | GAIN OF 19 YDS | OSU 7 - MICH 10
+[PBP] Q3 08:46 OSU 1st&10@OWN 37 | GAIN OF 0 YDS | OSU 7 - MICH 10
+[CFD] frame=3900
+[CFD] frame=3960
+[CFD] frame=4020
+[PBP] Q3 06:14 OSU 2nd&10@OWN 37 | GAIN OF 45 YDS | OSU 7 - MICH 10
+[CFD] frame=4080
+[PBP] Q3 04:29 OSU 1st&10@OPP 18 | INCOMPLETE PASS | OSU 7 - MICH 10
+[CFD] frame=4140
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8517 max=8524
+[CFD] frame=4200
+[PBP] Q3 03:30 OSU 2nd&10@OPP 18 | GAIN OF 15 YDS | OSU 7 - MICH 10
+[CFD] frame=4260
+[CFD] frame=4320
+[PBP] Q3 01:41 OSU 1st&2@OPP 2 | LOSS OF 4 YDS | OSU 7 - MICH 10
+[CFD] frame=4380
+[PBP] Q3 00:00 OSU 2nd&6@OPP 6 | TOUCHDOWN OSU | OSU 13 - MICH 10
+[CFD] frame=4440
+[CFD] frame=4500
+[PBP] Q4 15:00 OSU 2nd&6@OPP 15 | XP GOOD | OSU 14 - MICH 10
+[CFD] frame=4560
+[CFD] frame=4620
+[CFD] frame=4680
+[PBP] Q4 15:00 OSU 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 14 - MICH 10
+[CFD] frame=4740
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8515 max=8524
+[CFD] frame=4800
+[PBP] Q4 13:54 MICH 1st&10@OWN 10 | GAIN OF 4 YDS | OSU 14 - MICH 10
+[CFD] frame=4860
+[CFD] frame=4920
+[PBP] Q4 11:56 MICH 2nd&6@OWN 14 | GAIN OF 16 YDS | OSU 14 - MICH 10
+[CFD] frame=4980
+[CFD] frame=5040
+[PBP] Q4 09:47 MICH 1st&10@OWN 30 | LOSS OF 2 YDS | OSU 14 - MICH 10
+[CFD] frame=5100
+[CFD] frame=5160
+[PBP] Q4 07:28 MICH 2nd&12@OWN 27 | GAIN OF 16 YDS | OSU 14 - MICH 10
+[CFD] frame=5220
+[PBP] Q4 05:58 MICH 1st&10@OWN 43 | GAIN OF 0 YDS | OSU 14 - MICH 10
+[CFD] frame=5280
+[CFD] frame=5340
+[PBP] Q4 04:06 MICH 2nd&10@OWN 43 | INCOMPLETE PASS | OSU 14 - MICH 10
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8524
+[CFD] frame=5400
+[CFD] frame=5460
+[CFD] frame=5520
+[PBP] Q4 02:27 MICH 3rd&10@OWN 43 | GAIN OF 45 YDS | OSU 14 - MICH 10
+[CFD] frame=5580
+[PBP] Q4 00:30 MICH 1st&10@OPP 11 | TOUCHDOWN MICH | OSU 14 - MICH 16
+[CFD] frame=5640
+[CFD] frame=5700
+[PBP] Q4 00:30 MICH 1st&10@OPP 15 | XP GOOD | OSU 14 - MICH 17
+[CFD] frame=5760
+[CFD] frame=5820
+[CFD] frame=5880
+[PBP] Q4 00:30 MICH 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 14 - MICH 17
+[CFD] frame=5940
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8515 max=8524
+[CFD] frame=6000
+[CFD] frame=6060
+[PBP] Q4 00:00 OSU 1st&10@OWN 7 | GAIN OF 25 YDS | OSU 14 - MICH 17
+[STATS] FINAL OSU 14 - MICH 17 OT=0 | pass 20/27 (367 yds, 2 TD, 7 inc) int 0 sack 0 | rush 11 (88 yds, 2 TD) fum 0 | punts 0 fg 1/1 pen 1
+[CFD] frame=6120
+[CFD] frame=6180
+[CFD] frame=6240
+[CFD] frame=6300
+[CFD] frame=6360
+[CFD] frame=6420
+[CFD] frame=6480
+[CFD] frame=6540
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8524
+[CFD] frame=6600
+[CFD] frame=6660
+[CFD] frame=6720
+[CFD] frame=6780
+[CFD] frame=6840
+[CFD] frame=6900
+[CFD] frame=6960
+[CFD] frame=7020
+[CFD] frame=7080
+[CFD] frame=7140
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=7200
+[CFD] frame=7260
+[CFD] frame=7320
+[CFD] frame=7380
+[CFD] frame=7440
+[CFD] frame=7500
+[CFD] frame=7560
+[CFD] frame=7620
+[CFD] frame=7680
+[CFD] frame=7740
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=7800
+[CFD] frame=7860
+[CFD] frame=7920
+[CFD] frame=7980
+[CFD] frame=8040
+[CFD] frame=8100
+[CFD] frame=8160
+[CFD] frame=8220
+[CFD] frame=8280
+[CFD] frame=8340
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=8400
+[CFD] frame=8460
+[CFD] frame=8520
+[CFD] frame=8580
+[CFD] frame=8640
+[CFD] frame=8700
+[CFD] frame=8760
+[CFD] frame=8820
+[CFD] frame=8880
+[CFD] frame=8940
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=9000
+[CFD] frame=9060
+[CFD] frame=9120
+[CFD] frame=9180
+[CFD] frame=9240
+[CFD] frame=9300
+[CFD] frame=9360
+[CFD] frame=9420
+[CFD] frame=9480
+[CFD] frame=9540
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=9600
+[CFD] frame=9660
+[CFD] frame=9720
+[CFD] frame=9780
+[CFD] frame=9840
+[CFD] frame=9900
+[CFD] frame=9960
+[CFD] frame=10020
+[CFD] frame=10080
+[CFD] frame=10140
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=10200
+[CFD] frame=10260
+[CFD] frame=10320
+[CFD] frame=10380
+[CFD] frame=10440
+[CFD] frame=10500
+[CFD] frame=10560
+[CFD] frame=10620
+[CFD] frame=10680
+[CFD] frame=10740
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=10800
+[CFD] frame=10860
+[CFD] frame=10920
+[CFD] frame=10980
+[CFD] frame=11040
+[CFD] frame=11100
+[CFD] frame=11160
+[CFD] frame=11220
+[CFD] frame=11280
+[CFD] frame=11340
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=11400
+[CFD] frame=11460
+[CFD] frame=11520
+[CFD] frame=11580
+[CFD] frame=11640
+[CFD] frame=11700
+[CFD] frame=11760
+[CFD] frame=11820
+[CFD] frame=11880
+[CFD] frame=11940
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=12000
+[CFD] frame=12060
+[CFD] frame=12120
+[CFD] frame=12180
+[CFD] frame=12240
+[CFD] frame=12300
+[CFD] frame=12360
+[CFD] frame=12420
+[CFD] frame=12480
+[CFD] frame=12540
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=12600
+[CFD] frame=12660
+[CFD] frame=12720
+[CFD] frame=12780
+[CFD] frame=12840
+[CFD] frame=12900
+[CFD] frame=12960
+[CFD] frame=13020
+[CFD] frame=13080
+[CFD] frame=13140
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=13200
+[CFD] frame=13260
+[CFD] frame=13320
+[CFD] frame=13380
+[CFD] frame=13440
+[CFD] frame=13500
+[CFD] frame=13560
+[CFD] frame=13620
+[CFD] frame=13680
+[CFD] frame=13740
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=13800
+[CFD] frame=13860
+[CFD] frame=13920
+[CFD] frame=13980
+[CFD] frame=14040
+[CFD] frame=14100
+[CFD] frame=14160
+[CFD] frame=14220
+[CFD] frame=14280
+[CFD] frame=14340
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=14400
+[CFD] frame=14460
+[CFD] frame=14520
+[CFD] frame=14580
+[CFD] frame=14640
+[CFD] frame=14700
+[CFD] frame=14760
+[CFD] frame=14820
+[CFD] frame=14880
+[CFD] frame=14940
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=15000
+[CFD] frame=15060
+[CFD] frame=15120
+[CFD] frame=15180
+[CFD] frame=15240
+[CFD] frame=15300
+[CFD] frame=15360
+[CFD] frame=15420
+[CFD] frame=15480
+[CFD] frame=15540
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=15600
+[CFD] frame=15660
+[CFD] frame=15720
+[CFD] frame=15780
+[CFD] frame=15840
+[CFD] frame=15900
+[CFD] frame=15960
+[CFD] frame=16020
+[CFD] frame=16080
+[CFD] frame=16140
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=16200
+[CFD] frame=16260
+[CFD] frame=16320
+[CFD] frame=16380
+[CFD] frame=16440
+[CFD] frame=16500
+[CFD] frame=16560
+[CFD] frame=16620
+[CFD] frame=16680
+[CFD] frame=16740
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=16800
+[CFD] frame=16860
+[CFD] frame=16920
+[CFD] frame=16980
+[CFD] frame=17040
+[CFD] frame=17100
+[CFD] frame=17160
+[CFD] frame=17220
+[CFD] frame=17280
+[CFD] frame=17340
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=17400
+[CFD] frame=17460
+[CFD] frame=17520
+[CFD] frame=17580
+[CFD] frame=17640
+[CFD] frame=17700
+[CFD] frame=17760
+[CFD] frame=17820
+[CFD] frame=17880
+[CFD] frame=17940
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=18000
+[CFD] frame=18060
+[CFD] frame=18120
+[CFD] frame=18180
+[CFD] frame=18240
+[CFD] frame=18300
+[CFD] frame=18360
+[CFD] frame=18420
+[CFD] frame=18480
+[CFD] frame=18540
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=18600
+[CFD] frame=18660
+[CFD] frame=18720
+[CFD] frame=18780
+[CFD] frame=18840
+[CFD] frame=18900
+[CFD] frame=18960
+[CFD] frame=19020
+[CFD] frame=19080
+[CFD] frame=19140
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=19200
+[CFD] frame=19260
+[CFD] frame=19320
+[CFD] frame=19380
+[CFD] frame=19440
+[CFD] frame=19500
+[CFD] frame=19560
+[CFD] frame=19620
+[CFD] frame=19680
+[CFD] frame=19740
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=19800
+[CFD] frame=19860
+[CFD] frame=19920
+[CFD] frame=19980
+[CFD] frame=20040
+[CFD] frame=20100
+[CFD] frame=20160
+[CFD] frame=20220
+[CFD] frame=20280
+[CFD] frame=20340
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=20400
+[CFD] frame=20460
+[CFD] frame=20520
+[CFD] frame=20580
+[CFD] frame=20640
+[CFD] frame=20700
+[CFD] frame=20760
+[CFD] frame=20820
+[CFD] frame=20880
+[CFD] frame=20940
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=21000
+[CFD] frame=21060
+[CFD] frame=21120
+[CFD] frame=21180
+[CFD] frame=21240
+[CFD] frame=21300
+[CFD] frame=21360
+[CFD] frame=21420
+[CFD] frame=21480
+[CFD] frame=21540
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=21600
+[CFD] frame=21660
+[CFD] frame=21720
+[CFD] frame=21780
+[CFD] frame=21840
+[CFD] frame=21900
+[CFD] frame=21960
+[CFD] frame=22020
+[CFD] frame=22080
+[CFD] frame=22140
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=22200
+[CFD] frame=22260
+[CFD] frame=22320
+[CFD] frame=22380
+[CFD] frame=22440
+[CFD] frame=22500
+[CFD] frame=22560
+[CFD] frame=22620
+[CFD] frame=22680
+[CFD] frame=22740
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=22800
+[CFD] frame=22860
+[CFD] frame=22920
+[CFD] frame=22980
+[CFD] frame=23040
+[CFD] frame=23100
+[CFD] frame=23160
+[CFD] frame=23220
+[CFD] frame=23280
+[CFD] frame=23340
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=23400
+[CFD] frame=23460
+[CFD] frame=23520
+[CFD] frame=23580
+[CFD] frame=23640
+[CFD] frame=23700
+[CFD] frame=23760
+[CFD] frame=23820
+[CFD] frame=23880
+[CFD] frame=23940
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=24000
+[CFD] frame=24060
+[CFD] frame=24120
+[CFD] frame=24180
+[CFD] frame=24240
+[CFD] frame=24300
+[CFD] frame=24360
+[CFD] frame=24420
+[CFD] frame=24480
+[CFD] frame=24540
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=24600
+[CFD] frame=24660
+[CFD] frame=24720
+[CFD] frame=24780
+[CFD] frame=24840
+[CFD] frame=24900
+[CFD] frame=24960
+[CFD] frame=25020
+[CFD] frame=25080
+[CFD] frame=25140
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=25200
+[CFD] frame=25260
+[CFD] frame=25320
+[CFD] frame=25380
+[CFD] frame=25440
+[CFD] frame=25500
+[CFD] frame=25560
+[CFD] frame=25620
+[CFD] frame=25680
+[CFD] frame=25740
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=25800
+[CFD] frame=25860
+[CFD] frame=25920
+[CFD] frame=25980
+[CFD] frame=26040
+[CFD] frame=26100
+[CFD] frame=26160
+[CFD] frame=26220
+[CFD] frame=26280
+[CFD] frame=26340
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8516
+[CFD] frame=26400
+[CFD] frame=26460
+[CFD] frame=26520
+[CFD] frame=26580
+[CFD] frame=26640
+[CFD] frame=26700
+[CFD] frame=26760
+[CFD] frame=26820
+[CFD] frame=26880
+[CFD] frame=26940
+TIMEOUT (emulated)

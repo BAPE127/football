@@ -24,12 +24,12 @@ void roster_gen(int u){
 int roster_slot(Role r,int nth){ int n=0,last=0; for(int k=0;k<NSLOT;k++) if(SLOT_ROLE[k]==r){ last=k; if(n==nth) return k; n++; } return last; }
 int univ_add(const Univ *t){ if(g_nuniv>=MAX_UNIV) return -1; int i=g_nuniv++; g_univ[i]=*t; roster_gen(i); memset(g_uni[i],0,sizeof g_uni[i]); return i; }
 
-#define SAVEDIR "ms0:/PSP/SAVEDATA/CFDCUSTOM"
-#define SAVEFILE SAVEDIR "/CUSTOM.DAT"
+const char *save_path(const char *f); void save_mkdir(void);
+#define SAVEFILE save_path("CUSTOM.DAT")
 #define MAGIC 0x43464435u
 #define VER 1
 int custom_save(void){
-  sceIoMkdir("ms0:/PSP",0777); sceIoMkdir("ms0:/PSP/SAVEDATA",0777); sceIoMkdir(SAVEDIR,0777);
+  save_mkdir();
   FILE *f=fopen(SAVEFILE,"wb"); if(!f){ printf("[CUSTOM] save FAILED\n"); return 0; }
   uint32_t h[4]={MAGIC,VER,(uint32_t)g_nuniv,(uint32_t)g_nconf}; fwrite(h,sizeof h,1,f);
   fwrite(g_conf,sizeof g_conf,1,f); fwrite(g_univ,sizeof(Univ),g_nuniv,f); fwrite(g_roster,sizeof(RPlayer)*NSLOT,g_nuniv,f); fwrite(g_uni,sizeof(UniOvr)*2,g_nuniv,f);

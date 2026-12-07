@@ -17,9 +17,10 @@ static Tn T;
 enum { TS_START,TS_SETUP,TS_PICK,TS_BRACKET,TS_PLAY,TS_RESULT };
 static int ts,sel,view,hasSave,sizeI=1,fieldI=0,userU; static char msg[64]; static int msgT; static char res[2][96]; static int pendM;
 static const int SIZES[3]={8,16,32}; static const int QL[]={1,2,3,5,7,10};
-#define TFILE "ms0:/PSP/SAVEDATA/CFDTOURN/TOURN.DAT"
+const char *save_path(const char *f); void save_mkdir(void);
+#define TFILE save_path("TOURN.DAT")
 static int has_save(void){ FILE *f=fopen(TFILE,"rb"); if(!f) return 0; uint32_t h[2]={0}; int ok=fread(h,sizeof h,1,f)==1&&h[0]==0x43464754&&h[1]==1; fclose(f); return ok; }
-static int tsave(void){ sceIoMkdir("ms0:/PSP",0777); sceIoMkdir("ms0:/PSP/SAVEDATA",0777); sceIoMkdir("ms0:/PSP/SAVEDATA/CFDTOURN",0777); FILE *f=fopen(TFILE,"wb"); if(!f) return 0; int ok=fwrite(&T,sizeof T,1,f)==1; fclose(f); return ok; }
+static int tsave(void){ save_mkdir(); FILE *f=fopen(TFILE,"wb"); if(!f) return 0; int ok=fwrite(&T,sizeof T,1,f)==1; fclose(f); return ok; }
 static int tload(void){ FILE *f=fopen(TFILE,"rb"); if(!f) return 0; static Tn t; int ok=fread(&t,sizeof t,1,f)==1&&t.magic==0x43464754&&t.ver==1; fclose(f); if(ok) T=t; return ok; }
 static float urand(void){ T.rng^=T.rng<<13; T.rng^=T.rng>>17; T.rng^=T.rng<<5; return (T.rng&0xffffff)/16777216.f; }
 static int ri(int lo,int hi){ return lo+(int)(urand()*(hi-lo+1)); }

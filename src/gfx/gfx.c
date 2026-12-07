@@ -49,10 +49,11 @@ void gfx_begin(void){
   sceGumMatrixMode(GU_MODEL); sceGumLoadIdentity();
 }
 void gfx_end(void){
+  static unsigned lastV;
   sceGuFinish(); sceGuSync(0,0);
-  /* 30 fps lock: present on every 2nd vblank */
-  sceDisplayWaitVblankStart(); sceDisplayWaitVblankStart();
-  sceGuSwapBuffers();
+  /* hard 30 fps cap (game logic assumes dt=1/30): present no sooner than 2 vblanks after the previous frame */
+  while((unsigned)(sceDisplayGetVcount()-lastV)<2) sceDisplayWaitVblankStart();
+  sceGuSwapBuffers(); lastV=sceDisplayGetVcount();
 }
 void gfx_rect_grad(float x,float y,float w,float h,uint32_t top,uint32_t bot){
   VC *v = sceGuGetMemory(4*sizeof(VC));

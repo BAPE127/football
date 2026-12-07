@@ -22,7 +22,7 @@ int dyn_rank(int out[],int n){ static int idx[MAX_UNIV]; for(int i=0;i<D.nuniv;i
 /* ---------- schedule ---------- */
 typedef struct { int16_t a,b; } MU;
 static int is_indep(int c){ return !strcmp(D.confname[c],"INDEPENDENT"); }
-static void build_schedule(void){
+static void build_schedule_once(void){
   static MU mu[3000]; int n=0; static int gc[MAX_UNIV]; memset(gc,0,sizeof gc);
   for(int u=0;u<D.nuniv;u++) for(int w=0;w<NWK;w++) D.sch[u][w]=(SG){-1,0,0,0,0};
   for(int c=0;c<D.nconf;c++){ int m[MAX_UNIV],k=0; for(int u=0;u<D.nuniv;u++) if(D.conf[u]==c) m[k++]=u; if(k<2||is_indep(c)) continue;
@@ -44,6 +44,8 @@ static void build_schedule(void){
     for(int i=0;i<nf;i++){ int a=fr[i]; if(D.sch[a][w].opp>=0) continue; for(int j=i+1;j<nf;j++){ int b=fr[j]; if(D.sch[b][w].opp>=0) continue; int dup=0; for(int k=0;k<NWK;k++) if(D.sch[a][k].opp==b) dup=1; if(dup) continue;
         int ga=0,gb=0; for(int k=0;k<NWK;k++){ if(D.sch[a][k].opp>=0) ga++; if(D.sch[b][k].opp>=0) gb++; } if(ga>=12||gb>=12) continue; int h=ri(0,1); D.sch[a][w]=(SG){b,h,0,0,0}; D.sch[b][w]=(SG){a,!h,0,0,0}; break; } } }
 }
+static int min_games(void){ int mn=99; for(int u=0;u<D.nuniv;u++){ int g=0; for(int k=0;k<NWK;k++) if(D.sch[u][k].opp>=0) g++; if(g<mn) mn=g; } return mn; }
+static void build_schedule(void){ for(int a=0;a<40;a++){ build_schedule_once(); if(min_games()>=12) break; } }
 static void reset_records(void){ memset(D.w,0,sizeof D.w); memset(D.l,0,sizeof D.l); memset(D.cw,0,sizeof D.cw); memset(D.cl,0,sizeof D.cl); memset(D.pf,0,sizeof D.pf); memset(D.pa,0,sizeof D.pa); D.nps=0; for(int c=0;c<MAX_CONF;c++) D.champ[c]=-1; for(int i=0;i<12;i++) D.cfp[i]=-1; }
 void dyn_new(int user,int year){
   memset(&D,0,sizeof D); D.magic=0x43464459; D.ver=1; D.year=year; D.user=user; D.qlen_i=2; D.diff=1; D.rng=0x9e3779b9u^(uint32_t)(user*7919+g_frame*31); if(!D.rng) D.rng=1;
@@ -179,10 +181,10 @@ void dyn_finish_recruiting(void){
 }
 
 /* ---------- persistence ---------- */
-#define DYNDIR "ms0:/PSP/SAVEDATA/CFDDYN"
-#define DYNFILE DYNDIR "/DYNASTY.DAT"
+const char *save_path(const char *f); void save_mkdir(void);
+#define DYNFILE save_path("DYNASTY.DAT")
 int dyn_exists(void){ FILE *f=fopen(DYNFILE,"rb"); if(!f) return 0; uint32_t h[2]={0,0}; int ok=fread(h,sizeof h,1,f)==1&&h[0]==0x43464459&&h[1]==1; fclose(f); return ok; }
-int dyn_save(void){ sceIoMkdir("ms0:/PSP",0777); sceIoMkdir("ms0:/PSP/SAVEDATA",0777); sceIoMkdir(DYNDIR,0777);
+int dyn_save(void){ save_mkdir();
   if(dyn_active) memcpy(D.ros,g_roster,sizeof D.ros);
   FILE *f=fopen(DYNFILE,"wb"); if(!f){ printf("[DYN] save FAILED\n"); return 0; } size_t n=fwrite(&D,sizeof D,1,f); fclose(f); printf("[DYN] saved year %d stage %d (%u bytes)\n",D.year,D.stage,(unsigned)sizeof D); return n==1; }
 int dyn_load(void){ FILE *f=fopen(DYNFILE,"rb"); if(!f) return 0; static Dyn t; size_t n=fread(&t,sizeof t,1,f); fclose(f); if(n!=1||t.magic!=0x43464459||t.ver!=1) return 0; D=t; printf("[DYN] loaded year %d stage %d user %s\n",D.year,D.stage,g_univ[D.user<g_nuniv?D.user:0].name); return 1; }

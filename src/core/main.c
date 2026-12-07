@@ -2,7 +2,9 @@
 #include <pspctrl.h>
 #include <psptypes.h>
 #include <stdio.h>
+#include <pspdisplay.h>
 #include "cfd.h"
+#include "../gfx/gfx3d.h"
 
 PSP_MODULE_INFO("CFDYNASTY", 0, 1, 0);
 PSP_MAIN_THREAD_ATTR(PSP_THREAD_ATTR_USER | PSP_THREAD_ATTR_VFPU);
@@ -31,10 +33,15 @@ int main(void){
   game_init();
   Pad pad;
   while(g_running){
+    static unsigned lastV, nfr, late, maxd, maxTris; static unsigned long long t0; static unsigned long long sumTris;
+    unsigned v0=sceDisplayGetVcount();
     input_poll(&pad);
     game_update(&pad);
-    gfx_begin(); game_draw(); gfx_end();
+    gfx_begin(); game_draw(); unsigned tr=g3_tris; gfx_end();
+    unsigned v1=sceDisplayGetVcount(); if(lastV){ unsigned d=v1-lastV; nfr++; if(d>2) late++; if(d>maxd) maxd=d; } lastV=v1; (void)v0;
+    sumTris+=tr; if(tr>maxTris) maxTris=tr;
     g_frame++;
+    if((g_frame%600)==0){ { unsigned long long tn=sceKernelGetSystemTimeWide(); printf("[PERF] 600 frames in %.2f s virtual = %.1f fps | frames>2 vblanks=%u max=%u | tris avg=%u max=%u\n",(tn-t0)/1e6,600/((tn-t0)/1e6),late,maxd,(unsigned)(sumTris/600),maxTris); t0=tn; } nfr=late=maxd=maxTris=0; sumTris=0; }
     if((g_frame%60)==0) printf("[CFD] frame=%u\n",(unsigned)g_frame);
   }
   sceKernelExitGame();

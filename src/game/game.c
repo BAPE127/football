@@ -3,12 +3,13 @@
 #include <stdio.h>
 #include "../core/cfd.h"
 
-static const char *items[]={"PLAY NOW","DYNASTY","ROAD TO GLORY","TOURNAMENT","TEAM CREATOR","PLAYER CREATOR","ROSTER EDITOR","UNIFORM CREATOR","REALIGNMENT","STATISTICS","3D VIEWER (DEV)"};
+static const char *items[]={"PLAY NOW","DYNASTY","ROAD TO GLORY","TOURNAMENT","TEAM CREATOR","PLAYER CREATOR","ROSTER EDITOR","UNIFORM CREATOR","REALIGNMENT","SAVE SLOTS","3D VIEWER (DEV)"};
 #define NI 11
 static int sel, in3d; static char status[64]="";
 void scene_init(void); int scene_update(const Pad*); void scene_draw(void);
 void gamescene_init(void); int gamescene_update(const Pad*); void gamescene_draw(void);
-static int ingame, ined, indyn, inrtg, intn;
+static int ingame, ined, indyn, inrtg, intn, inslot;
+void slots_open(void); int slots_update(const Pad*); void slots_draw(void); void settings_load(void);
 void tourney_open(void); int tourney_update(const Pad*); void tourney_draw(void);
 void rtg_open(void); int rtg_update(const Pad*); void rtg_draw(void);
 void dynasty_open(void); int dynasty_update(const Pad*); void dynasty_draw(void);
@@ -16,9 +17,10 @@ void editors_open(int m); int editors_update(const Pad*); void editors_draw(void
 
 void teams_load(void);
 void custom_init(void);
-void game_init(void){ teams_load(); custom_init(); }
+void game_init(void){ settings_load(); teams_load(); custom_init(); }
 void game_update(const Pad *p){
   if(ingame){ if(gamescene_update(p)) ingame=0; return; }
+  if(inslot){ if(slots_update(p)) inslot=0; return; }
   if(intn){ if(tourney_update(p)) intn=0; return; }
   if(inrtg){ if(rtg_update(p)) inrtg=0; return; }
   if(indyn){ if(dynasty_update(p)) indyn=0; return; }
@@ -27,6 +29,7 @@ void game_update(const Pad *p){
   if(p->pressed&PSP_CTRL_DOWN){ sel=(sel+1)%NI; audio_play(SFX_BLIP); }
   if(p->pressed&PSP_CTRL_UP){ sel=(sel+NI-1)%NI; audio_play(SFX_BLIP); }
   if(p->pressed&PSP_CTRL_CROSS && sel==0){ gamescene_init(); ingame=1; audio_play(SFX_WHISTLE); }
+  else if(p->pressed&PSP_CTRL_CROSS && sel==9){ slots_open(); inslot=1; audio_play(SFX_BLIP); }
   else if(p->pressed&PSP_CTRL_CROSS && sel==3){ tourney_open(); intn=1; audio_play(SFX_BLIP); }
   else if(p->pressed&PSP_CTRL_CROSS && sel==2){ rtg_open(); inrtg=1; audio_play(SFX_BLIP); }
   else if(p->pressed&PSP_CTRL_CROSS && sel==1){ dynasty_open(); indyn=1; audio_play(SFX_BLIP); }
@@ -38,6 +41,7 @@ void game_update(const Pad *p){
 }
 void game_draw(void){
   if(ingame){ gamescene_draw(); return; }
+  if(inslot){ slots_draw(); return; }
   if(intn){ tourney_draw(); return; }
   if(inrtg){ rtg_draw(); return; }
   if(indyn){ dynasty_draw(); return; }
@@ -58,7 +62,7 @@ void game_draw(void){
     if(i==sel){ gfx_rect_grad(254,y,214,16,RGBA(255,196,0,255),RGBA(200,140,0,255)); gfx_text(262,y+1,RGBA(10,10,10,255),items[i]); }
     else gfx_text(262,y+1,RGBA(230,230,230,255),items[i]);
   }
-  char b[64]; snprintf(b,sizeof b,"v0.1 phase1  frame %u",(unsigned)g_frame);
+  char b[64]; snprintf(b,sizeof b,"v1.0 RC  frame %u",(unsigned)g_frame);
   gfx_text(8,254,RGBA(200,200,200,255),b);
   if(status[0]) gfx_text(8,236,RGBA(255,120,120,255),status);
 }

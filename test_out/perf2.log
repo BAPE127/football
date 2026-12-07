@@ -1,0 +1,90 @@
+[TEAMS] loaded 136 universities, 11 conferences (source=disc teams.csv)
+[TEAMS] loaded 136 universities, 11 conferences (source=disc teams.csv)
+[CUSTOM] no saved edits; generated 136 default rosters
+[CFD] frame=60
+[CFD] frame=120
+[CFD] frame=180
+[CFD] frame=240
+[CFD] frame=300
+[ROSTER] OSU K in play: #91 H. Bailey (roster slot K: #91 H. Bailey ovr 99)
+[PBP] GAME START q=1 min auto=1 diff=1
+[CFD] frame=360
+[CFD] frame=420
+[CFD] frame=480
+[PBP] Q1 15:00 OSU 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 0 - MICH 0
+[CFD] frame=540
+[PBP] Q1 14:25 MICH 1st&10@OWN 9 | LOSS OF 6 YDS | OSU 0 - MICH 0
+[PERF] 600 frames in 15.63 s virtual = 38.4 fps | frames>2 vblanks=34 max=3 | tris avg=4228 max=8516
+[CFD] frame=600
+[CFD] frame=660
+[PBP] Q1 12:13 MICH 2nd&16@OWN 4 | GAIN OF 12 YDS | OSU 0 - MICH 0
+[CFD] frame=720
+[PBP] Q1 10:43 MICH 3rd&4@OWN 15 | LOSS OF 0 YDS | OSU 0 - MICH 0
+[CFD] frame=780
+[CFD] frame=840
+[CFD] frame=900
+[PBP] Q1 09:33 MICH 4th&4@OWN 15 | PUNT FAIR CATCH | OSU 0 - MICH 0
+[PBP] Q1 09:14 OSU 1st&10@OPP 46 | GAIN OF 0 YDS | OSU 0 - MICH 0
+[CFD] frame=960
+[CFD] frame=1020
+[CFD] frame=1080
+[PBP] Q1 06:38 OSU 2nd&10@OPP 46 | TOUCHDOWN OSU | OSU 6 - MICH 0
+[CFD] frame=1140
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8515 max=8524
+[CFD] frame=1200
+[PBP] Q1 06:38 OSU 2nd&10@OPP 15 | XP GOOD | OSU 7 - MICH 0
+[CFD] frame=1260
+[CFD] frame=1320
+[CFD] frame=1380
+[PBP] Q1 06:38 OSU 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 7 - MICH 0
+[CFD] frame=1440
+[PBP] Q1 06:23 MICH 1st&10@OWN 7 | LOSS OF 2 YDS | OSU 7 - MICH 0
+[CFD] frame=1500
+[PBP] Q1 04:26 MICH 2nd&12@OWN 5 | INCOMPLETE PASS | OSU 7 - MICH 0
+[CFD] frame=1560
+[CFD] frame=1620
+[PBP] Q1 03:39 MICH 3rd&12@OWN 5 | GAIN OF 16 YDS | OSU 7 - MICH 0
+[CFD] frame=1680
+[CFD] frame=1740
+[PBP] Q1 01:12 MICH 1st&10@OWN 20 | GAIN OF 40 YDS | OSU 7 - MICH 0
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8524
+[CFD] frame=1800
+[PBP] Q2 15:00 MICH 1st&10@OPP 40 | LOSS OF 0 YDS | OSU 7 - MICH 0
+[CFD] frame=1860
+[CFD] frame=1920
+[PBP] Q2 13:04 MICH 2nd&10@OPP 40 | GAIN OF 13 YDS | OSU 7 - MICH 0
+[PBP] Q2 11:41 MICH 1st&10@OPP 27 | LOSS OF 1 YDS | OSU 7 - MICH 0
+[CFD] frame=1980
+[CFD] frame=2040
+[PBP] Q2 09:37 MICH 2nd&11@OPP 28 | GAIN OF 8 YDS | OSU 7 - MICH 0
+[CFD] frame=2100
+[PBP] Q2 07:56 MICH 3rd&3@OPP 20 | GAIN OF 4 YDS | OSU 7 - MICH 0
+[CFD] frame=2160
+[PBP] Q2 06:28 MICH 1st&10@OPP 16 | LOSS OF 1 YDS | OSU 7 - MICH 0
+[CFD] frame=2220
+[CFD] frame=2280
+[PBP] Q2 04:19 MICH 2nd&11@OPP 17 | GAIN OF 2 YDS | OSU 7 - MICH 0
+[CFD] frame=2340
+[PBP] Q2 02:31 MICH 3rd&9@OPP 15 | INCOMPLETE PASS | OSU 7 - MICH 0
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8524
+[CFD] frame=2400
+[PBP] Q2 02:31 MICH 4th&9@OPP 15 | FIELD GOAL NO GOOD | OSU 7 - MICH 0
+[CFD] frame=2460
+[CFD] frame=2520
+[CFD] frame=2580
+[PBP] Q2 01:24 OSU 1st&10@OWN 22 | GAIN OF 3 YDS | OSU 7 - MICH 0
+[PBP] Q3 15:00 OSU 2nd&7@OWN 26 | LOSS OF 1 YDS | OSU 7 - MICH 0
+[CFD] frame=2640
+[CFD] frame=2700
+[CFD] frame=2760
+[CFD] frame=2820
+[PBP] Q3 15:00 MICH 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 7 - MICH 0
+[PBP] Q3 14:47 OSU 1st&10@OWN 11 | LOSS OF 1 YDS | OSU 7 - MICH 0
+[CFD] frame=2880
+[CFD] frame=2940
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8515 max=8516
+[CFD] frame=3000
+[CFD] frame=3060
+[PBP] Q3 11:36 OSU 2nd&11@OWN 10 | GAIN OF 62 YDS | OSU 7 - MICH 0
+[CFD] frame=3120
+TIMEOUT (emulated)

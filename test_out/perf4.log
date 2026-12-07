@@ -1,0 +1,53 @@
+[TEAMS] loaded 136 universities, 11 conferences (source=disc teams.csv)
+[TEAMS] loaded 136 universities, 11 conferences (source=disc teams.csv)
+[CUSTOM] no saved edits; generated 136 default rosters
+[CFD] frame=60
+[CFD] frame=120
+[ROSTER] OSU K in play: #91 H. Bailey (roster slot K: #91 H. Bailey ovr 99)
+[PBP] GAME START q=1 min auto=1 diff=1
+[CFD] frame=180
+[CFD] frame=240
+[CFD] frame=300
+[PBP] Q1 15:00 OSU 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 0 - MICH 0
+[CFD] frame=360
+[CFD] frame=420
+[PBP] Q1 14:25 MICH 1st&10@OWN 9 | LOSS OF 6 YDS | OSU 0 - MICH 0
+[CFD] frame=480
+[PBP] Q1 12:28 MICH 2nd&16@OWN 4 | GAIN OF 18 YDS | OSU 0 - MICH 0
+[CFD] frame=540
+[PBP] Q1 10:56 MICH 1st&10@OWN 22 | LOSS OF 1 YDS | OSU 0 - MICH 0
+[PERF] 600 frames in 20.20 s virtual = 29.7 fps | frames>2 vblanks=8 max=3 | tris avg=6358 max=8524
+[CFD] frame=600
+[PBP] Q1 09:17 MICH 2nd&11@OWN 21 | INCOMPLETE PASS | OSU 0 - MICH 0
+[CFD] frame=660
+[PBP] Q1 08:59 MICH 3rd&11@OWN 21 | GAIN OF 0 YDS | OSU 0 - MICH 0
+[CFD] frame=720
+[CFD] frame=780
+[PBP] Q1 07:49 MICH 4th&10@OWN 21 | PUNT FAIR CATCH | OSU 0 - MICH 0
+[CFD] frame=840
+[CFD] frame=900
+[CFD] frame=960
+[PBP] Q1 06:43 OSU 1st&10@OWN 47 | GAIN OF 15 YDS | OSU 0 - MICH 0
+[PBP] Q1 05:10 OSU 1st&10@OPP 38 | GAIN OF 1 YDS | OSU 0 - MICH 0
+[CFD] frame=1020
+[CFD] frame=1080
+[CFD] frame=1140
+[PBP] Q1 02:31 OSU 2nd&9@OPP 37 | GAIN OF 29 YDS | OSU 0 - MICH 0
+[PERF] 600 frames in 20.02 s virtual = 30.0 fps | frames>2 vblanks=0 max=2 | tris avg=8516 max=8524
+[CFD] frame=1200
+[CFD] frame=1260
+[PBP] Q1 00:45 OSU 1st&8@OPP 8 | TOUCHDOWN OSU | OSU 6 - MICH 0
+[CFD] frame=1320
+[PBP] Q1 00:45 OSU 1st&8@OPP 15 | XP GOOD | OSU 7 - MICH 0
+[CFD] frame=1380
+[CFD] frame=1440
+[CFD] frame=1500
+[PBP] Q1 00:45 OSU 1st&10@OWN 35 | KICKOFF KICK RETURNED | OSU 7 - MICH 0
+[CFD] frame=1560
+[CFD] frame=1620
+[PBP] Q2 15:00 MICH 1st&10@OWN 8 | GAIN OF 14 YDS | OSU 7 - MICH 0
+[CFD] frame=1680
+[PBP] Q2 13:33 MICH 1st&10@OWN 22 | LOSS OF 0 YDS | OSU 7 - MICH 0
+[CFD] frame=1740
+[PBP] Q2 11:36 MICH 2nd&10@OWN 22 | INCOMPLETE PASS | OSU 7 - MICH 0
+TIMEOUT (emulated)

@@ -78,7 +78,16 @@ Known gaps / UNVERIFIED:
 - Tournament: bracket view shows only the first 8 matches of a round (32-team first round is truncated on screen; results still computed). No conference-champion or custom bracket editing, single save slot.
 - Both modes use the single-slot file saves; multi-slot saves are Phase 8. SELECT in the hubs toggles CPU auto-play/autopilot (dev/assist). Not tested on real TrimUI hardware.
 
-## NOT implemented yet
-saves.
 
-## Next: Phase 8 — optimization, final multi-slot save system, ISO packaging/release QA; plus Phase 3-7 verification debt above
+## Phase 8 (optimization, multi-slot saves, packaging) — status
+Done and tested (headless PPSSPP, `scripts/qa.sh`: 15/15 pass):
+- Performance correction: through Phase 7 the game actually ran at ~20 fps (explicit double vblank wait plus the implicit one in sceGuSwapBuffers). Phase 8 replaced this with a hard 30 fps cap (>=2 vblanks per frame); measured 30 fps virtual with 0 frames over 2 vblanks in a played game. Game logic assumes dt=1/30.
+- Multi-slot saves (`src/core/save.c`, menu SAVE SLOTS): each slot is a folder `ms0:/PSP/SAVEDATA/CFDSLOT<n>/` holding custom data, Dynasty, Road to Glory and Tournament files; last slot stored in `CFDSETT`. Verified: switching slots reloads data, a team created in slot 2 is absent from slot 1, active slot persists across reboot. X activates, Triangle twice erases, O backs out.
+- Dynasty schedule: repair/retry so every school gets 12+ games (verified).
+- ISO: `ICON0.PNG`/`PIC1.PNG` packaged; ISO9660 level 1, boots in PPSSPP.
+Known issues / UNVERIFIED (honest list):
+- Never run on real TrimUI hardware; only PPSSPPHeadless. Real-device frame pace and button feel are untested.
+- Human hands-on control was never tested (headless can only inject button presses).
+- Gameplay balance: across 4 seeded CPU-vs-CPU games there were 0 interceptions and 0 fumbles, and rushing yards per carry varied widely (2.6-18.9). Scores were plausible (10-28 pts). Not tuned.
+- Saves are plain files in SAVEDATA folders, not the PSP savedata utility: no SFO/icons, so they do not appear in the XMB/PPSSPP save list (but persist in PPSSPP's memory stick folder).
+- Multi-year Dynasty balance unverified; 32-team tournament round view shows only 8 matches; items listed in Phase 3-7 gaps above remain.
