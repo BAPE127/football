@@ -1,0 +1,6 @@
+[CFD] frame=60
+[CFD] frame=120
+Frame stats: 301 flips in 5 emulated seconds, wall 0.3s, per second: 61 60 60 60 60
+Frame stats: 150 switches to a different framebuffer, per second: 30 30 30 30 30
+Screenshot saved to: test_out/input_5s.png
+TIMEOUT (emulated)

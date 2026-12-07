@@ -69,8 +69,8 @@ void gfx_text(float x,float y,uint32_t col,const char *s){
   for(;*s;s++){
     unsigned char c=*s; if(c<32||c>127) c='?';
     int i=c-32, tx=(i%16)*16, ty=(i/16)*16;
-    float u0=tx,v0=ty,u1=tx+16,v1=ty+16;
-    v[k++]=(V){u0,v0,col,x,y,0};     v[k++]=(V){u1,v1,col,x+16,y+16,0};
+    float u0=tx/256.f,v0=ty/128.f,u1=(tx+16)/256.f,v1=(ty+16)/128.f;
+    v[k++]=(V){u0,v0,col,x,y,0}; v[k++]=(V){u1,v1,col,x+16,y+16,0};
     x+=font_adv[i];
   }
   sceGuEnable(GU_TEXTURE_2D);
