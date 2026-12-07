@@ -10,6 +10,7 @@
 #include "play.h"
 #include "stadium.h"
 #include "../data/teams.h"
+#include "../data/custom.h"
 void teamselect_open(int st,int first,int current); int teamselect_update(const Pad*,int*); void teamselect_draw(void); void emblem_draw(float x,float y,float sz,const Univ*u);
 
 enum { GS_OPTIONS,GS_PRESNAP,GS_LIVE,GS_RESULT,GS_HALFTIME,GS_FINAL,GS_PAUSE,GS_TEAMSEL };
@@ -41,13 +42,17 @@ static Kit make_kit(const Univ *u,int away,uint32_t clash,const char *nm){
   k.sock=away?c1:c2; if(cdist(k.sock,pan)<60) k.sock=W; return k;
 }
 static Kit kitStore[2]; static char kitName[2][40];
+void kit_defaults(int u,int away,uint32_t col[7]){ static char nm[4]=""; Kit k=make_kit(&g_univ[u],away,0,nm); col[0]=k.helmet; col[1]=k.jersey; col[2]=k.pants; col[3]=k.number; col[4]=k.accent; col[5]=k.sock; col[6]=k.mask; }
 static void setup_teams(void){
   if(u0<0){ u0=0; u1=1; for(int i=0;i<g_nuniv;i++){ if(!strcmp(g_univ[i].abbr,"OSU")) u0=i; if(!strcmp(g_univ[i].abbr,"MICH")) u1=i; } }
   const Univ *a=&g_univ[u0],*b=&g_univ[u1];
   snprintf(kitName[0],40,"%s",a->name); snprintf(kitName[1],40,"%s",b->name);
   kitStore[0]=make_kit(a,0,0,kitName[0]);
+  g_team[0].u=u0; g_team[1].u=u1;
   int clash=(cdist(a->c1,b->c1)<140);   /* opponent wears away kit when colors clash */
   kitStore[1]=make_kit(b,clash,kitStore[0].jersey,kitName[1]);
+  { const UniOvr *o0=&g_uni[u0][0]; if(o0->set){ Kit *k=&kitStore[0]; k->helmet=o0->col[0]; k->jersey=o0->col[1]; k->pants=o0->col[2]; k->number=o0->col[3]; k->accent=o0->col[4]; k->glove=o0->col[4]; k->sock=o0->col[5]; k->mask=o0->col[6]; }
+    const UniOvr *o1=&g_uni[u1][clash]; if(o1->set){ Kit *k=&kitStore[1]; k->helmet=o1->col[0]; k->jersey=o1->col[1]; k->pants=o1->col[2]; k->number=o1->col[3]; k->accent=o1->col[4]; k->glove=o1->col[4]; k->sock=o1->col[5]; k->mask=o1->col[6]; } }
   g_team[0].kit=kitStore[0]; g_team[1].kit=kitStore[1];
   snprintf(g_team[0].abbr,8,"%s",a->abbr); snprintf(g_team[1].abbr,8,"%s",b->abbr);
   snprintf(g_team[0].name,24,"%s",a->name); snprintf(g_team[1].name,24,"%s",b->name); g_team[0].ovr=a->ovr; g_team[1].ovr=b->ovr;
@@ -135,6 +140,7 @@ static void begin_game(void){
   int kickTeam=(kickopt==0)?0:1; rules_new(&G,QLENS[qlen_i],kickTeam); if(auto_mode) rules_new(&G,QLENS[qlen_i],0);
   G.kick0=G.poss; nlog=0; halfShown=0; stadium_set_score(0,0);
   pend=(Next){NS_KICKOFF,G.poss,"",0}; setup_stage(pend);
+  for(int i=0;i<22;i++) if(g_P[i].role==R_K) printf("[ROSTER] %s K in play: #%d %s (roster slot K: #%d %s ovr %d)\n",g_team[g_P[i].team].abbr,g_P[i].number,g_P[i].nm,g_roster[g_team[g_P[i].team].u][24].num,g_roster[g_team[g_P[i].team].u][24].name,g_roster[g_team[g_P[i].team].u][24].ovr);
   printf("[PBP] GAME START q=%d min auto=%d diff=%d\n",QLENS[qlen_i],auto_mode,diff_lvl);
 }
 static void options_update(const Pad *p){
@@ -263,6 +269,7 @@ void gamescene_draw(void){
   stadium_draw_sky(); g3_begin(&cam); stadium_draw(&cam,tAnim); play_draw(&G); stadium_draw_weather(&cam,tAnim); g3_end();
   sceGuEnable(GU_BLEND);
   draw_scorebug(); draw_targets();
+  { int ua=play_user_actor(); if((gs==GS_LIVE||gs==GS_PRESNAP)&&ua>=0&&!auto_mode){ char nb[48]; snprintf(nb,sizeof nb,"#%d %s %s",g_P[ua].number,g_P[ua].nm,role_name[g_P[ua].role]); gfx_text(366,15,RGBA(255,214,0,230),nb); } }
   { char b[40]; snprintf(b,sizeof b,"CAM: %s",CAM_NAMES[camMode]); gfx_text(366,3,RGBA(220,220,220,200),b); }
   const char *st=play_status(); if(st[0]&&gs==GS_LIVE){ gfx_rect(140,100,200,24,RGBA(0,0,0,170)); gfx_text(240-gfx_text_width(st)/2,104,RGBA(255,255,255,255),st); }
   if(gs==GS_PRESNAP&&menuActive) draw_menu();

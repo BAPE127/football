@@ -11,7 +11,7 @@ static int conf_i;            /* g_nconf = ALL */
 static int idx[MAX_UNIV], nidx, cur, top;
 static int stage;             /* 0 = pick your team, 1 = pick opponent */
 static int pick0;
-static const char *title_[2]={"SELECT YOUR TEAM","SELECT OPPONENT"};
+static const char *title_[3]={"SELECT YOUR TEAM","SELECT OPPONENT","SELECT TEAM TO EDIT"};
 
 static void rebuild(int keep){
   nidx=0; for(int i=0;i<g_nuniv;i++) if(conf_i==g_nconf||g_univ[i].conf==conf_i) idx[nidx++]=i;

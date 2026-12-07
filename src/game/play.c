@@ -5,6 +5,7 @@
 #include <string.h>
 #include <math.h>
 #include "play.h"
+#include "../data/custom.h"
 #include "../gfx/gfx3d.h"
 
 Player g_P[22];
@@ -65,9 +66,10 @@ static const unsigned char RB[R_COUNT][14]={
  /*CB*/ {92,93,92,55,62,25,66,86,38,40,72,40,25,25},
  /*S */ {88,90,86,64,64,25,78,82,38,45,74,40,25,25},
  /*K */ {70,70,65,45,50,40,40,30,30,30,60,40,80,78}};
+static int slotOvr[22];
 static void ratings(int i,int teamOvr){
   Act *a=&A[i]; Role r=g_P[i].role; float *dst=&a->vmax; float v[14];
-  int ovr=teamOvr; if(teamOf(i)!=0 && 0) ovr+=0;
+  int ovr=slotOvr[i]?slotOvr[i]:teamOvr;
   for(int k=0;k<14;k++){ float x=RB[r][k]+(ovr-75)*0.7f+Rr(-6,6); v[k]=x<35?35:x>99?99:x; dst[k]=v[k]; }
   a->vmax=3.0f+0.08f*v[0]; a->acc=4.0f+0.075f*v[1];
 }
@@ -76,7 +78,11 @@ static int cpuOvrAdj(int team,int userTeam){ (void)userTeam; return 0; }
 
 /* ---------- setup ---------- */
 static void place(int i,Role r,float x,float z,float face,int team,int num,unsigned seed){
-  player_init(&g_P[i],r,num,team,x,z,face,seed); memset(&A[i],0,sizeof A[i]); A[i].eng=-1; A[i].tgt=-1; A[i].act=-1; A[i].job=J_IDLE;
+  player_init(&g_P[i],r,num,team,x,z,face,seed);
+  { int nth=0,cnt=0; for(int j=0;j<i;j++) if(g_P[j].team==team&&g_P[j].role==r) nth++; for(int k=0;k<NSLOT;k++) if(SLOT_ROLE[k]==r) cnt++;
+    const RPlayer *rp=&g_roster[g_team[team].u][roster_slot(r,nth)]; g_P[i].number=nth<cnt?rp->num:(rp->num+7*(nth-cnt+1))%100; memcpy(g_P[i].nm,rp->name,14);
+    g_P[i].hs*=0.94f+0.03f*rp->hgt; g_P[i].ws*=0.88f+0.06f*rp->wgt; g_P[i].ds*=0.9f+0.05f*rp->wgt; { static const uint32_t SK[6]={0xff8cb8e8,0xff6f9ad0,0xff4f7ab0,0xff3a5c8c,0xff2a4468,0xff1d2f4a}; g_P[i].skin=SK[rp->skin%6]; } slotOvr[i]=rp->ovr; }
+  memset(&A[i],0,sizeof A[i]); A[i].eng=-1; A[i].tgt=-1; A[i].act=-1; A[i].job=J_IDLE;
 }
 static const int NUMS[R_COUNT]={12,22,44,81,86,62,91,54,24,31,3};
 void play_prepare(const Game *g,PlayType pt,int form,int dform){

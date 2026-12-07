@@ -7,7 +7,7 @@ extern const char *role_name[R_COUNT];
 typedef struct { uint32_t helmet, jersey, pants, accent, number, sock, glove, mask; const char *name; } Kit;
 typedef struct {
   float x,z, vx,vz, face;          /* world position (yards), velocity, facing yaw (0 = +Z, pi/2 = +X) */
-  Role role; int number; int team;
+  Role role; int number; int team; char nm[14];
   float hs, ws, ds;                /* height/width/depth scale from body type + per-player variation */
   uint32_t skin;
   AnimId clip; float clipT; int forced;   /* forced = clip pinned by user/script */

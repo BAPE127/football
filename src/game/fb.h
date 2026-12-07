@@ -5,7 +5,7 @@
 typedef struct { Role r; float back, z; } FSlot;
 extern const FSlot OFF_FORM[5][11], DEF_FORM[4][11], PUNT_FORM[11], FG_FORM[11], KO_KICK_FORM[11], KO_RECV_FORM[11];
 extern const char *OFF_FORM_NAME[5], *DEF_FORM_NAME[4];
-typedef struct { Kit kit; char abbr[8]; char name[24]; int ovr; } Team;
+typedef struct { Kit kit; char abbr[8]; char name[24]; int ovr; int u; } Team;   /* u = index into g_univ/g_roster */
 extern Team g_team[2];
 extern const Kit KITS[6];
 extern const char *KIT_ABBR[6];

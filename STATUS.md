@@ -40,7 +40,23 @@ Caveats / UNVERIFIED:
 - Broadcast presentation polish (intro, replays, lower-thirds) NOT done. Stadiums are 4 templates, not real stadium replicas.
 - Only 2-3 team matchups were exercised (OSU vs MICH full CPU game; select screens). Phase 3 balance/control verification debt still stands.
 
-## NOT implemented yet
-Real menus (beyond Play Now), creators, Dynasty, recruiting, Road to Glory, tournaments, saves.
+## Phase 5 (creators & editors) — status
+Implemented: main-menu entries TEAM CREATOR, PLAYER CREATOR, ROSTER EDITOR, UNIFORM CREATOR, REALIGNMENT (`src/game/editors.c`, data layer `src/data/custom.c`).
+- Team Creator: new team (copy of a template school) or edit any school: name, mascot, abbreviation, conference, primary/secondary color (RGB editor), overall, stadium template; regenerate roster; reset-all.
+- Rosters: 25 starter slots per school (QB,RB,FB,3WR,TE,5OL,4DL,3LB,3CB,2S,K), generated deterministically from team OVR. Roster Editor / Player Creator edit name (text entry), number, overall, height, weight, skin tone with a rotating 3D preview. Roster names/numbers/ovr/body/skin now drive the on-field players (verified by `[ROSTER]` log: in-play kicker = roster K slot).
+- Uniform Creator: per-school HOME/AWAY kit (helmet, jersey, pants, numbers, trim/gloves, socks, facemask) with 3D preview; used in games.
+- Realignment: move any school between conferences, rename conferences, add conferences (max 16).
+- Persistence: all edits saved to `ms0:/PSP/SAVEDATA/CFDCUSTOM/CUSTOM.DAT` (simple single file; verified save -> reboot -> load, incl. new team + conference move; "RESET ALL EDITS" deletes it). This is NOT the final multi-slot save system (Phase 8).
+Tested: screenshots of team form, text entry, color editor, player editor, uniform editor, realignment; persistence across emulator runs; full CPU game with edited data.
+Known gaps / UNVERIFIED:
+- "Player Creator" and "Roster Editor" share one editor (Player Creator replaces a starter slot with a blank custom player); only 25 starters per team, no depth chart/bench, no position changes, no stat-based progression yet.
+- Cannot delete a created team or conference, nor rename schools' stadium/real-name logos; no logo/emblem creator (emblems are generated from abbreviation+colors).
+- Text entry is a simple per-character picker (usable but slow). Not tested on real TrimUI hardware.
+- Uniform: no alternate helmet/stripe designs or numbers font choice, only colors.
+- Realignment edits don't yet drive scheduling (Dynasty is Phase 6).
+- Roster list screen was not individually screenshot-captured (player editor was).
 
-## Next: Phase 5 — Team/Player/Uniform creators + Roster editor + realignment editor; plus Phase 3/4 verification debt above
+## NOT implemented yet
+Dynasty, recruiting, Road to Glory, tournaments, saves.
+
+## Next: Phase 6 — Dynasty mode (schedules from conferences, recruiting, progression, bowls/CFP, history); plus Phase 3/4/5 verification debt above

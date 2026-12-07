@@ -3,28 +3,33 @@
 #include <stdio.h>
 #include "../core/cfd.h"
 
-static const char *items[]={"PLAY NOW","DYNASTY","ROAD TO GLORY","TOURNAMENT","TEAM CREATOR","PLAYER CREATOR","ROSTERS","STATISTICS","3D VIEWER (DEV)"};
-#define NI 9
+static const char *items[]={"PLAY NOW","DYNASTY","ROAD TO GLORY","TOURNAMENT","TEAM CREATOR","PLAYER CREATOR","ROSTER EDITOR","UNIFORM CREATOR","REALIGNMENT","STATISTICS","3D VIEWER (DEV)"};
+#define NI 11
 static int sel, in3d; static char status[64]="";
 void scene_init(void); int scene_update(const Pad*); void scene_draw(void);
 void gamescene_init(void); int gamescene_update(const Pad*); void gamescene_draw(void);
-static int ingame;
+static int ingame, ined;
+void editors_open(int m); int editors_update(const Pad*); void editors_draw(void);
 
 void teams_load(void);
-void game_init(void){ teams_load(); }
+void custom_init(void);
+void game_init(void){ teams_load(); custom_init(); }
 void game_update(const Pad *p){
   if(ingame){ if(gamescene_update(p)) ingame=0; return; }
+  if(ined){ if(editors_update(p)) ined=0; return; }
   if(in3d){ if(scene_update(p)) in3d=0; return; }
   if(p->pressed&PSP_CTRL_DOWN){ sel=(sel+1)%NI; audio_play(SFX_BLIP); }
   if(p->pressed&PSP_CTRL_UP){ sel=(sel+NI-1)%NI; audio_play(SFX_BLIP); }
   if(p->pressed&PSP_CTRL_CROSS && sel==0){ gamescene_init(); ingame=1; audio_play(SFX_WHISTLE); }
-  else if(p->pressed&PSP_CTRL_CROSS && sel==8){ scene_init(); in3d=1; }
+  else if(p->pressed&PSP_CTRL_CROSS && sel>=4 && sel<=8){ editors_open(sel-4); ined=1; }
+  else if(p->pressed&PSP_CTRL_CROSS && sel==10){ scene_init(); in3d=1; }
   else if(p->pressed&PSP_CTRL_CROSS){ snprintf(status,sizeof status,"%s: not implemented yet",items[sel]); audio_play(SFX_WHISTLE); }
   if(p->pressed&PSP_CTRL_CIRCLE){ audio_play(SFX_THUD); }
   if(p->pressed&PSP_CTRL_TRIANGLE){ audio_play(SFX_CROWD); }
 }
 void game_draw(void){
   if(ingame){ gamescene_draw(); return; }
+  if(ined){ editors_draw(); return; }
   if(in3d){ scene_draw(); return; }
   /* backdrop: night sky -> field green with yard lines */
   gfx_rect_grad(0,0,480,150,RGBA(8,12,28,255),RGBA(30,40,80,255));
@@ -35,10 +40,10 @@ void game_draw(void){
   gfx_text(14,6,RGBA(255,255,255,255),"COLLEGE FOOTBALL");
   gfx_text(14,22,RGBA(255,196,0,255),"DYNASTY");
   /* menu panel */
-  gfx_rect(250,54,222,196,RGBA(0,0,0,175));
+  gfx_rect(250,48,222,200,RGBA(0,0,0,175));
   for(int i=0;i<NI;i++){
-    float y=58+i*21;
-    if(i==sel){ gfx_rect_grad(254,y,214,19,RGBA(255,196,0,255),RGBA(200,140,0,255)); gfx_text(262,y+1,RGBA(10,10,10,255),items[i]); }
+    float y=52+i*17.5f;
+    if(i==sel){ gfx_rect_grad(254,y,214,16,RGBA(255,196,0,255),RGBA(200,140,0,255)); gfx_text(262,y+1,RGBA(10,10,10,255),items[i]); }
     else gfx_text(262,y+1,RGBA(230,230,230,255),items[i]);
   }
   char b[64]; snprintf(b,sizeof b,"v0.1 phase1  frame %u",(unsigned)g_frame);
