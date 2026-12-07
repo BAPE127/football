@@ -17,7 +17,10 @@ static int cb_thread(SceSize a,void*b){ int id=sceKernelCreateCallback("exit",ex
 const char *cfd_asset_path(const char *rel){
   static char p[256];
   /* On the ISO the executable runs from disc0:/PSP_GAME/SYSDIR; assets live in USRDIR. Dev EBOOT uses cwd. */
-  snprintf(p,sizeof p,"disc0:/PSP_GAME/USRDIR/%s",rel); return p;
+  snprintf(p,sizeof p,"disc0:/PSP_GAME/USRDIR/%s",rel);
+  /* ISO9660 level-1 names are stored uppercase and disc0: lookups are case-sensitive: always request uppercase (mod authors: use 8.3 UPPERCASE file names). */
+  for(char *c=p+23;*c;c++) if(*c>='a'&&*c<='z') *c-=32;
+  return p;
 }
 
 void game_init(void); void game_update(const Pad*); void game_draw(void);

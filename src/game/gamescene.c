@@ -9,8 +9,11 @@
 #include "../gfx/gfx3d.h"
 #include "play.h"
 #include "stadium.h"
+#include "../data/teams.h"
+void teamselect_open(int st,int first,int current); int teamselect_update(const Pad*,int*); void teamselect_draw(void); void emblem_draw(float x,float y,float sz,const Univ*u);
 
-enum { GS_OPTIONS,GS_PRESNAP,GS_LIVE,GS_RESULT,GS_HALFTIME,GS_FINAL,GS_PAUSE };
+enum { GS_OPTIONS,GS_PRESNAP,GS_LIVE,GS_RESULT,GS_HALFTIME,GS_FINAL,GS_PAUSE,GS_TEAMSEL };
+static int u0=-1,u1=-1,selFor;
 enum { K_SCRIM,K_KICKOFF,K_XP,K_2PT };
 static int gs, kind, auto_mode, diff_lvl=1, qlen_i=2, kickopt=0, stad_i=0, night_i=0, wx_i=0, kit0=0, kit1=1, optSel;
 static const int QLENS[]={1,2,3,5,7,10};
@@ -26,10 +29,28 @@ static void configure_stadium(void){
   cfg.tmpl=stad_i; cfg.night=night_i; cfg.weather=wx_i; cfg.colA=g_team[0].kit.helmet; cfg.colB=g_team[1].kit.helmet;
   strcpy(cfg.abbrA,g_team[0].abbr); strcpy(cfg.abbrB,g_team[1].abbr); cfg.scoreA=cfg.scoreB=0; stadium_configure(&cfg);
 }
+static uint32_t lumc(uint32_t c){ return ((c&255)*30+((c>>8)&255)*59+((c>>16)&255)*11)/100; }
+static int cdist(uint32_t a,uint32_t b){ int d=0; for(int k=0;k<24;k+=8){ int x=((a>>k)&255)-((b>>k)&255); d+=x<0?-x:x; } return d; }
+static Kit make_kit(const Univ *u,int away,uint32_t clash,const char *nm){
+  uint32_t W=RGBA(240,240,240,255), K=RGBA(25,25,28,255), c1=u->c1, c2=u->c2;
+  Kit k; k.helmet=c1; k.mask=lumc(c1)>150?RGBA(120,120,125,255):RGBA(215,215,215,255); k.name=nm; k.glove=c2; k.accent=c2;
+  uint32_t jer,pan;
+  if(!away){ jer=c1; pan=(cdist(c2,c1)>150)?c2:W; if(lumc(c1)>200){ jer=c1; pan=c2; } if(lumc(pan)<60&&lumc(c1)<60) pan=W; }
+  else { jer=(lumc(c1)>200)?c2:W; pan=c1; if(lumc(c1)>200){ jer=c2; pan=c1; } if(clash&&cdist(jer,clash)<120) jer=(lumc(clash)>150)?c1:W; }
+  k.jersey=jer; k.pants=pan; k.number=lumc(jer)>140?c1:W; if(lumc(jer)>140&&lumc(c1)>150) k.number=K; if(cdist(k.number,jer)<150) k.number=lumc(jer)>140?K:W;
+  k.sock=away?c1:c2; if(cdist(k.sock,pan)<60) k.sock=W; return k;
+}
+static Kit kitStore[2]; static char kitName[2][40];
 static void setup_teams(void){
-  g_team[0].kit=KITS[kit0]; g_team[1].kit=KITS[kit1]; if(kit1==kit0) g_team[1].kit=KITS[(kit0+1)%6];
-  strcpy(g_team[0].abbr,KIT_ABBR[kit0]); strcpy(g_team[1].abbr,KIT_ABBR[kit1==kit0?(kit0+1)%6:kit1]);
-  strcpy(g_team[0].name,KITS[kit0].name); strcpy(g_team[1].name,KITS[kit1].name); g_team[0].ovr=g_team[1].ovr=80;
+  if(u0<0){ u0=0; u1=1; for(int i=0;i<g_nuniv;i++){ if(!strcmp(g_univ[i].abbr,"OSU")) u0=i; if(!strcmp(g_univ[i].abbr,"MICH")) u1=i; } }
+  const Univ *a=&g_univ[u0],*b=&g_univ[u1];
+  snprintf(kitName[0],40,"%s",a->name); snprintf(kitName[1],40,"%s",b->name);
+  kitStore[0]=make_kit(a,0,0,kitName[0]);
+  int clash=(cdist(a->c1,b->c1)<140);   /* opponent wears away kit when colors clash */
+  kitStore[1]=make_kit(b,clash,kitStore[0].jersey,kitName[1]);
+  g_team[0].kit=kitStore[0]; g_team[1].kit=kitStore[1];
+  snprintf(g_team[0].abbr,8,"%s",a->abbr); snprintf(g_team[1].abbr,8,"%s",b->abbr);
+  snprintf(g_team[0].name,24,"%s",a->name); snprintf(g_team[1].name,24,"%s",b->name); g_team[0].ovr=a->ovr; g_team[1].ovr=b->ovr;
 }
 static void logf_(const char *s){ printf("[PBP] %s\n",s); if(nlog<8) strcpy(log_[nlog++],s); else { memmove(log_[0],log_[1],7*64); strcpy(log_[7],s); } }
 static void ptype_for(OCall oc){ curPT=OPLAYS[oc.play].type; }
@@ -107,7 +128,7 @@ static void advance(void){
 }
 /* ---------- scene lifecycle ---------- */
 void gamescene_init(void){
-  gs=GS_OPTIONS; optSel=0; setup_teams(); camInit=0; camMode=0; nlog=0; halfShown=0; configure_stadium();
+  gs=GS_OPTIONS; optSel=0; setup_teams(); stad_i=g_univ[u0].stad; camInit=0; camMode=0; nlog=0; halfShown=0; configure_stadium();
 }
 static void begin_game(void){
   setup_teams(); configure_stadium(); ai_seed(g_frame+1);
@@ -123,12 +144,14 @@ static void options_update(const Pad *p){
   if(dl){ audio_play(SFX_BLIP); switch(optSel){
     case 0: auto_mode^=1; break; case 1: diff_lvl=(diff_lvl+3+dl)%3; break; case 2: qlen_i=(qlen_i+6+dl)%6; break; case 3: kickopt^=1; break;
     case 4: stad_i=(stad_i+4+dl)%4; configure_stadium(); break; case 5: night_i^=1; configure_stadium(); break; case 6: wx_i=(wx_i+3+dl)%3; configure_stadium(); break;
-    case 7: kit0=(kit0+6+dl)%6; setup_teams(); configure_stadium(); break; case 8: kit1=(kit1+6+dl)%6; setup_teams(); configure_stadium(); break; } }
+    } }
+  if((p->pressed&PSP_CTRL_CROSS)&&(optSel==7||optSel==8)){ selFor=optSel-7; gs=GS_TEAMSEL; teamselect_open(selFor,u0,selFor?u1:u0); audio_play(SFX_BLIP); return; }
   if((p->pressed&PSP_CTRL_CROSS)&&optSel==9) begin_game();
 }
 static int menu_count(void){ if(kind==K_KICKOFF) return 2; if(userOff) return NOPLAYS; return DS_COUNT; }
 int gamescene_update(const Pad *p){
   const float dt=1.f/30; tAnim+=dt;
+  if(gs==GS_TEAMSEL){ int o; int r=teamselect_update(p,&o); if(r<0) gs=GS_OPTIONS; else if(r>0){ if(selFor==0){ u0=o; if(u1==u0) u1=(u0+1)%g_nuniv; stad_i=g_univ[u0].stad; } else u1=o; setup_teams(); configure_stadium(); gs=GS_OPTIONS; } return 0; }
   if(gs==GS_OPTIONS){ if(p->pressed&PSP_CTRL_START) return 1; if(p->pressed&PSP_CTRL_CIRCLE) return 1; options_update(p); return 0; }
   if(p->pressed&PSP_CTRL_LEFT&&gs!=GS_PAUSE&&!menuActive) camMode=(camMode+2)%3;
   if(p->pressed&PSP_CTRL_RIGHT&&gs!=GS_PAUSE&&!menuActive) camMode=(camMode+1)%3;
@@ -219,13 +242,14 @@ static void draw_stats(const char *title){
   gfx_text(150,252,RGBA(255,214,0,255),"PRESS X TO CONTINUE");
 }
 void gamescene_draw(void){
+  if(gs==GS_TEAMSEL){ teamselect_draw(); return; }
   if(gs==GS_OPTIONS){
     stadium_draw_sky(); gfx_rect_grad(0,150,480,122,RGBA(18,80,34,255),RGBA(8,40,16,255)); gfx_rect(0,0,480,22,RGBA(0,0,0,190)); gfx_text(8,3,RGBA(255,214,0,255),"EXHIBITION SETUP");
-    const char *rn[10]={"MODE","DIFFICULTY","QUARTER LENGTH","KICKOFF","STADIUM","TIME OF DAY","WEATHER","YOUR KIT","OPPONENT KIT","START GAME"};
-    char v[10][40]; snprintf(v[0],40,"%s",auto_mode?"CPU vs CPU (AUTO)":"YOU vs CPU"); snprintf(v[1],40,"%s",diff_lvl==0?"ROOKIE":diff_lvl==1?"VARSITY":"ALL-AMERICAN"); snprintf(v[2],40,"%d MIN",QLENS[qlen_i]); snprintf(v[3],40,"%s",kickopt?"RECEIVE":"KICK"); snprintf(v[4],40,"%s",stadium_tmpl_name[stad_i]); snprintf(v[5],40,"%s",night_i?"NIGHT":"DAY"); snprintf(v[6],40,"%s",weather_name[wx_i]); snprintf(v[7],40,"%s",KITS[kit0].name); snprintf(v[8],40,"%s",KITS[kit1==kit0?(kit0+1)%6:kit1].name); v[9][0]=0;
+    const char *rn[10]={"MODE","DIFFICULTY","QUARTER LENGTH","KICKOFF","STADIUM","TIME OF DAY","WEATHER","YOUR TEAM","OPPONENT","START GAME"};
+    char v[10][40]; snprintf(v[0],40,"%s",auto_mode?"CPU vs CPU (AUTO)":"YOU vs CPU"); snprintf(v[1],40,"%s",diff_lvl==0?"ROOKIE":diff_lvl==1?"VARSITY":"ALL-AMERICAN"); snprintf(v[2],40,"%d MIN",QLENS[qlen_i]); snprintf(v[3],40,"%s",kickopt?"RECEIVE":"KICK"); snprintf(v[4],40,"%s",stadium_tmpl_name[stad_i]); snprintf(v[5],40,"%s",night_i?"NIGHT":"DAY"); snprintf(v[6],40,"%s",weather_name[wx_i]); snprintf(v[7],40,"%s",g_univ[u0].name); snprintf(v[8],40,"%s",g_univ[u1].name); v[9][0]=0;
     gfx_rect(30,28,300,236,RGBA(0,0,0,185));
     for(int i=0;i<10;i++){ float y=32+i*22; if(i==optSel) gfx_rect(34,y,292,20,RGBA(255,196,0,255)); uint32_t c=i==optSel?RGBA(10,10,10,255):RGBA(230,230,230,255); gfx_text(40,y+2,c,rn[i]); if(v[i][0]) gfx_text(320-gfx_text_width(v[i]),y+2,c,v[i]); }
-    gfx_rect(340,28,130,100,g_team[0].kit.helmet); gfx_rect(340,132,130,100,g_team[1].kit.helmet); gfx_text(350,70,RGBA(255,255,255,255),g_team[0].abbr); gfx_text(350,174,RGBA(255,255,255,255),g_team[1].abbr);
+    emblem_draw(366,32,72,&g_univ[u0]); gfx_text(340,114,RGBA(255,255,255,255),g_univ[u0].mascot); gfx_text(400-gfx_text_width("VS")/2,128,RGBA(255,214,0,255),"VS"); emblem_draw(366,142,72,&g_univ[u1]); gfx_text(340,224,RGBA(255,255,255,255),g_univ[u1].mascot);
     gfx_text(340,244,RGBA(200,200,200,255),"O = back"); return; }
   /* 3D */
   float fx,fz,lead; play_focus(&fx,&fz,&lead); if(!camInit){ focusX=fx; focusZ=fz; }

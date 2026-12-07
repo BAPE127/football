@@ -31,7 +31,16 @@ Known issues / UNVERIFIED:
 - User-controlled passing/running/defense, play-call menu, halftime/final screens, penalties, onside/kneel/spike were NOT screenshot- or hands-on verified.
 - Real 30 fps on device unverified.
 
-## NOT implemented yet
-Team database, real menus, creators, Dynasty, recruiting, Road to Glory, tournaments, saves.
+## Phase 4 (university database + team select) — status
+Implemented & tested (screenshots + headless run): 136 FBS programs / 11 conferences (2025 alignment) in `assets/usrdir/data/teams.csv`, loaded from the disc at boot (`[TEAMS] ... source=disc teams.csv`), embedded fallback (regenerate with `tools/gen_teams.py`). Team-select screen (conference tabs L/R, scroll, page, random, OVR bar, stadium, colors, original generated emblems), wired into Play Now options (YOUR TEAM / OPPONENT; same-team blocked). Uniforms auto-generated from school colors, away kit when colors clash, home team's stadium template auto-selected, team OVR scales on-field player ratings.
+Caveats / UNVERIFIED:
+- Team OVR numbers are original game ratings, not real-world data; colors approximate. NO real logos/likenesses used (generated shield+abbr emblems); midfield logo is generic.
+- Disc files must be UPPERCASE 8.3-style on the ISO (disc0: is case-sensitive; `cfd_asset_path` uppercases automatically). Modders replace `DATA/TEAMS.CSV`.
+- Editing realignment/teams in-game (Team Creator) is Phase 5; no per-player rosters yet (ratings are team-OVR driven).
+- Broadcast presentation polish (intro, replays, lower-thirds) NOT done. Stadiums are 4 templates, not real stadium replicas.
+- Only 2-3 team matchups were exercised (OSU vs MICH full CPU game; select screens). Phase 3 balance/control verification debt still stands.
 
-## Next: Phase 4 — university database, team select, presentation polish; plus Phase 3 verification/balance debt above
+## NOT implemented yet
+Real menus (beyond Play Now), creators, Dynasty, recruiting, Road to Glory, tournaments, saves.
+
+## Next: Phase 5 — Team/Player/Uniform creators + Roster editor + realignment editor; plus Phase 3/4 verification debt above

@@ -1,0 +1,148 @@
+# name|mascot|abbr|conf|primary|secondary|ovr|stadium(0-3)   (ovr = original game rating, not real-world data)
+SEC
+Alabama|Crimson Tide|ALA|9E1B32|FFFFFF|90|1
+Arkansas|Razorbacks|ARK|9D2235|FFFFFF|76|0
+Auburn|Tigers|AUB|0C2340|E87722|79|2
+Florida|Gators|FLA|0021A5|FA4616|80|3
+Georgia|Bulldogs|UGA|BA0C2F|000000|91|0
+Kentucky|Wildcats|UK|0033A0|FFFFFF|73|0
+LSU|Tigers|LSU|461D7C|FDD023|85|3
+Ole Miss|Rebels|MISS|14213D|CE1126|84|0
+Mississippi State|Bulldogs|MSST|660000|FFFFFF|70|2
+Missouri|Tigers|MIZ|F1B82D|000000|77|0
+Oklahoma|Sooners|OU|841617|FDF9D8|82|1
+South Carolina|Gamecocks|SC|73000A|000000|75|0
+Tennessee|Volunteers|TENN|FF8200|FFFFFF|83|1
+Texas|Longhorns|TEX|BF5700|FFFFFF|92|1
+Texas A&M|Aggies|TAMU|500000|FFFFFF|81|1
+Vanderbilt|Commodores|VAN|866D4B|000000|66|0
+BIG TEN
+Illinois|Fighting Illini|ILL|E84A27|13294B|71|0
+Indiana|Hoosiers|IND|990000|FFFFFF|78|0
+Iowa|Hawkeyes|IOWA|FFCD00|000000|76|0
+Maryland|Terrapins|MD|E03A3E|FFD520|69|0
+Michigan|Wolverines|MICH|00274C|FFCB05|86|1
+Michigan State|Spartans|MSU|18453B|FFFFFF|72|0
+Minnesota|Golden Gophers|MINN|7A0019|FFCC33|72|0
+Nebraska|Cornhuskers|NEB|E41C38|FFFFFF|74|0
+Northwestern|Wildcats|NU|4E2A84|FFFFFF|65|3
+Ohio State|Buckeyes|OSU|BB0000|666666|93|1
+Oregon|Ducks|ORE|154733|FEE123|90|2
+Penn State|Nittany Lions|PSU|041E42|FFFFFF|87|1
+Purdue|Boilermakers|PUR|CEB888|000000|63|0
+Rutgers|Scarlet Knights|RUT|CC0033|FFFFFF|68|0
+UCLA|Bruins|UCLA|2D68C4|F2A900|67|0
+USC|Trojans|USC|990000|FFC72C|82|1
+Washington|Huskies|WASH|4B2E83|B7A57A|79|2
+Wisconsin|Badgers|WIS|C5050C|FFFFFF|73|0
+BIG 12
+Arizona|Wildcats|ARIZ|CC0033|003366|68|0
+Arizona State|Sun Devils|ASU|8C1D40|FFC627|78|3
+Baylor|Bears|BAY|154734|FFB81C|74|2
+BYU|Cougars|BYU|002E5D|FFFFFF|78|0
+Cincinnati|Bearcats|CIN|E00122|000000|69|0
+Colorado|Buffaloes|COLO|CFB87C|000000|74|0
+Houston|Cougars|HOU|C8102E|FFFFFF|66|3
+Iowa State|Cyclones|ISU|C8102E|F1BE48|79|0
+Kansas|Jayhawks|KU|0051BA|E8000D|68|0
+Kansas State|Wildcats|KSU|512888|FFFFFF|73|0
+Oklahoma State|Cowboys|OKST|FF7300|000000|72|0
+TCU|Horned Frogs|TCU|4D1979|A3A9AC|74|0
+Texas Tech|Red Raiders|TTU|CC0000|000000|75|0
+UCF|Knights|UCF|BA9B37|000000|71|2
+Utah|Utes|UTAH|CC0000|FFFFFF|79|0
+West Virginia|Mountaineers|WVU|002855|EAAA00|72|0
+ACC
+Boston College|Eagles|BC|98002E|BC9B6A|67|0
+California|Golden Bears|CAL|003262|FDB515|67|0
+Clemson|Tigers|CLEM|F56600|522D80|84|0
+Duke|Blue Devils|DUKE|003087|FFFFFF|70|0
+Florida State|Seminoles|FSU|782F40|CEB888|78|3
+Georgia Tech|Yellow Jackets|GT|B3A369|003057|71|0
+Louisville|Cardinals|LOU|AD0000|000000|76|0
+Miami|Hurricanes|MIA|F47321|005030|83|3
+NC State|Wolfpack|NCST|CC0000|000000|73|0
+North Carolina|Tar Heels|UNC|7BAFD4|FFFFFF|72|0
+Pittsburgh|Panthers|PITT|003594|FFB81C|72|0
+SMU|Mustangs|SMU|CC0035|354CA1|79|0
+Stanford|Cardinal|STAN|8C1515|FFFFFF|62|0
+Syracuse|Orange|SYR|F76900|000E54|69|0
+Virginia|Cavaliers|UVA|232D4B|F84C1E|66|0
+Virginia Tech|Hokies|VT|630031|CF4420|70|0
+Wake Forest|Demon Deacons|WAKE|9E7E38|000000|64|0
+PAC-12
+Oregon State|Beavers|ORST|DC4405|000000|68|0
+Washington State|Cougars|WSU|981E32|5E6A71|66|0
+AMERICAN
+Army|Black Knights|ARMY|D4BF91|000000|68|0
+Charlotte|49ers|CLT|046A38|FFFFFF|52|0
+East Carolina|Pirates|ECU|592A8A|FDC82F|60|0
+Florida Atlantic|Owls|FAU|003366|CC0000|55|0
+Memphis|Tigers|MEM|003087|8A8D8F|72|0
+Navy|Midshipmen|NAVY|00205B|C5B783|66|0
+North Texas|Mean Green|UNT|00853E|FFFFFF|60|0
+Rice|Owls|RICE|00205B|7C878E|56|0
+South Florida|Bulls|USF|006747|CFC493|66|0
+Temple|Owls|TEM|9D2235|FFFFFF|56|0
+Tulane|Green Wave|TUL|006747|41B6E6|72|0
+Tulsa|Golden Hurricane|TLSA|003595|C8102E|55|0
+UAB|Blazers|UAB|1E6B52|F2A900|56|0
+UTSA|Roadrunners|UTSA|0C2340|F15A22|62|0
+MOUNTAIN WEST
+Air Force|Falcons|AF|003087|8A8D8F|58|0
+Boise State|Broncos|BSU|0033A0|D64309|77|0
+Colorado State|Rams|CSU|1E4D2B|C8C372|58|0
+Fresno State|Bulldogs|FRES|DB0032|002E6D|60|0
+Hawaii|Rainbow Warriors|HAW|024731|FFFFFF|54|0
+Nevada|Wolf Pack|NEV|003366|8A8D8F|55|0
+New Mexico|Lobos|UNM|BA0C2F|8A8D8F|56|0
+San Diego State|Aztecs|SDSU|A6192E|000000|62|0
+San Jose State|Spartans|SJSU|0055A2|E5A823|58|0
+UNLV|Rebels|UNLV|CF0A2C|666666|68|0
+Utah State|Aggies|USU|0F2439|FFFFFF|60|0
+Wyoming|Cowboys|WYO|492F24|FFC425|58|0
+SUN BELT
+Appalachian State|Mountaineers|APP|222222|FFCC00|64|0
+Arkansas State|Red Wolves|ARST|CC092F|000000|56|0
+Coastal Carolina|Chanticleers|CCU|006F71|A27752|62|0
+Georgia Southern|Eagles|GASO|011E41|FFFFFF|58|0
+Georgia State|Panthers|GAST|0039A6|FFFFFF|56|0
+James Madison|Dukes|JMU|450084|CBB677|70|0
+Louisiana|Ragin' Cajuns|ULL|CE181E|FFFFFF|60|0
+Louisiana-Monroe|Warhawks|ULM|840029|FFFFFF|50|0
+Marshall|Thundering Herd|MRSH|00B140|FFFFFF|62|0
+Old Dominion|Monarchs|ODU|003057|7C878E|60|0
+South Alabama|Jaguars|USA|00205B|BF0D3E|62|0
+Southern Miss|Golden Eagles|USM|FFAA3C|000000|57|0
+Texas State|Bobcats|TXST|501214|8D734A|62|0
+Troy|Trojans|TROY|8A2432|8D9093|60|0
+MAC
+Akron|Zips|AKR|041E42|A89968|48|0
+Ball State|Cardinals|BALL|BA0C2F|FFFFFF|52|0
+Bowling Green|Falcons|BGSU|FE5000|4F2C1D|54|0
+Buffalo|Bulls|BUFF|005BBB|FFFFFF|52|0
+Central Michigan|Chippewas|CMU|6A0032|FFC82E|54|0
+Eastern Michigan|Eagles|EMU|006633|FFFFFF|52|0
+Kent State|Golden Flashes|KENT|002664|EAAB00|47|0
+Miami (OH)|RedHawks|M-OH|B61E2E|FFFFFF|58|0
+Northern Illinois|Huskies|NIU|BA0C2F|000000|60|0
+Ohio|Bobcats|OHIO|00694E|FFFFFF|58|0
+Toledo|Rockets|TOL|15397F|FFD200|62|0
+Western Michigan|Broncos|WMU|6C4023|B5A167|54|0
+UMass|Minutemen|UMASS|881C1C|FFFFFF|44|0
+CONFERENCE USA
+Delaware|Fightin' Blue Hens|DEL|00539F|FFD200|56|0
+FIU|Panthers|FIU|081E3F|B6862C|52|0
+Jacksonville State|Gamecocks|JVST|CC0000|FFFFFF|62|0
+Kennesaw State|Owls|KSU2|FDBB30|000000|54|0
+Liberty|Flames|LIB|002D62|C41230|66|0
+Louisiana Tech|Bulldogs|LT|002F8B|E31B23|56|0
+Middle Tennessee|Blue Raiders|MTSU|0066CC|FFFFFF|54|0
+Missouri State|Bears|MOST|5E0009|FFFFFF|52|0
+New Mexico State|Aggies|NMSU|861F41|FFFFFF|50|0
+Sam Houston|Bearkats|SHSU|F68A1F|FFFFFF|54|0
+UTEP|Miners|UTEP|FF8200|041E42|48|0
+Western Kentucky|Hilltoppers|WKU|C60C30|FFFFFF|60|0
+INDEPENDENT
+Notre Dame|Fighting Irish|ND|0C2340|AE9142|88|2
+UConn|Huskies|CONN|000E2F|FFFFFF|56|0

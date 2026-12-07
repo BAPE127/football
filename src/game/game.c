@@ -10,7 +10,8 @@ void scene_init(void); int scene_update(const Pad*); void scene_draw(void);
 void gamescene_init(void); int gamescene_update(const Pad*); void gamescene_draw(void);
 static int ingame;
 
-void game_init(void){}
+void teams_load(void);
+void game_init(void){ teams_load(); }
 void game_update(const Pad *p){
   if(ingame){ if(gamescene_update(p)) ingame=0; return; }
   if(in3d){ if(scene_update(p)) in3d=0; return; }
