@@ -88,6 +88,6 @@ Done and tested (headless PPSSPP, `scripts/qa.sh`: 15/15 pass):
 Known issues / UNVERIFIED (honest list):
 - Never run on real TrimUI hardware; only PPSSPPHeadless. Real-device frame pace and button feel are untested.
 - Human hands-on control was never tested (headless can only inject button presses).
-- Gameplay balance: across 4 seeded CPU-vs-CPU games there were 0 interceptions and 0 fumbles, and rushing yards per carry varied widely (2.6-18.9). Scores were plausible (10-28 pts). Not tuned.
+- Gameplay balance: across 4 seeded CPU-vs-CPU games there were 0 interceptions and 0 fumbles (both code paths exist: INT in resolve_catch, fumble ~1.2% per tackle; rates look too low but are unquantified and untuned), and rushing yards per carry varied widely (2.6-18.9). Scores were plausible (10-28 pts). Not tuned.
 - Saves are plain files in SAVEDATA folders, not the PSP savedata utility: no SFO/icons, so they do not appear in the XMB/PPSSPP save list (but persist in PPSSPP's memory stick folder).
 - Multi-year Dynasty balance unverified; 32-team tournament round view shows only 8 matches; items listed in Phase 3-7 gaps above remain.
