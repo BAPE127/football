@@ -1,0 +1,468 @@
+[TEAMS] loaded 136 universities, 11 conferences (source=disc teams.csv)
+[TEAMS] loaded 136 universities, 11 conferences (source=disc teams.csv)
+[CUSTOM] no saved edits; generated 136 default rosters
+[CFD] frame=60
+[CFD] frame=120
+[RTG] new career: A. Johnson RB #22 ovr 57 pot 78
+[RTG] saved (A. Johnson stage 0 week 0)
+[CFD] frame=180
+[ROSTER] Riv K in play: #92 M. Bell (roster slot K: #92 M. Bell ovr 57)
+[PBP] GAME START q=1 min auto=0 diff=1
+[CFD] frame=240
+[CFD] frame=300
+[CFD] frame=360
+[CFD] frame=420
+[PBP] Q1 15:00 Riv 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 0 - Lak 0
+[CFD] frame=480
+[CFD] frame=540
+[CFD] frame=600
+[PBP] Q1 14:42 Lak 1st&10@OWN 14 | LOSS OF 1 YDS | Riv 0 - Lak 0
+[CFD] frame=660
+[CFD] frame=720
+[CFD] frame=780
+[CFD] frame=840
+[CFD] frame=900
+[PBP] Q1 12:14 Lak 2nd&11@OWN 13 | GAIN OF 13 YDS | Riv 0 - Lak 0
+[CFD] frame=960
+[CFD] frame=1020
+[CFD] frame=1080
+[PBP] Q1 10:34 Lak 1st&10@OWN 26 | GAIN OF 1 YDS | Riv 0 - Lak 0
+[CFD] frame=1140
+[CFD] frame=1200
+[CFD] frame=1260
+[CFD] frame=1320
+[PBP] Q1 08:16 Lak 2nd&9@OWN 27 | GAIN OF 1 YDS | Riv 0 - Lak 0
+[CFD] frame=1380
+[CFD] frame=1440
+[CFD] frame=1500
+[PBP] Q1 06:41 Lak 3rd&8@OWN 28 | INCOMPLETE PASS | Riv 0 - Lak 0
+[CFD] frame=1560
+[CFD] frame=1620
+[CFD] frame=1680
+[CFD] frame=1740
+[CFD] frame=1800
+[PBP] Q1 06:41 Lak 4th&8@OWN 28 | PUNT FAIR CATCH | Riv 0 - Lak 0
+[CFD] frame=1860
+[CFD] frame=1920
+[CFD] frame=1980
+[CFD] frame=2040
+[PBP] Q1 05:40 Riv 1st&10@OWN 43 | GAIN OF 0 YDS | Riv 0 - Lak 0
+[CFD] frame=2100
+[CFD] frame=2160
+[CFD] frame=2220
+[CFD] frame=2280
+[CFD] frame=2340
+[PBP] Q1 03:28 Riv 2nd&10@OWN 44 | GAIN OF 13 YDS | Riv 0 - Lak 0
+[CFD] frame=2400
+[CFD] frame=2460
+[PBP] Q1 01:44 Riv 1st&10@OPP 43 | INCOMPLETE PASS | Riv 0 - Lak 0
+[CFD] frame=2520
+[CFD] frame=2580
+[CFD] frame=2640
+[CFD] frame=2700
+[CFD] frame=2760
+[PBP] Q1 00:07 Riv 2nd&10@OPP 43 | TOUCHDOWN Riv | Riv 6 - Lak 0
+[CFD] frame=2820
+[CFD] frame=2880
+[CFD] frame=2940
+[CFD] frame=3000
+[PBP] Q1 00:07 Riv 2nd&10@OPP 15 | XP GOOD | Riv 7 - Lak 0
+[CFD] frame=3060
+[CFD] frame=3120
+[CFD] frame=3180
+[CFD] frame=3240
+[CFD] frame=3300
+[CFD] frame=3360
+[PBP] Q1 00:07 Riv 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 7 - Lak 0
+[CFD] frame=3420
+[CFD] frame=3480
+[CFD] frame=3540
+[PBP] Q2 15:00 Lak 1st&10@OWN 12 | GAIN OF 7 YDS | Riv 7 - Lak 0
+[CFD] frame=3600
+[CFD] frame=3660
+[CFD] frame=3720
+[PBP] Q2 13:28 Lak 2nd&3@OWN 19 | LOSS OF 1 YDS | Riv 7 - Lak 0
+[CFD] frame=3780
+[CFD] frame=3840
+[CFD] frame=3900
+[PBP] Q2 11:57 Lak 3rd&4@OWN 18 | GAIN OF 0 YDS | Riv 7 - Lak 0
+[CFD] frame=3960
+[CFD] frame=4020
+[CFD] frame=4080
+[CFD] frame=4140
+[CFD] frame=4200
+[PBP] Q2 10:47 Lak 4th&4@OWN 18 | PUNT FAIR CATCH | Riv 7 - Lak 0
+[CFD] frame=4260
+[CFD] frame=4320
+[CFD] frame=4380
+[CFD] frame=4440
+[PBP] Q2 09:43 Riv 1st&10@OPP 42 | GAIN OF 23 YDS | Riv 7 - Lak 0
+[CFD] frame=4500
+[CFD] frame=4560
+[CFD] frame=4620
+[CFD] frame=4680
+[PBP] Q2 07:41 Riv 1st&10@OPP 20 | INCOMPLETE PASS | Riv 7 - Lak 0
+[CFD] frame=4740
+[CFD] frame=4800
+[CFD] frame=4860
+[CFD] frame=4920
+[CFD] frame=4980
+[PBP] Q2 06:17 Riv 2nd&10@OPP 20 | TOUCHDOWN Riv | Riv 13 - Lak 0
+[CFD] frame=5040
+[CFD] frame=5100
+[CFD] frame=5160
+[PBP] Q2 06:17 Riv 2nd&10@OPP 15 | XP GOOD | Riv 14 - Lak 0
+[CFD] frame=5220
+[CFD] frame=5280
+[CFD] frame=5340
+[CFD] frame=5400
+[CFD] frame=5460
+[CFD] frame=5520
+[PBP] Q2 06:17 Riv 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 14 - Lak 0
+[CFD] frame=5580
+[CFD] frame=5640
+[PBP] Q2 05:56 Lak 1st&10@OWN 15 | GAIN OF 0 YDS | Riv 14 - Lak 0
+[CFD] frame=5700
+[CFD] frame=5760
+[CFD] frame=5820
+[CFD] frame=5880
+[PBP] Q2 03:55 Lak 2nd&10@OWN 15 | INCOMPLETE PASS | Riv 14 - Lak 0
+[CFD] frame=5940
+[CFD] frame=6000
+[CFD] frame=6060
+[CFD] frame=6120
+[PBP] Q2 03:02 Lak 3rd&10@OWN 15 | GAIN OF 18 YDS | Riv 14 - Lak 0
+[CFD] frame=6180
+[CFD] frame=6240
+[PBP] Q2 01:30 Lak 1st&10@OWN 33 | GAIN OF 0 YDS | Riv 14 - Lak 0
+[CFD] frame=6300
+[CFD] frame=6360
+[CFD] frame=6420
+[CFD] frame=6480
+[PBP] Q3 15:00 Lak 2nd&10@OWN 33 | INCOMPLETE PASS | Riv 14 - Lak 0
+[CFD] frame=6540
+[CFD] frame=6600
+[CFD] frame=6660
+[CFD] frame=6720
+[CFD] frame=6780
+[CFD] frame=6840
+[CFD] frame=6900
+[CFD] frame=6960
+[CFD] frame=7020
+[CFD] frame=7080
+[PBP] Q3 15:00 Lak 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 14 - Lak 0
+[CFD] frame=7140
+[CFD] frame=7200
+[CFD] frame=7260
+[PBP] Q3 14:09 Riv 1st&10@OWN 19 | INCOMPLETE PASS | Riv 14 - Lak 0
+[CFD] frame=7320
+[CFD] frame=7380
+[CFD] frame=7440
+[CFD] frame=7500
+[CFD] frame=7560
+[CFD] frame=7620
+[PBP] Q3 12:25 Riv 2nd&10@OWN 19 | GAIN OF 26 YDS | Riv 14 - Lak 0
+[CFD] frame=7680
+[CFD] frame=7740
+[CFD] frame=7800
+[PBP] Q3 10:55 Riv 1st&10@OWN 45 | LOSS OF 1 YDS | Riv 14 - Lak 0
+[CFD] frame=7860
+[CFD] frame=7920
+[CFD] frame=7980
+[CFD] frame=8040
+[CFD] frame=8100
+[PBP] Q3 08:30 Riv 2nd&11@OWN 44 | GAIN OF 15 YDS | Riv 14 - Lak 0
+[CFD] frame=8160
+[CFD] frame=8220
+[CFD] frame=8280
+[PBP] Q3 07:00 Riv 1st&10@OPP 42 | LOSS OF 1 YDS | Riv 14 - Lak 0
+[CFD] frame=8340
+[CFD] frame=8400
+[CFD] frame=8460
+[CFD] frame=8520
+[PBP] Q3 04:53 Riv 2nd&11@OPP 43 | GAIN OF 19 YDS | Riv 14 - Lak 0
+[CFD] frame=8580
+[CFD] frame=8640
+[CFD] frame=8700
+[CFD] frame=8760
+[PBP] Q3 02:46 Riv 1st&10@OPP 23 | INCOMPLETE PASS | Riv 14 - Lak 0
+[CFD] frame=8820
+[CFD] frame=8880
+[CFD] frame=8940
+[CFD] frame=9000
+[PBP] Q3 01:48 Riv 2nd&10@OPP 23 | INCOMPLETE PASS | Riv 14 - Lak 0
+[CFD] frame=9060
+[CFD] frame=9120
+[CFD] frame=9180
+[CFD] frame=9240
+[CFD] frame=9300
+[PBP] Q3 00:18 Riv 3rd&10@OPP 23 | TOUCHDOWN Riv | Riv 20 - Lak 0
+[CFD] frame=9360
+[CFD] frame=9420
+[CFD] frame=9480
+[CFD] frame=9540
+[PBP] Q3 00:18 Riv 3rd&10@OPP 15 | XP GOOD | Riv 21 - Lak 0
+[CFD] frame=9600
+[CFD] frame=9660
+[CFD] frame=9720
+[CFD] frame=9780
+[PBP] Q3 00:18 Riv 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 21 - Lak 0
+[CFD] frame=9840
+[CFD] frame=9900
+[CFD] frame=9960
+[CFD] frame=10020
+[CFD] frame=10080
+[CFD] frame=10140
+[CFD] frame=10200
+[PBP] Q4 15:00 Lak 1st&10@OWN 13 | GAIN OF 49 YDS | Riv 21 - Lak 0
+[CFD] frame=10260
+[CFD] frame=10320
+[CFD] frame=10380
+[CFD] frame=10440
+[PBP] Q4 13:16 Lak 1st&10@OPP 37 | INCOMPLETE PASS | Riv 21 - Lak 0
+[CFD] frame=10500
+[CFD] frame=10560
+[PBP] Q4 12:45 Lak 2nd&10@OPP 37 | PENALTY: HOLDING, OFFENSE | Riv 21 - Lak 0
+[CFD] frame=10620
+[CFD] frame=10680
+[CFD] frame=10740
+[CFD] frame=10800
+[CFD] frame=10860
+[PBP] Q4 11:10 Lak 2nd&20@OPP 47 | GAIN OF 14 YDS | Riv 21 - Lak 0
+[CFD] frame=10920
+[CFD] frame=10980
+[CFD] frame=11040
+[CFD] frame=11100
+[PBP] Q4 09:18 Lak 3rd&6@OPP 33 | GAIN OF 3 YDS | Riv 21 - Lak 0
+[CFD] frame=11160
+[CFD] frame=11220
+[CFD] frame=11280
+[CFD] frame=11340
+[PBP] Q4 08:08 Lak 4th&3@OPP 30 | FIELD GOAL NO GOOD | Riv 21 - Lak 0
+[CFD] frame=11400
+[CFD] frame=11460
+[PBP] Q4 07:42 Riv 1st&10@OWN 37 | LOSS OF 6 YDS | Riv 21 - Lak 0
+[CFD] frame=11520
+[CFD] frame=11580
+[CFD] frame=11640
+[PBP] Q4 05:45 Riv 2nd&16@OWN 32 | INCOMPLETE PASS | Riv 21 - Lak 0
+[CFD] frame=11700
+[CFD] frame=11760
+[CFD] frame=11820
+[CFD] frame=11880
+[CFD] frame=11940
+[CFD] frame=12000
+[CFD] frame=12060
+[PBP] Q4 03:26 Riv 3rd&16@OWN 32 | TOUCHDOWN Riv | Riv 27 - Lak 0
+[CFD] frame=12120
+[CFD] frame=12180
+[CFD] frame=12240
+[CFD] frame=12300
+[PBP] Q4 03:26 Riv 3rd&16@OPP 15 | XP GOOD | Riv 28 - Lak 0
+[CFD] frame=12360
+[CFD] frame=12420
+[CFD] frame=12480
+[CFD] frame=12540
+[CFD] frame=12600
+[PBP] Q4 03:26 Riv 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 28 - Lak 0
+[CFD] frame=12660
+[CFD] frame=12720
+[CFD] frame=12780
+[CFD] frame=12840
+[CFD] frame=12900
+[PBP] Q4 02:08 Lak 1st&10@OWN 13 | GAIN OF 15 YDS | Riv 28 - Lak 0
+[CFD] frame=12960
+[CFD] frame=13020
+[CFD] frame=13080
+[CFD] frame=13140
+[CFD] frame=13200
+[PBP] Q4 00:00 Lak 1st&10@OWN 28 | GAIN OF 8 YDS | Riv 28 - Lak 0
+[CFD] frame=13260
+[STATS] FINAL Riv 28 - Lak 0 OT=0 | pass 13/23 (279 yds, 4 TD, 10 inc) int 0 sack 1 | rush 15 (86 yds, 0 TD) fum 0 | punts 2 fg 0/1 pen 1
+[CFD] frame=13320
+[CFD] frame=13380
+[CFD] frame=13440
+[RTG] game 1: WIN 28-0 vs Lakeview High | GRADE 40   +56 XP | 4 car  0 yds  0 TD  | 3 rec 0 yds | ovr 57 | plays=19
+[RTG] saved (A. Johnson stage 0 week 1)
+[CFD] frame=13500
+[CFD] frame=13560
+[CFD] frame=13620
+[CFD] frame=13680
+[CFD] frame=13740
+[CFD] frame=13800
+[CFD] frame=13860
+[CFD] frame=13920
+[CFD] frame=13980
+[CFD] frame=14040
+[CFD] frame=14100
+[CFD] frame=14160
+[CFD] frame=14220
+[CFD] frame=14280
+[CFD] frame=14340
+[ROSTER] Riv K in play: #92 M. Bell (roster slot K: #92 M. Bell ovr 52)
+[PBP] GAME START q=1 min auto=0 diff=1
+[CFD] frame=14400
+[CFD] frame=14460
+[CFD] frame=14520
+[CFD] frame=14580
+[PBP] Q1 15:00 Riv 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 0 - Fra 0
+[CFD] frame=14640
+[CFD] frame=14700
+[CFD] frame=14760
+[PBP] Q1 14:09 Fra 1st&10@OWN 16 | GAIN OF 14 YDS | Riv 0 - Fra 0
+[CFD] frame=14820
+[CFD] frame=14880
+[CFD] frame=14940
+[CFD] frame=15000
+[PBP] Q1 12:18 Fra 1st&10@OWN 30 | INCOMPLETE PASS | Riv 0 - Fra 0
+[CFD] frame=15060
+[CFD] frame=15120
+[CFD] frame=15180
+[CFD] frame=15240
+[CFD] frame=15300
+[PBP] Q1 11:07 Fra 2nd&10@OWN 30 | GAIN OF 12 YDS | Riv 0 - Fra 0
+[CFD] frame=15360
+[CFD] frame=15420
+[CFD] frame=15480
+[CFD] frame=15540
+[PBP] Q1 09:06 Fra 1st&10@OWN 42 | GAIN OF 19 YDS | Riv 0 - Fra 0
+[CFD] frame=15600
+[CFD] frame=15660
+[PBP] Q1 07:00 Fra 1st&10@OPP 39 | GAIN OF 14 YDS | Riv 0 - Fra 0
+[CFD] frame=15720
+[CFD] frame=15780
+[CFD] frame=15840
+[CFD] frame=15900
+[CFD] frame=15960
+[PBP] Q1 04:30 Fra 1st&10@OPP 26 | TOUCHDOWN Fra | Riv 0 - Fra 6
+[CFD] frame=16020
+[CFD] frame=16080
+[CFD] frame=16140
+[CFD] frame=16200
+[PBP] Q1 04:30 Fra 1st&10@OPP 15 | XP GOOD | Riv 0 - Fra 7
+[CFD] frame=16260
+[CFD] frame=16320
+[CFD] frame=16380
+[CFD] frame=16440
+[CFD] frame=16500
+[CFD] frame=16560
+[PBP] Q1 04:30 Fra 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 0 - Fra 7
+[CFD] frame=16620
+[CFD] frame=16680
+[CFD] frame=16740
+[CFD] frame=16800
+[PBP] Q1 03:34 Riv 1st&10@OWN 15 | INCOMPLETE PASS | Riv 0 - Fra 7
+[CFD] frame=16860
+[CFD] frame=16920
+[CFD] frame=16980
+[PBP] Q1 02:45 Riv 2nd&10@OWN 15 | INCOMPLETE PASS | Riv 0 - Fra 7
+[CFD] frame=17040
+[CFD] frame=17100
+[CFD] frame=17160
+[CFD] frame=17220
+[PBP] Q1 01:34 Riv 3rd&10@OWN 15 | GAIN OF 12 YDS | Riv 0 - Fra 7
+[CFD] frame=17280
+[CFD] frame=17340
+[CFD] frame=17400
+[CFD] frame=17460
+[CFD] frame=17520
+[PBP] Q2 15:00 Riv 1st&10@OWN 27 | GAIN OF 34 YDS | Riv 0 - Fra 7
+[CFD] frame=17580
+[CFD] frame=17640
+[CFD] frame=17700
+[CFD] frame=17760
+[PBP] Q2 12:59 Riv 1st&10@OPP 39 | INCOMPLETE PASS | Riv 0 - Fra 7
+[CFD] frame=17820
+[CFD] frame=17880
+[CFD] frame=17940
+[CFD] frame=18000
+[CFD] frame=18060
+[CFD] frame=18120
+[PBP] Q2 11:00 Riv 2nd&10@OPP 39 | TOUCHDOWN Riv | Riv 6 - Fra 7
+[CFD] frame=18180
+[CFD] frame=18240
+[CFD] frame=18300
+[CFD] frame=18360
+[PBP] Q2 11:00 Riv 2nd&10@OPP 15 | XP GOOD | Riv 7 - Fra 7
+[CFD] frame=18420
+[CFD] frame=18480
+[CFD] frame=18540
+[CFD] frame=18600
+[CFD] frame=18660
+[PBP] Q2 11:00 Riv 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 7 - Fra 7
+[CFD] frame=18720
+[CFD] frame=18780
+[CFD] frame=18840
+[CFD] frame=18900
+[CFD] frame=18960
+[PBP] Q2 09:53 Fra 1st&10@OWN 15 | GAIN OF 20 YDS | Riv 7 - Fra 7
+[CFD] frame=19020
+[CFD] frame=19080
+[CFD] frame=19140
+[PBP] Q2 08:15 Fra 1st&10@OWN 35 | LOSS OF 5 YDS | Riv 7 - Fra 7
+[CFD] frame=19200
+[CFD] frame=19260
+[CFD] frame=19320
+[CFD] frame=19380
+[CFD] frame=19440
+[PBP] Q2 05:55 Fra 2nd&15@OWN 30 | GAIN OF 28 YDS | Riv 7 - Fra 7
+[CFD] frame=19500
+[CFD] frame=19560
+[CFD] frame=19620
+[CFD] frame=19680
+[PBP] Q2 02:54 Fra 1st&10@OPP 42 | GAIN OF 31 YDS | Riv 7 - Fra 7
+[CFD] frame=19740
+[CFD] frame=19800
+[CFD] frame=19860
+[PBP] Q2 00:47 Fra 1st&10@OPP 11 | INCOMPLETE PASS | Riv 7 - Fra 7
+[CFD] frame=19920
+[CFD] frame=19980
+[CFD] frame=20040
+[CFD] frame=20100
+[PBP] Q2 00:08 Fra 2nd&10@OPP 11 | PENALTY: HOLDING, OFFENSE | Riv 7 - Fra 7
+[CFD] frame=20160
+[CFD] frame=20220
+[CFD] frame=20280
+[CFD] frame=20340
+Screenshot saved to: test_out/rt3.png
+[PBP] Q2 00:08 Fra 2nd&20@OPP 21 | FIELD GOAL GOOD | Riv 7 - Fra 10
+[CFD] frame=20400
+[CFD] frame=20460
+[CFD] frame=20520
+[CFD] frame=20580
+[CFD] frame=20640
+[PBP] Q2 00:08 Fra 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 7 - Fra 10
+[CFD] frame=20700
+[CFD] frame=20760
+[CFD] frame=20820
+[CFD] frame=20880
+[PBP] Q3 15:00 Riv 1st&10@OWN 18 | HALFTIME | Riv 7 - Fra 10
+[CFD] frame=20940
+[CFD] frame=21000
+[CFD] frame=21060
+[CFD] frame=21120
+[CFD] frame=21180
+[CFD] frame=21240
+[CFD] frame=21300
+[CFD] frame=21360
+[CFD] frame=21420
+[CFD] frame=21480
+[PBP] Q3 15:00 Fra 1st&10@OWN 35 | KICKOFF KICK RETURNED | Riv 7 - Fra 10
+[CFD] frame=21540
+[CFD] frame=21600
+[CFD] frame=21660
+[PBP] Q3 14:26 Riv 1st&10@OWN 17 | GAIN OF 3 YDS | Riv 7 - Fra 10
+[CFD] frame=21720
+[CFD] frame=21780
+[CFD] frame=21840
+[PBP] Q3 12:41 Riv 2nd&7@OWN 20 | INCOMPLETE PASS | Riv 7 - Fra 10
+[CFD] frame=21900
+[CFD] frame=21960
+[CFD] frame=22020
+[CFD] frame=22080
+[CFD] frame=22140
+[PBP] Q3 11:30 Riv 3rd&7@OWN 20 | GAIN OF 18 YDS | Riv 7 - Fra 10
+[CFD] frame=22200
+[CFD] frame=22260
+[CFD] frame=22320
+TIMEOUT (emulated)

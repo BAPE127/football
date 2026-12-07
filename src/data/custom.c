@@ -8,6 +8,8 @@ const Role SLOT_ROLE[NSLOT]={R_QB,R_RB,R_FB,R_WR,R_WR,R_WR,R_TE,R_OL,R_OL,R_OL,R
 RPlayer g_roster[MAX_UNIV][NSLOT]; UniOvr g_uni[MAX_UNIV][2]; int g_custom_loaded;
 static const char *SUR[]={"Johnson","Williams","Brown","Davis","Miller","Wilson","Moore","Taylor","Anderson","Thomas","Jackson","White","Harris","Martin","Thompson","Garcia","Martinez","Robinson","Clark","Lewis","Lee","Walker","Hall","Allen","Young","King","Wright","Scott","Green","Baker","Adams","Nelson","Hill","Campbell","Mitchell","Carter","Roberts","Turner","Phillips","Evans","Parker","Collins","Edwards","Stewart","Morris","Murphy","Cook","Rogers","Morgan","Cooper","Reed","Bailey","Bell","Kelly","Howard","Ward","Cox","Diaz","Richardson","Wood","Watson"};
 #define NSUR (int)(sizeof SUR/sizeof *SUR)
+int sur_count(void){ return NSUR; }
+const char *sur_name(int i){ return SUR[((i%NSUR)+NSUR)%NSUR]; }
 void rname(char *dst,unsigned r){ snprintf(dst,14,"%c. %.10s",'A'+(r>>8)%26,SUR[(r>>3)%NSUR]); }
 static const int NUMLO[R_COUNT]={1,20,40,80,84,60,90,50,20,30,90};
 void roster_gen(int u){

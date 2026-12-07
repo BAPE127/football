@@ -8,7 +8,9 @@ static const char *items[]={"PLAY NOW","DYNASTY","ROAD TO GLORY","TOURNAMENT","T
 static int sel, in3d; static char status[64]="";
 void scene_init(void); int scene_update(const Pad*); void scene_draw(void);
 void gamescene_init(void); int gamescene_update(const Pad*); void gamescene_draw(void);
-static int ingame, ined, indyn;
+static int ingame, ined, indyn, inrtg, intn;
+void tourney_open(void); int tourney_update(const Pad*); void tourney_draw(void);
+void rtg_open(void); int rtg_update(const Pad*); void rtg_draw(void);
 void dynasty_open(void); int dynasty_update(const Pad*); void dynasty_draw(void);
 void editors_open(int m); int editors_update(const Pad*); void editors_draw(void);
 
@@ -17,12 +19,16 @@ void custom_init(void);
 void game_init(void){ teams_load(); custom_init(); }
 void game_update(const Pad *p){
   if(ingame){ if(gamescene_update(p)) ingame=0; return; }
+  if(intn){ if(tourney_update(p)) intn=0; return; }
+  if(inrtg){ if(rtg_update(p)) inrtg=0; return; }
   if(indyn){ if(dynasty_update(p)) indyn=0; return; }
   if(ined){ if(editors_update(p)) ined=0; return; }
   if(in3d){ if(scene_update(p)) in3d=0; return; }
   if(p->pressed&PSP_CTRL_DOWN){ sel=(sel+1)%NI; audio_play(SFX_BLIP); }
   if(p->pressed&PSP_CTRL_UP){ sel=(sel+NI-1)%NI; audio_play(SFX_BLIP); }
   if(p->pressed&PSP_CTRL_CROSS && sel==0){ gamescene_init(); ingame=1; audio_play(SFX_WHISTLE); }
+  else if(p->pressed&PSP_CTRL_CROSS && sel==3){ tourney_open(); intn=1; audio_play(SFX_BLIP); }
+  else if(p->pressed&PSP_CTRL_CROSS && sel==2){ rtg_open(); inrtg=1; audio_play(SFX_BLIP); }
   else if(p->pressed&PSP_CTRL_CROSS && sel==1){ dynasty_open(); indyn=1; audio_play(SFX_BLIP); }
   else if(p->pressed&PSP_CTRL_CROSS && sel>=4 && sel<=8){ editors_open(sel-4); ined=1; }
   else if(p->pressed&PSP_CTRL_CROSS && sel==10){ scene_init(); in3d=1; }
@@ -32,6 +38,8 @@ void game_update(const Pad *p){
 }
 void game_draw(void){
   if(ingame){ gamescene_draw(); return; }
+  if(intn){ tourney_draw(); return; }
+  if(inrtg){ rtg_draw(); return; }
   if(indyn){ dynasty_draw(); return; }
   if(ined){ editors_draw(); return; }
   if(in3d){ scene_draw(); return; }

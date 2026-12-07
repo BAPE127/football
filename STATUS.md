@@ -67,7 +67,18 @@ Known gaps / UNVERIFIED:
 - Single save slot (multi-slot saves are Phase 8). SELECT in the hub toggles CPU auto-play (dev/coach mode).
 - Not tested on real TrimUI hardware.
 
-## NOT implemented yet
-Road to Glory, tournaments, saves.
+## Phase 7 (Road to Glory + Tournament) — status
+Road to Glory (`src/rtg/rtg.c`, engine hooks in `play.c`/`gamescene.c`): create ONE player (name, position QB/RB/WR/TE/DL/LB/CB/S, alignment slot, number, height/weight, skin), play high school senior season (6 games vs generated high schools), receive 5 college offers scaled to your performance, commit, then 4 college seasons (8 games each) and an NFL-draft outcome; XP/grades per game, spend XP on +1 OVR, offseason growth toward potential, season & career stats, career history; single save slot `ms0:/PSP/SAVEDATA/CFDRTG/RTG.DAT`. In played games AI coaches call all plays and YOU control only your player: QB (pass with face buttons), RB (AI handoff, you carry), WR/TE (you run your own route, X = call for ball), defenders (you control your player, no switching). Your custom player is temporarily inserted into the school's roster slot for the game and restored afterwards.
+Tournament (`src/rtg/tourney.c`): 8/16/32-team single-elimination bracket, field = top seeds by overall or random, pick your team, bracket browser by round, play your game in 3D (or sim round / sim whole tournament), champion crowned, save/continue (`CFDTOURN/TOURN.DAT`).
+Tested (headless PPSSPP): RTG: create player, played full HS game with the engine (stats pipeline recorded plays/carries/receptions; CPU-autopilot used for the controlled player), LB defense path, no-input human-mode game ran to completion, FULL career via sim (6 HS games -> offers -> commit -> 4 college seasons -> draft result -> history screen). Tournament: bracket creation/seeding screen, sim-whole-tournament to a champion, and two consecutive 3D rounds played through the engine with results advancing the bracket. Exhibition CPU-vs-CPU regression game gives the identical score as before these changes.
+Known gaps / UNVERIFIED:
+- Hands-on control of the focus player (analog/buttons) was NOT tested by a human; headless testing can only press buttons, so controlled-player behaviour was exercised only via CPU autopilot or no-input. Gameplay feel (e.g. WR route control, defender control, call-for-ball) is unverified.
+- Stats: tackles/sacks/interceptions/receptions are attributed from engine events; QB sacks-taken, assisted tackles, pass breakups, special teams are not tracked. Grades are a simple formula; sim stats are synthetic.
+- RTG simplifications: no recruiting minigame, no team-chemistry/playbook mastery, no academics, no injuries, no depth chart/position change; the draft result is a formula; the college schedule is random opponents (not a conference schedule) and does not feed Dynasty. High schools are generated placeholders (no real schools).
+- Tournament: bracket view shows only the first 8 matches of a round (32-team first round is truncated on screen; results still computed). No conference-champion or custom bracket editing, single save slot.
+- Both modes use the single-slot file saves; multi-slot saves are Phase 8. SELECT in the hubs toggles CPU auto-play/autopilot (dev/assist). Not tested on real TrimUI hardware.
 
-## Next: Phase 7 — Road to Glory + Tournament modes; plus Phase 3-6 verification debt above
+## NOT implemented yet
+saves.
+
+## Next: Phase 8 — optimization, final multi-slot save system, ISO packaging/release QA; plus Phase 3-7 verification debt above

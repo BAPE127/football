@@ -16,3 +16,4 @@ int  custom_save(void);
 void custom_reset(void);              /* delete saved edits, back to teams.csv + generated rosters */
 void rname(char *dst,unsigned r);    /* random original player name "A. Surname" */
 int  univ_add(const Univ *tpl);       /* append a new school (copy of tpl), returns index or -1 */
+int sur_count(void); const char *sur_name(int i);

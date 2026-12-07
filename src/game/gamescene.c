@@ -11,10 +11,11 @@
 #include "stadium.h"
 #include "../data/teams.h"
 #include "../data/custom.h"
+#include "../rtg/rtg.h"
 void teamselect_open(int st,int first,int current); int teamselect_update(const Pad*,int*); void teamselect_draw(void); void emblem_draw(float x,float y,float sz,const Univ*u);
 
 enum { GS_OPTIONS,GS_PRESNAP,GS_LIVE,GS_RESULT,GS_HALFTIME,GS_FINAL,GS_PAUSE,GS_TEAMSEL };
-static int u0=-1,u1=-1,selFor;
+static int u0=-1,u1=-1,selFor; static int rtg_role=-1,rtg_nth,rtgOff,rtgDef; static RtgGame rg;
 enum { K_SCRIM,K_KICKOFF,K_XP,K_2PT };
 static int gs, kind, auto_mode, diff_lvl=1, qlen_i=2, kickopt=0, stad_i=0, night_i=0, wx_i=0, kit0=0, kit1=1, optSel;
 static const int QLENS[]={1,2,3,5,7,10};
@@ -64,6 +65,8 @@ static void prepare_field(void){ play_prepare(&G,curPT,offForm,defForm); }
 static void start_presnap(void){
   gs=GS_PRESNAP; playClock=25; snapTimer=-1; menuSel=0; menuActive=1; clockZero=0; flag[0]=0; banner[0]=0;
   userOff=!auto_mode&&(G.poss==0); userDef=!auto_mode&&(G.poss!=0);
+  rtgOff=rtgDef=0;
+  if(rtg_role>=0){ int offRole=(rtg_role<=R_OL); int sc=(kind==K_SCRIM); rtgOff=sc&&offRole&&G.poss==0; rtgDef=sc&&!offRole&&G.poss!=0; userOff=rtgOff&&rtg_role==R_QB; userDef=0; }
   if(kind==K_KICKOFF){ curPT=ai_onside(&G,G.poss)?PT_ONSIDE:PT_KICKOFF; curOC=(OCall){0,0}; curDC=(DCall){0,0}; offForm=defForm=0; menuForm=0;
     if(userOff) { menuActive=1; } else { menuActive=0; snapTimer=1.2f; } if(userDef) { menuActive=0; snapTimer=1.2f; }
     if(auto_mode){ menuActive=0; snapTimer=0.01f; } prepare_field(); return; }
@@ -74,6 +77,7 @@ static void start_presnap(void){
     if(kind==K_2PT&&userOff&&!G.two_only&&0){} prepare_field(); if(kind==K_2PT&&userOff) { menuActive=1; } return; }
   /* scrimmage */
   curOC=ai_call_offense(&G,G.poss); curDC=ai_call_defense(&G,G.poss^1); ptype_for(curOC); offForm=curOC.form; defForm=curDC.form;
+  if(rtg_role>=0){ menuActive=0; snapTimer=1.6f; menuSel=0; prepare_field(); return; }
   if(userOff){ menuActive=1; menuForm=0; curPT=PT_PASS; offForm=0; } else menuActive=0;
   if(userDef&&!userOff){ menuActive=1; }
   if(!userOff&&!userDef) { menuActive=0; snapTimer=0.01f; }
@@ -84,7 +88,8 @@ static void do_snap(void){
   if(G.clock_run&&kind==K_SCRIM&&!G.ot){ float ro=14.f*(15.f/G.qlen)/3.f; G.clock-=ro; if(G.clock<0) G.clock=0;
     if(G.clock<=0.01f&&G.quarter!=0){ Next n=rules_clock_expired(&G); if(n.quarter_ended){ snprintf(banner,sizeof banner,"END OF QUARTER"); pend=n; /* fall through to stage setup */ if(n.stage!=NS_SCRIM||G.over){ gs=GS_RESULT; resultT=auto_mode?0:1.5f; if(auto_mode) resultT=0; return; } } } }
   play_set_difficulty(diff_lvl);
-  play_begin(&G,curPT,&curOC,&curDC,userOff,userDef);
+  play_set_focus(rtg_role,rtg_nth);
+  play_begin(&G,curPT,&curOC,&curDC,rtg_role>=0?rtgOff:userOff,rtg_role>=0?rtgDef:userDef);
   losBefore=G.los; posBefore=G.poss; downBefore=G.down; ytgBefore=G.ytg;
   play_snap(); gs=GS_LIVE; menuActive=0;
 }
@@ -95,8 +100,21 @@ static void setup_stage(Next n){
   else { kind=K_SCRIM; }
   start_presnap();
 }
+static void rtg_collect(const Outcome *o,PlayType pt){
+  if(rtg_role<0) return; int fi=play_focus_index(); if(fi<0) return; int car,tk,ct,th,it; play_stat_info(&car,&tk,&ct,&th,&it); rg.plays++;
+  int td=(o->kind==PO_TD&&o->td_team==0); int y=(int)(team_dir(posBefore)*(o->spotX-losBefore)); int isQB=(g_P[fi].role==R_QB);
+  if(g_P[fi].team!=0) return;
+  if(rtg_role<=R_OL){
+    if(isQB&&pt==PT_PASS&&(o->kind==PO_SCRIM||o->kind==PO_INCOMPLETE||o->kind==PO_TD||o->kind==PO_TURNOVER_TD)&&th==fi){ rg.pAtt++; if(ct>=0&&it<0){ rg.pCmp++; rg.pY+=y; if(td) rg.pTD++; } if(it>=0) rg.pInt++; }
+    if(ct==fi&&!isQB){ rg.rec++; rg.recY+=y; if(td) rg.recTD++; }
+    if(car==fi&&pt==PT_RUN){ rg.rushA++; rg.rushY+=y; if(td) rg.rushTD++; }
+  } else {
+    if(tk==fi){ rg.tkl++; if(pt==PT_PASS&&car>=0&&g_P[car].role==R_QB) rg.sack++; }
+    if(it==fi) rg.ints++;
+  }
+}
 static void finalize_play(void){
-  Outcome o=*play_outcome(); PlayType pt=curPT;
+  Outcome o=*play_outcome(); PlayType pt=curPT; rtg_collect(&o,pt);
   char tb[96]=""; int dir=team_dir(posBefore);
   if(kind==K_2PT){ int good=(o.kind==PO_TD&&o.td_team==posBefore); o.kind=good?PO_2PT_GOOD:PO_2PT_FAIL; }
   float gain=dir*(o.spotX-losBefore);
@@ -133,6 +151,7 @@ static void advance(void){
 }
 /* ---------- scene lifecycle ---------- */
 void gamescene_init(void){
+  rtg_role=-1;
   gs=GS_OPTIONS; optSel=0; setup_teams(); stad_i=g_univ[u0].stad; camInit=0; camMode=0; nlog=0; halfShown=0; configure_stadium();
 }
 static void begin_game(void){
@@ -143,11 +162,18 @@ static void begin_game(void){
   for(int i=0;i<22;i++) if(g_P[i].role==R_K) printf("[ROSTER] %s K in play: #%d %s (roster slot K: #%d %s ovr %d)\n",g_team[g_P[i].team].abbr,g_P[i].number,g_P[i].nm,g_roster[g_team[g_P[i].team].u][24].num,g_roster[g_team[g_P[i].team].u][24].name,g_roster[g_team[g_P[i].team].u][24].ovr);
   printf("[PBP] GAME START q=%d min auto=%d diff=%d\n",QLENS[qlen_i],auto_mode,diff_lvl);
 }
+static int rtg_set_by_rtg;
 void gamescene_dynasty(int home,int away,int host,int qi,int diff,int autop){
-  u0=home; u1=away; auto_mode=autop; qlen_i=qi; diff_lvl=diff; kickopt=0; night_i=0; wx_i=0; gs=GS_OPTIONS; camInit=0; camMode=0; nlog=0; halfShown=0;
+  u0=home; u1=away; auto_mode=autop; if(!rtg_set_by_rtg) rtg_role=-1; qlen_i=qi; diff_lvl=diff; kickopt=0; night_i=0; wx_i=0; gs=GS_OPTIONS; camInit=0; camMode=0; nlog=0; halfShown=0;
   setup_teams(); stad_i=g_univ[host].stad; configure_stadium(); begin_game();
 }
 int gamescene_result(int *a,int *b){ if(gs==GS_FINAL){ *a=G.score[0]; *b=G.score[1]; return 1; } return 0; }
+void gamescene_rtg(int home,int away,int host,int qi,int diff,int role,int nth,int autop){
+  play_set_focus_auto(autop);
+  memset(&rg,0,sizeof rg); rtg_set_by_rtg=1; rtg_role=role; rtg_nth=nth; gamescene_dynasty(home,away,host,qi,diff,0); rtg_set_by_rtg=0;
+}
+void gamescene_rtg_end(void){ rtg_role=-1; }
+int gamescene_rtg_result(int *a,int *b,RtgGame *out){ *out=rg; return gamescene_result(a,b); }
 static void options_update(const Pad *p){
   const int N=10;
   if(p->pressed&PSP_CTRL_DOWN){ optSel=(optSel+1)%N; audio_play(SFX_BLIP); } if(p->pressed&PSP_CTRL_UP){ optSel=(optSel+N-1)%N; audio_play(SFX_BLIP); }

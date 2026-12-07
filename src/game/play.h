@@ -18,3 +18,7 @@ void play_set_difficulty(int d);                 /* 0 rookie, 1 varsity, 2 all-a
 void play_set_input_basis(float fx,float fz);    /* camera forward on ground (analog is camera-relative) */
 int  play_phase_is_pass(void);
 void play_apply_team_ratings(void);
+void play_set_focus(int role,int nth);           /* Road to Glory: control only this role (-1 = off); team 0 only */
+int  play_focus_index(void);
+void play_stat_info(int *carrier,int *tackler,int *catcher,int *thrower,int *intBy);
+void play_set_focus_auto(int a);               /* dev/assist: CPU plays the focus player too (stats still tracked) */
