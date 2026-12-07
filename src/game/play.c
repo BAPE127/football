@@ -485,9 +485,12 @@ static void separation(void){
     if(d2<r*r&&d2>1e-6f){ float d=sqrtf(d2),push=(r-d)*0.5f; dx/=d; dz/=d; a->x-=dx*push; a->z-=dz*push; b->x+=dx*push; b->z+=dz*push; } }
 }
 /* ---------- user input ---------- */
+extern int g_qa_fwd;
 static void user_move(int i,const Pad *pd,float dt,float maxf){
   float ix=pd->lx/127.f, iy=-pd->ly/127.f; float mag=sqrtf(ix*ix+iy*iy); if(mag>1) mag=1;
-  float fx=g_fx,fz=g_fz,rx=-fz,rz=fx; float dx=fx*iy+rx*ix, dz=fz*iy+rz*ix;
+  float fx=g_fx,fz=g_fz,rx=-fz,rz=fx;
+  if(g_qa_fwd&&S.ballTeam==S.off){ float wx=(float)ballTeamDir(), wz=0.55f*sinf(S.t*2.2f+i); iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
+  float dx=fx*iy+rx*ix, dz=fz*iy+rz*ix;
   if(mag>0.12f){ float l=sqrtf(dx*dx+dz*dz); dx/=l; dz/=l; float sf=maxf*(mag<0.4f?0.35f:mag<0.85f?0.7f:1.0f); steer(i,g_P[i].x+dx*5,g_P[i].z+dz*5,sf,dt); S.inx=dx; S.inz=dz; }
   else { brake(i,dt); S.inx=S.inz=0; }
 }
@@ -507,7 +510,7 @@ static void tackle_check(void){
   int cand[8],nc=0;
   for(int i=0;i<22;i++){ if(teamOf(i)==ct||A[i].stun>0||A[i].eng>=0) continue; float r=1.35f+((A[i].act==A_DIVE&&A[i].actT>0)?0.9f:0); if(dist(i,c)<r&&nc<8) cand[nc++]=i; }
   for(int k=0;k<nc;k++){ int d=cand[k]; Act *da=&A[d]; if(da->cd>0) continue; da->cd=0.3f;
-    float p=0.72f+(da->tac-ca->bt)*0.004f+0.12f*(nc-1); float s=spd(c); p-=clampi((s-5.f)*0.015f,0,0.07f);
+    float p=0.72f+(da->tac-ca->bt)*0.004f+0.12f*(nc-1); if(S.type==PT_RUN||S.type==PT_PASS){ float prog=S.dir*(g_P[c].x-S.los); p+=clampi((prog-6.f)*0.008f,0,0.12f); } float s=spd(c); p-=clampi((s-5.f)*0.015f,0,0.07f);
     if(ca->evadeT>0) p-=ca->evade; if(ca->hasRead==2&&ca->actT>0&&k==0) p-=0.30f; if(A[d].act==A_DIVE&&A[d].actT>0) p-=0.08f;
     if(c==S.qb&&S.type==PT_PASS&&!S.qbCrossed) p=0.85f+(da->tac-70)*0.003f;
     if(R()<p){ float fp=clampi(0.05f+(da->str-ca->bt)*0.0005f,0.015f,0.1f); if(c==S.qb&&!S.qbCrossed) fp=0.12f; if(R()<fp) fumble(c,d); else tackled(c,d); return; }
