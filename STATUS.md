@@ -23,7 +23,15 @@ Verified with screenshots in `test_out/` (not committed). Controls are in the in
 - Crowd is a static texture (no animation). Stadiums are templates, not real-stadium replicas.
 - Audio still tone/noise placeholders.
 
-## NOT implemented yet
-Football gameplay (Phase 3), team database, all real menus, creators, Dynasty, recruiting, Road to Glory, tournaments, saves.
+## Phase 3 (gameplay) — status
+Implemented: rules engine (downs, scoring, XP/2pt, FG, punts, kickoffs, safeties, college OT, clock, penalties hooks), CPU play-calling, 22-player actors (OL/DL engagement, routes, man/zone/blitz, pass/catch/INT, tackles, kicks/returns), game-flow state machine (options, presnap call menu, live, result, halftime, final, pause), HUD, user controls.
+Tested: ONLY CPU-vs-CPU autoplay in headless PPSSPP (full games to FINAL incl. OT). Latest run: 13-10, pass 12/15 227 yds, 21 rushes 158 yds, 2 punts, FG 1/1.
+Known issues / UNVERIFIED:
+- Balance is only roughly tuned (~7.5 yd/carry still high, 0 sacks/INTs/fumbles seen in sample); one sample game, seed not varied by run_auto SHIFT.
+- User-controlled passing/running/defense, play-call menu, halftime/final screens, penalties, onside/kneel/spike were NOT screenshot- or hands-on verified.
+- Real 30 fps on device unverified.
 
-## Next: Phase 3 — football simulation on the field (rules, play calling, passing/running/tackling, AI)
+## NOT implemented yet
+Team database, real menus, creators, Dynasty, recruiting, Road to Glory, tournaments, saves.
+
+## Next: Phase 4 — university database, team select, presentation polish; plus Phase 3 verification/balance debt above

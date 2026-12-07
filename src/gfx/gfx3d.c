@@ -16,8 +16,18 @@ void g3_depth(int test,int write){
   if(test) sceGuEnable(GU_DEPTH_TEST); else sceGuDisable(GU_DEPTH_TEST);
   sceGuDepthMask(write?GU_FALSE:GU_TRUE);
 }
+static Cam pc;
+int g3_project(float x,float y,float z,float *sx,float *sy){
+  float f[3]={pc.target[0]-pc.eye[0],pc.target[1]-pc.eye[1],pc.target[2]-pc.eye[2]}; float l=sqrtf(f[0]*f[0]+f[1]*f[1]+f[2]*f[2]); for(int i=0;i<3;i++) f[i]/=l;
+  float r[3]={-f[2],0,f[0]}; float rl=sqrtf(r[0]*r[0]+r[2]*r[2]); if(rl<1e-5f) return 0; r[0]/=rl; r[2]/=rl;
+  float u[3]={r[1]*f[2]-r[2]*f[1], r[2]*f[0]-r[0]*f[2], r[0]*f[1]-r[1]*f[0]};
+  float d[3]={x-pc.eye[0],y-pc.eye[1],z-pc.eye[2]};
+  float zc=d[0]*f[0]+d[1]*f[1]+d[2]*f[2]; if(zc<0.5f) return 0;
+  float xc=d[0]*r[0]+d[1]*r[1]+d[2]*r[2], yc=d[0]*u[0]+d[1]*u[1]+d[2]*u[2];
+  float th=tanf(pc.fov*0.5f*3.14159265f/180.f);
+  *sx=240+(xc/zc)/(th*(480.f/272.f))*240; *sy=136-(yc/zc)/th*136; return 1; }
 void g3_begin(const Cam *c){
-  g3_tris=0;
+  pc=*c; g3_tris=0;
   sceGuDepthFunc(GU_GEQUAL); sceGuDisable(GU_CULL_FACE); sceGuDisable(GU_TEXTURE_2D);
   sceGumMatrixMode(GU_PROJECTION); sceGumLoadIdentity(); sceGumPerspective(c->fov,(float)SCR_W/SCR_H,0.6f,500.0f);
   ScePspFVector3 e={c->eye[0],c->eye[1],c->eye[2]}, t={c->target[0],c->target[1],c->target[2]}, up={0,1,0};

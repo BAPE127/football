@@ -21,3 +21,5 @@ uint32_t g3_shade(uint32_t abgr, float f);
 extern int g3_tris;                /* triangles submitted this frame (stats) */
 /* textures: 0 = crowd (64x64, generated) */
 void g3_crowd_generate(uint32_t a, uint32_t b);
+
+int g3_project(float x,float y,float z,float *sx,float *sy);   /* world -> 480x272 screen, returns 0 if behind camera */

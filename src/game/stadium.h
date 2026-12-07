@@ -9,3 +9,4 @@ void stadium_configure(const StadiumCfg *c);   /* rebuilds crowd texture + light
 void stadium_draw_sky(void);                    /* 2D gradient, call before g3_begin */
 void stadium_draw(const Cam *cam, float time);  /* field, stands, props; leaves depth test on */
 void stadium_draw_weather(const Cam *cam, float time);
+void stadium_set_score(int a,int b);

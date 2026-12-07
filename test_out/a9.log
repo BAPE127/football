@@ -1,0 +1,163 @@
+[CFD] frame=60
+[CFD] frame=120
+[PBP] GAME START q=1 min auto=1 diff=1
+[CFD] frame=180
+[CFD] frame=240
+[CFD] frame=300
+[DBG] kick land type=5 lx=45.3 lz=-6.5 ret=(45.3,-6.4) dd=0.0 ez=0
+[PBP] Q1 15:00 CRM 1st&10@OWN 35 | KICKOFF KICK RETURNED | CRM 0 - NVY 0
+[CFD] frame=360
+[CFD] frame=420
+[PBP] Q1 14:24 NVY 1st&10@OWN 12 | INCOMPLETE PASS | CRM 0 - NVY 0
+[DBG] run t=0.33 c=9(QB) x=42.1 z=0.0 v=0.4 nearest=13(DL) d=4.4 dv=1.1 job=6 eng=2 stun=0.00
+[DBG] run t=0.67 c=9(QB) x=42.1 z=0.0 v=0.0 nearest=13(DL) d=4.7 dv=1.1 job=6 eng=2 stun=0.00
+[DBG] run t=1.00 c=10(RB) x=40.6 z=-2.5 v=7.9 nearest=14(DL) d=2.9 dv=0.4 job=6 eng=-1 stun=0.00
+[DBG] run t=1.33 c=10(RB) x=39.2 z=-5.1 v=9.6 nearest=14(DL) d=2.5 dv=3.0 job=6 eng=3 stun=0.00
+[CFD] frame=480
+[DBG] run t=1.70 c=10(RB) x=37.4 z=-7.8 v=9.1 nearest=19(CB) d=3.7 dv=4.7 job=8 eng=-1 stun=0.00
+[DBG] run t=2.03 c=10(RB) x=35.1 z=-9.9 v=9.2 nearest=19(CB) d=2.5 dv=3.2 job=8 eng=-1 stun=0.00
+[DBG] run t=2.37 c=10(RB) x=32.5 z=-11.4 v=8.9 nearest=17(LB) d=3.6 dv=5.0 job=8 eng=-1 stun=0.00
+[DBG] run t=2.70 c=10(RB) x=29.4 z=-11.7 v=9.5 nearest=16(LB) d=3.4 dv=9.6 job=8 eng=-1 stun=0.00
+[PBP] Q1 13:40 NVY 2nd&10@OWN 12 | GAIN OF 11 YDS | CRM 0 - NVY 0
+[CFD] frame=540
+[CFD] frame=600
+[PBP] Q1 11:44 NVY 1st&10@OWN 23 | GAIN OF 20 YDS | CRM 0 - NVY 0
+[DBG] run t=0.33 c=9(QB) x=8.8 z=0.0 v=1.6 nearest=12(DL) d=2.0 dv=1.1 job=6 eng=1 stun=0.00
+[DBG] run t=0.67 c=9(QB) x=8.9 z=0.0 v=0.0 nearest=12(DL) d=2.4 dv=1.1 job=6 eng=1 stun=0.00
+[DBG] run t=1.00 c=10(RB) x=8.1 z=-1.2 v=6.8 nearest=13(DL) d=1.6 dv=0.9 job=6 eng=2 stun=0.00
+[PBP] Q1 10:18 NVY 1st&10@OWN 43 | LOSS OF 1 YDS | CRM 0 - NVY 0
+[CFD] frame=660
+[DBG] run t=0.33 c=9(QB) x=9.4 z=0.0 v=3.0 nearest=13(DL) d=2.4 dv=1.1 job=6 eng=2 stun=0.00
+[DBG] run t=0.67 c=9(QB) x=10.7 z=0.0 v=4.6 nearest=13(DL) d=4.0 dv=1.1 job=6 eng=2 stun=0.00
+[DBG] run t=1.00 c=9(QB) x=12.2 z=0.0 v=3.4 nearest=14(DL) d=5.7 dv=0.8 job=6 eng=-1 stun=0.00
+[DBG] run t=1.33 c=9(QB) x=12.9 z=0.0 v=0.6 nearest=14(DL) d=6.1 dv=2.6 job=6 eng=3 stun=0.00
+[DBG] run t=1.70 c=9(QB) x=13.0 z=0.0 v=0.0 nearest=14(DL) d=6.3 dv=1.1 job=6 eng=3 stun=0.00
+[DBG] run t=2.03 c=10(RB) x=12.5 z=-1.3 v=5.3 nearest=14(DL) d=5.9 dv=1.1 job=6 eng=3 stun=0.00
+[CFD] frame=720
+[DBG] run t=2.37 c=10(RB) x=13.8 z=-1.2 v=2.0 nearest=14(DL) d=7.4 dv=0.8 job=6 eng=3 stun=0.00
+[DBG] run t=2.70 c=10(RB) x=13.8 z=-1.6 v=2.6 nearest=14(DL) d=7.7 dv=0.8 job=6 eng=3 stun=0.00
+[DBG] run t=3.03 c=10(RB) x=12.6 z=-2.4 v=6.3 nearest=14(DL) d=6.8 dv=0.8 job=6 eng=3 stun=0.00
+[DBG] run t=3.37 c=10(RB) x=10.7 z=-4.1 v=8.4 nearest=18(CB) d=3.7 dv=10.4 job=8 eng=-1 stun=0.00
+[DBG] run t=3.70 c=10(RB) x=8.6 z=-5.7 v=7.8 nearest=18(CB) d=2.0 dv=7.6 job=8 eng=-1 stun=0.00
+[DBG] run t=4.03 c=10(RB) x=5.8 z=-6.2 v=9.6 nearest=14(DL) d=4.9 dv=1.2 job=6 eng=3 stun=0.00
+[CFD] frame=780
+[DBG] run t=4.37 c=10(RB) x=2.7 z=-5.8 v=9.5 nearest=14(DL) d=4.9 dv=1.3 job=6 eng=3 stun=0.00
+[DBG] run t=4.70 c=10(RB) x=-0.3 z=-5.1 v=9.6 nearest=21(S) d=0.9 dv=2.1 job=8 eng=-1 stun=0.55
+[DBG] run t=5.03 c=10(RB) x=-3.3 z=-4.8 v=9.0 nearest=20(S) d=3.0 dv=8.0 job=8 eng=-1 stun=0.00
+[DBG] run t=5.37 c=10(RB) x=-6.3 z=-4.0 v=9.5 nearest=17(LB) d=3.2 dv=4.2 job=8 eng=-1 stun=0.00
+[DBG] run t=5.70 c=10(RB) x=-9.5 z=-4.0 v=9.6 nearest=17(LB) d=3.4 dv=7.0 job=8 eng=-1 stun=0.00
+[DBG] run t=6.03 c=10(RB) x=-12.7 z=-4.0 v=9.6 nearest=17(LB) d=3.7 dv=9.1 job=8 eng=-1 stun=0.00
+[CFD] frame=840
+[DBG] run t=6.37 c=10(RB) x=-15.9 z=-4.0 v=9.6 nearest=17(LB) d=3.6 dv=9.5 job=8 eng=-1 stun=0.00
+[DBG] run t=6.70 c=10(RB) x=-19.1 z=-4.0 v=9.6 nearest=17(LB) d=3.6 dv=9.5 job=8 eng=-1 stun=0.00
+[DBG] run t=7.03 c=10(RB) x=-22.2 z=-4.0 v=9.6 nearest=17(LB) d=3.6 dv=9.5 job=8 eng=-1 stun=0.00
+[DBG] run t=7.37 c=10(RB) x=-25.4 z=-4.0 v=9.6 nearest=17(LB) d=3.6 dv=9.5 job=8 eng=-1 stun=0.00
+[DBG] run t=7.70 c=10(RB) x=-28.6 z=-4.0 v=9.6 nearest=17(LB) d=3.6 dv=9.5 job=8 eng=-1 stun=0.00
+[DBG] run t=8.03 c=10(RB) x=-31.8 z=-4.0 v=9.6 nearest=17(LB) d=3.7 dv=9.5 job=8 eng=-1 stun=0.00
+[CFD] frame=900
+[DBG] run t=8.37 c=10(RB) x=-35.0 z=-4.0 v=9.6 nearest=17(LB) d=3.7 dv=9.5 job=8 eng=-1 stun=0.00
+[DBG] run t=8.67 c=10(RB) x=-37.9 z=-4.0 v=9.6 nearest=17(LB) d=3.7 dv=9.5 job=8 eng=-1 stun=0.00
+[DBG] run t=9.00 c=10(RB) x=-41.1 z=-4.0 v=9.6 nearest=17(LB) d=3.7 dv=9.5 job=8 eng=-1 stun=0.00
+[DBG] run t=9.33 c=10(RB) x=-44.2 z=-4.0 v=9.6 nearest=17(LB) d=3.7 dv=9.5 job=8 eng=-1 stun=0.00
+[DBG] run t=9.67 c=10(RB) x=-47.4 z=-4.0 v=9.6 nearest=17(LB) d=3.7 dv=9.5 job=8 eng=-1 stun=0.00
+[DBG] TD team=1 type=0 t=9.97 carrier=10 x=-50.3 ballTeam=1 off=1 turned=0
+[PBP] Q1 06:39 NVY 2nd&11@OWN 42 | TOUCHDOWN NVY | CRM 0 - NVY 6
+[CFD] frame=960
+[CFD] frame=1020
+[PBP] Q1 06:39 NVY 2nd&11@OPP 15 | XP GOOD | CRM 0 - NVY 7
+[CFD] frame=1080
+[CFD] frame=1140
+[DBG] kick land type=5 lx=-47.6 lz=-7.1 ret=(-47.6,-7.0) dd=0.0 ez=0
+[CFD] frame=1200
+[PBP] Q1 06:39 NVY 1st&10@OWN 35 | KICKOFF KICK RETURNED | CRM 0 - NVY 7
+[CFD] frame=1260
+[DBG] run t=0.33 c=9(QB) x=-38.8 z=0.0 v=1.6 nearest=13(DL) d=2.3 dv=1.1 job=6 eng=2 stun=0.00
+[DBG] run t=0.67 c=9(QB) x=-38.9 z=0.0 v=0.0 nearest=13(DL) d=2.7 dv=1.1 job=6 eng=2 stun=0.00
+[DBG] run t=1.00 c=10(RB) x=-38.3 z=-1.2 v=7.0 nearest=12(DL) d=2.2 dv=2.0 job=6 eng=1 stun=0.00
+[DBG] run t=1.33 c=10(RB) x=-36.7 z=-2.3 v=7.3 nearest=11(DL) d=1.1 dv=0.9 job=6 eng=0 stun=0.55
+[DBG] run t=1.70 c=10(RB) x=-34.4 z=-4.1 v=8.0 nearest=11(DL) d=1.8 dv=0.9 job=6 eng=0 stun=0.18
+[CFD] frame=1320
+[DBG] run t=2.03 c=10(RB) x=-32.5 z=-5.6 v=6.2 nearest=16(LB) d=2.9 dv=5.7 job=8 eng=-1 stun=0.00
+[PBP] Q1 06:05 CRM 1st&10@OWN 13 | GAIN OF 6 YDS | CRM 0 - NVY 7
+[DBG] run t=0.33 c=8(QB) x=-32.5 z=0.0 v=1.6 nearest=12(DL) d=2.0 dv=1.1 job=6 eng=1 stun=0.00
+[DBG] run t=0.67 c=8(QB) x=-32.6 z=0.0 v=0.0 nearest=12(DL) d=2.5 dv=1.1 job=6 eng=1 stun=0.00
+[DBG] run t=1.00 c=10(RB) x=-33.3 z=-0.9 v=7.7 nearest=12(DL) d=3.6 dv=0.9 job=6 eng=1 stun=0.00
+[DBG] run t=1.33 c=10(RB) x=-31.1 z=-2.0 v=7.6 nearest=11(DL) d=2.0 dv=0.8 job=6 eng=0 stun=0.00
+[CFD] frame=1380
+[DBG] run t=1.70 c=10(RB) x=-29.2 z=-4.2 v=8.2 nearest=11(DL) d=2.1 dv=1.0 job=6 eng=0 stun=0.00
+[DBG] run t=2.03 c=10(RB) x=-27.4 z=-6.2 v=7.0 nearest=14(LB) d=4.2 dv=6.0 job=8 eng=-1 stun=0.00
+[DBG] run t=2.37 c=10(RB) x=-25.6 z=-7.1 v=5.0 nearest=14(LB) d=1.1 dv=5.3 job=8 eng=-1 stun=0.00
+[DBG] run t=2.70 c=10(RB) x=-23.5 z=-7.2 v=7.8 nearest=15(LB) d=2.6 dv=2.3 job=8 eng=-1 stun=0.00
+[PBP] Q1 04:11 CRM 2nd&4@OWN 19 | GAIN OF 9 YDS | CRM 0 - NVY 7
+[DBG] run t=0.33 c=8(QB) x=-23.3 z=0.0 v=3.1 nearest=13(DL) d=2.4 dv=1.1 job=6 eng=2 stun=0.00
+[CFD] frame=1440
+[DBG] run t=0.67 c=8(QB) x=-24.7 z=0.0 v=4.6 nearest=13(DL) d=4.0 dv=1.1 job=6 eng=2 stun=0.00
+[DBG] run t=1.00 c=8(QB) x=-26.1 z=0.0 v=3.4 nearest=15(LB) d=4.7 dv=1.3 job=7 eng=9 stun=0.00
+[DBG] run t=1.33 c=8(QB) x=-26.8 z=0.0 v=0.4 nearest=15(LB) d=5.8 dv=1.8 job=7 eng=-1 stun=0.00
+[DBG] run t=1.70 c=8(QB) x=-26.9 z=0.0 v=0.0 nearest=19(CB) d=4.8 dv=10.8 job=7 eng=-1 stun=0.00
+[DBG] run t=2.03 c=8(QB) x=-26.9 z=0.0 v=0.0 nearest=19(CB) d=4.9 dv=7.6 job=7 eng=-1 stun=0.00
+[DBG] run t=2.37 c=10(RB) x=-26.9 z=-0.8 v=5.7 nearest=19(CB) d=4.6 dv=5.1 job=7 eng=-1 stun=0.00
+[CFD] frame=1500
+[DBG] run t=2.70 c=10(RB) x=-28.0 z=0.2 v=2.5 nearest=19(CB) d=5.7 dv=4.8 job=7 eng=-1 stun=0.00
+[DBG] run t=3.03 c=10(RB) x=-28.1 z=0.5 v=1.3 nearest=19(CB) d=4.8 dv=1.3 job=7 eng=5 stun=0.00
+[DBG] run t=3.37 c=10(RB) x=-27.4 z=-0.2 v=5.0 nearest=19(CB) d=3.9 dv=1.4 job=7 eng=5 stun=0.00
+[DBG] run t=3.70 c=10(RB) x=-25.8 z=-1.7 v=8.7 nearest=19(CB) d=2.6 dv=1.5 job=7 eng=5 stun=0.00
+[DBG] run t=4.03 c=10(RB) x=-23.8 z=-3.7 v=8.1 nearest=20(S) d=3.1 dv=9.8 job=8 eng=-1 stun=0.00
+[DBG] run t=4.37 c=10(RB) x=-21.7 z=-5.3 v=8.5 nearest=20(S) d=1.2 dv=0.8 job=8 eng=-1 stun=0.42
+[CFD] frame=1560
+[DBG] run t=4.70 c=10(RB) x=-19.2 z=-6.2 v=7.9 nearest=20(S) d=3.7 dv=0.1 job=8 eng=-1 stun=0.08
+[DBG] run t=5.03 c=10(RB) x=-16.3 z=-6.2 v=9.0 nearest=21(S) d=3.5 dv=5.2 job=8 eng=-1 stun=0.00
+[DBG] run t=5.37 c=10(RB) x=-13.3 z=-6.2 v=9.0 nearest=15(LB) d=6.0 dv=1.3 job=7 eng=9 stun=0.00
+[DBG] run t=5.70 c=10(RB) x=-10.3 z=-6.2 v=9.0 nearest=15(LB) d=7.6 dv=0.8 job=7 eng=-1 stun=0.00
+[DBG] run t=6.03 c=10(RB) x=-7.3 z=-6.2 v=9.0 nearest=20(S) d=7.6 dv=10.0 job=8 eng=-1 stun=-0.02
+[DBG] run t=6.37 c=10(RB) x=-4.3 z=-6.2 v=9.0 nearest=20(S) d=7.2 dv=10.0 job=8 eng=-1 stun=-0.02
+[CFD] frame=1620
+[DBG] run t=6.70 c=10(RB) x=-1.3 z=-6.2 v=9.0 nearest=20(S) d=6.9 dv=10.0 job=8 eng=-1 stun=-0.02
+[DBG] run t=7.03 c=10(RB) x=1.7 z=-6.2 v=9.0 nearest=20(S) d=6.6 dv=10.0 job=8 eng=-1 stun=-0.02
+[DBG] run t=7.37 c=10(RB) x=4.7 z=-6.2 v=9.0 nearest=20(S) d=6.3 dv=10.0 job=8 eng=-1 stun=-0.02
+[DBG] run t=7.70 c=10(RB) x=7.7 z=-6.2 v=9.0 nearest=17(CB) d=5.9 dv=10.8 job=7 eng=-1 stun=0.00
+[DBG] run t=8.03 c=10(RB) x=10.7 z=-6.2 v=9.0 nearest=17(CB) d=5.1 dv=10.8 job=7 eng=-1 stun=0.00
+[DBG] run t=8.37 c=10(RB) x=13.7 z=-6.2 v=9.0 nearest=17(CB) d=4.5 dv=10.8 job=7 eng=-1 stun=0.00
+[CFD] frame=1680
+[DBG] run t=8.67 c=10(RB) x=16.4 z=-6.2 v=9.0 nearest=17(CB) d=3.9 dv=10.8 job=7 eng=-1 stun=0.00
+[DBG] run t=9.00 c=10(RB) x=19.4 z=-6.2 v=9.0 nearest=17(CB) d=3.3 dv=10.8 job=7 eng=-1 stun=0.00
+[DBG] run t=9.33 c=10(RB) x=22.4 z=-6.2 v=9.0 nearest=17(CB) d=2.7 dv=10.8 job=7 eng=-1 stun=0.00
+[DBG] run t=9.67 c=10(RB) x=25.4 z=-6.2 v=9.0 nearest=17(CB) d=2.1 dv=10.8 job=7 eng=-1 stun=0.00
+[DBG] run t=10.00 c=10(RB) x=28.4 z=-6.2 v=9.0 nearest=17(CB) d=1.5 dv=10.8 job=7 eng=-1 stun=0.00
+[PBP] Q1 00:28 CRM 1st&10@OWN 29 | GAIN OF 52 YDS | CRM 0 - NVY 7
+[CFD] frame=1740
+[DBG] run t=0.33 c=9(QB) x=26.1 z=0.0 v=0.4 nearest=13(DL) d=4.5 dv=1.1 job=6 eng=2 stun=0.00
+[DBG] run t=0.67 c=9(QB) x=26.1 z=0.0 v=0.0 nearest=13(DL) d=4.9 dv=1.1 job=6 eng=2 stun=0.00
+[DBG] run t=1.00 c=10(RB) x=27.4 z=-2.4 v=7.7 nearest=11(DL) d=3.8 dv=0.8 job=6 eng=0 stun=0.00
+[DBG] run t=1.33 c=10(RB) x=29.1 z=-4.6 v=8.8 nearest=11(DL) d=3.0 dv=1.0 job=6 eng=0 stun=0.00
+[DBG] run t=1.70 c=10(RB) x=31.8 z=-6.4 v=8.5 nearest=11(DL) d=3.3 dv=3.0 job=6 eng=-1 stun=0.00
+[DBG] run t=2.03 c=10(RB) x=34.5 z=-6.8 v=8.3 nearest=16(LB) d=2.3 dv=6.5 job=8 eng=-1 stun=0.00
+[CFD] frame=1800
+[DBG] run t=2.37 c=10(RB) x=37.5 z=-6.8 v=9.1 nearest=11(DL) d=3.0 dv=7.7 job=6 eng=-1 stun=0.00
+[DBG] run t=2.70 c=10(RB) x=40.4 z=-5.9 v=9.2 nearest=11(DL) d=3.2 dv=8.4 job=6 eng=-1 stun=0.00
+[DBG] run t=3.03 c=10(RB) x=42.9 z=-4.5 v=8.5 nearest=17(CB) d=0.6 dv=1.6 job=8 eng=-1 stun=0.48
+[DBG] run t=3.37 c=10(RB) x=45.2 z=-3.5 v=8.2 nearest=17(CB) d=1.6 dv=0.2 job=8 eng=-1 stun=0.15
+[DBG] run t=3.70 c=10(RB) x=47.5 z=-2.2 v=8.3 nearest=11(DL) d=2.5 dv=9.1 job=6 eng=-1 stun=0.00
+[DBG] TD team=0 type=0 t=4.03 carrier=10 x=50.0 ballTeam=0 off=0 turned=0
+[DBG] run t=4.03 c=10(RB) x=50.0 z=-1.3 v=8.8 nearest=11(DL) d=2.1 dv=9.1 job=6 eng=-1 stun=0.00
+[PBP] Q2 14:00 CRM 1st&10@OPP 20 | TOUCHDOWN CRM | CRM 6 - NVY 7
+[CFD] frame=1860
+[CFD] frame=1920
+[PBP] Q2 14:00 CRM 1st&10@OPP 15 | XP GOOD | CRM 7 - NVY 7
+[CFD] frame=1980
+[CFD] frame=2040
+[DBG] kick land type=5 lx=41.9 lz=-3.8 ret=(41.9,-3.7) dd=0.0 ez=0
+[CFD] frame=2100
+[PBP] Q2 14:00 CRM 1st&10@OWN 35 | KICKOFF KICK RETURNED | CRM 7 - NVY 7
+[CFD] frame=2160
+[CFD] frame=2220
+[PBP] Q2 13:06 NVY 1st&10@OWN 12 | GAIN OF 7 YDS | CRM 7 - NVY 7
+[DBG] run t=0.33 c=8(QB) x=32.3 z=0.0 v=1.6 nearest=12(DL) d=2.0 dv=1.1 job=6 eng=1 stun=0.00
+[DBG] run t=0.67 c=8(QB) x=32.5 z=0.0 v=0.0 nearest=12(DL) d=2.5 dv=1.1 job=6 eng=1 stun=0.00
+[DBG] run t=1.00 c=10(RB) x=32.8 z=-0.9 v=8.0 nearest=13(DL) d=3.0 dv=1.0 job=6 eng=2 stun=0.00
+[CFD] frame=2280
+[DBG] run t=1.33 c=10(RB) x=30.5 z=-1.5 v=0.0 nearest=13(DL) d=1.0 dv=0.2 job=6 eng=2 stun=0.00
+[PBP] Q2 11:36 NVY 2nd&3@OWN 20 | GAIN OF 0 YDS | CRM 7 - NVY 7
+[CFD] frame=2340
+[CFD] frame=2400
+TIMEOUT (emulated)

@@ -184,3 +184,4 @@ void stadium_draw_weather(const Cam *cam,float time){
   }
   g3_depth(1,0); g3_prim(GU_LINES,v,n); g3_depth(1,1);
 }
+void stadium_set_score(int a,int b){ C.scoreA=a; C.scoreB=b; }

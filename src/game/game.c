@@ -3,22 +3,27 @@
 #include <stdio.h>
 #include "../core/cfd.h"
 
-static const char *items[]={"PLAY NOW (3D VIEWER)","DYNASTY","ROAD TO GLORY","TOURNAMENT","TEAM CREATOR","PLAYER CREATOR","ROSTERS","STATISTICS","SETTINGS"};
+static const char *items[]={"PLAY NOW","DYNASTY","ROAD TO GLORY","TOURNAMENT","TEAM CREATOR","PLAYER CREATOR","ROSTERS","STATISTICS","3D VIEWER (DEV)"};
 #define NI 9
 static int sel, in3d; static char status[64]="";
 void scene_init(void); int scene_update(const Pad*); void scene_draw(void);
+void gamescene_init(void); int gamescene_update(const Pad*); void gamescene_draw(void);
+static int ingame;
 
 void game_init(void){}
 void game_update(const Pad *p){
+  if(ingame){ if(gamescene_update(p)) ingame=0; return; }
   if(in3d){ if(scene_update(p)) in3d=0; return; }
   if(p->pressed&PSP_CTRL_DOWN){ sel=(sel+1)%NI; audio_play(SFX_BLIP); }
   if(p->pressed&PSP_CTRL_UP){ sel=(sel+NI-1)%NI; audio_play(SFX_BLIP); }
-  if(p->pressed&PSP_CTRL_CROSS && sel==0){ scene_init(); in3d=1; audio_play(SFX_WHISTLE); }
+  if(p->pressed&PSP_CTRL_CROSS && sel==0){ gamescene_init(); ingame=1; audio_play(SFX_WHISTLE); }
+  else if(p->pressed&PSP_CTRL_CROSS && sel==8){ scene_init(); in3d=1; }
   else if(p->pressed&PSP_CTRL_CROSS){ snprintf(status,sizeof status,"%s: not implemented yet",items[sel]); audio_play(SFX_WHISTLE); }
   if(p->pressed&PSP_CTRL_CIRCLE){ audio_play(SFX_THUD); }
   if(p->pressed&PSP_CTRL_TRIANGLE){ audio_play(SFX_CROWD); }
 }
 void game_draw(void){
+  if(ingame){ gamescene_draw(); return; }
   if(in3d){ scene_draw(); return; }
   /* backdrop: night sky -> field green with yard lines */
   gfx_rect_grad(0,0,480,150,RGBA(8,12,28,255),RGBA(30,40,80,255));

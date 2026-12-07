@@ -1,0 +1,20 @@
+#pragma once
+#include "fb.h"
+#include "../core/cfd.h"
+extern Player g_P[22];                 /* 0..10 = team on offense/kicking, 11..21 = defense/receiving */
+void play_prepare(const Game *g, PlayType pt, int form, int dform);   /* line players up (call again when formation changes) */
+void play_begin(const Game *g, PlayType pt, const OCall *oc, const DCall *dc, int userOff, int userDef);
+void play_snap(void);
+int  play_update(const Pad *pad, float dt);     /* 1 = outcome ready (dead ball). Keep calling during the whistle phase. */
+const Outcome *play_outcome(void);
+float play_live_time(void);
+int  play_snapped(void);
+void play_draw(const Game *g);
+void play_focus(float *x,float *z,float *lead);  /* camera focus point */
+int  play_user_actor(void);
+int  play_targets(int out[5]);                   /* eligible receiver actor ids for pass icons (button order) */
+const char *play_status(void);
+void play_set_difficulty(int d);                 /* 0 rookie, 1 varsity, 2 all-american: CPU rating offset */
+void play_set_input_basis(float fx,float fz);    /* camera forward on ground (analog is camera-relative) */
+int  play_phase_is_pass(void);
+void play_apply_team_ratings(void);

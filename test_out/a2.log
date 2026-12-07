@@ -1,0 +1,20 @@
+[CFD] frame=60
+[CFD] frame=120
+[PBP] GAME START q=1 min auto=1 diff=1
+[CFD] frame=180
+[CFD] frame=240
+[CFD] frame=300
+[CFD] frame=360
+[DBG] TD team=0 type=5 t=8.50 carrier=2 x=50.3 ballTeam=0 off=0 turned=0
+[PBP] Q1 15:00 CRM 1st&0@OWN 35 | TOUCHDOWN CRM | CRM 6 - NVY 0
+[CFD] frame=420
+[CFD] frame=480
+[PBP] Q1 15:00 CRM 1st&0@OPP 15 | XP MISSED | CRM 6 - NVY 0
+[CFD] frame=540
+[CFD] frame=600
+[PBP] Q1 15:00 CRM 1st&0@OWN 25 | KICKOFF TOUCHBACK | CRM 6 - NVY 0
+[CFD] frame=660
+[CFD] frame=720
+[CFD] frame=780
+[CFD] frame=840
+TIMEOUT (emulated)
