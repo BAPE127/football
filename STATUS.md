@@ -88,6 +88,10 @@ Done and tested (headless PPSSPP, `scripts/qa.sh`: 15/15 pass):
 Known issues / UNVERIFIED (honest list):
 - Never run on real TrimUI hardware; only PPSSPPHeadless. Real-device frame pace and button feel are untested.
 - Human hands-on control was never tested (headless can only inject button presses).
-- Gameplay balance: across 4 seeded CPU-vs-CPU games there were 0 interceptions and 0 fumbles (both code paths exist: INT in resolve_catch, fumble ~1.2% per tackle; rates look too low but are unquantified and untuned), and rushing yards per carry varied widely (2.6-18.9). Scores were plausible (10-28 pts). Not tuned.
+- Turnover tuning (done after the first Phase 8 push): root cause of "0 fumbles" was that the fumbler recovered his own ball instantly (he was never stunned). Fixed that, widened the defender interception window (1.4->2.4 yd, 0.22->0.45 base) and raised fumble odds (~1.2%->~5% per tackle, QB 12%). Result over 8 seeded CPU-vs-CPU games: 17 fumbles (4 lost) and 7 interception events (stat line shows 13 turnovers because fumbles lost on pass plays are counted in the "int" column). That is ~1.6 turnovers/game, close to college norms but from a tiny sample; not tuned further.
+- Still unbalanced: passing is too easy (~14 yds/attempt, 65-85% completions in many games) and rushing yards per carry vary wildly (1-19) from seed to seed; QB sacks/fumbles on sacks are lightly modelled.
 - Saves are plain files in SAVEDATA folders, not the PSP savedata utility: no SFO/icons, so they do not appear in the XMB/PPSSPP save list (but persist in PPSSPP's memory stick folder).
 - Multi-year Dynasty balance unverified; 32-team tournament round view shows only 8 matches; items listed in Phase 3-7 gaps above remain.
+
+## Not implemented (full list, so nothing is implied)
+Injuries, coach carousel, transfer portal, Heisman/awards, depth-chart editing, in-season recruiting, alternate helmet/stripe uniform designs, custom tournament brackets, PSP savedata-utility (SFO/XMB) saves, online/ad-hoc multiplayer, real-hardware verification, hand-played control verification, assisted tackles/special-teams stats, full 32-team first-round display.

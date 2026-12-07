@@ -297,7 +297,7 @@ static void tackled(int carrier,int tackler){
 static void fumble(int from,int by){
   (void)by; if(S.resolved||S.b.st==B_LOOSE) return;
   Player *p=&g_P[from]; S.b.x=p->x; S.b.z=p->z; S.b.y=1.0f; S.b.vx=p->vx*0.5f+Rr(-2,2); S.b.vz=p->vz*0.5f+Rr(-2,2); S.b.vy=Rr(3,5);
-  S.b.st=B_LOOSE; S.carrier=-1; S.fumbleBy=from; say("FUMBLE!"); A[from].act=A_FALL; A[from].actT=0.6f; S.b.t=0;
+  S.b.st=B_LOOSE; S.carrier=-1; S.fumbleBy=from; printf("[EVT] FUMBLE\n"); say("FUMBLE!"); A[from].act=A_FALL; A[from].actT=0.6f; A[from].stun=0.8f; S.b.t=0;
 }
 static void launch_pass(float fx,float fy,float fz,float tx,float tz,float T,float H){
   S.b.st=B_PASS; S.b.fx=fx; S.b.fy=fy; S.b.fz=fz; S.b.tx=tx; S.b.tz=tz; S.b.ty=1.4f; S.b.T=T; S.b.t=0; S.b.H=H; S.carrier=-1;
@@ -333,10 +333,10 @@ static void resolve_catch(void){
     float p=0.28f+A[bestR].hnd/100.f*0.62f; if(bestD>=0&&dd<1.2f) p-=0.16f+(A[bestD].cov-70)*0.003f; if(dr>1.2f) p-=0.1f; if(p<0.06f)p=0.06f; if(p>0.97f)p=0.97f;
     if(R()<p){ if(oob){ say("INCOMPLETE"); S.out=(Outcome){0}; S.out.kind=PO_INCOMPLETE; S.out.spotX=lx; S.resolved=1; S.dead=1; S.b.st=B_DEAD; return; }
       S.catcher=bestR; give_ball(bestR); S.out.is_pass=1; S.passResolved=1; S.b.st=B_HELD; say("COMPLETE"); player_set_clip(&g_P[bestR],A_CATCH); A[bestR].act=A_CATCH; A[bestR].actT=0.3f; if(S.userOff&&!S.focusOnly) S.userAct=bestR; return; }
-    if(bestD>=0&&dd<1.4f&&R()<0.22f+A[bestD].hnd*0.002f){ S.intBy=bestD; give_ball(bestD); S.turned=1; S.b.st=B_HELD; say("INTERCEPTED!"); if(S.userDef&&!S.focusOnly) S.userAct=bestD; else if(S.userOff) { float bd=1e9f; for(int i=11;i<22;i++){ float d2=dist(i,bestD); (void)d2; } } return; }
+    if(bestD>=0&&dd<2.4f&&R()<0.45f+A[bestD].hnd*0.003f){ S.intBy=bestD; give_ball(bestD); S.turned=1; S.b.st=B_HELD; printf("[EVT] INT\n"); say("INTERCEPTED!"); if(S.userDef&&!S.focusOnly) S.userAct=bestD; else if(S.userOff) { float bd=1e9f; for(int i=11;i<22;i++){ float d2=dist(i,bestD); (void)d2; } } return; }
     say("PASS BROKEN UP"); S.out=(Outcome){0}; S.out.kind=PO_INCOMPLETE; S.out.spotX=lx; S.resolved=1; S.dead=1; S.b.st=B_DEAD; return; }
   /* defender only */
-  if(R()<0.42f+A[bestD].hnd*0.002f){ S.intBy=bestD; give_ball(bestD); S.turned=1; S.b.st=B_HELD; say("INTERCEPTED!"); if(S.userDef&&!S.focusOnly) S.userAct=bestD; return; }
+  if(R()<0.42f+A[bestD].hnd*0.002f){ S.intBy=bestD; give_ball(bestD); S.turned=1; S.b.st=B_HELD; printf("[EVT] INT\n"); say("INTERCEPTED!"); if(S.userDef&&!S.focusOnly) S.userAct=bestD; return; }
   say("INCOMPLETE"); S.out=(Outcome){0}; S.out.kind=PO_INCOMPLETE; S.out.spotX=lx; S.resolved=1; S.dead=1; S.b.st=B_DEAD;
 }
 
@@ -510,7 +510,7 @@ static void tackle_check(void){
     float p=0.62f+(da->tac-ca->bt)*0.004f+0.12f*(nc-1); float s=spd(c); p-=clampi((s-5.f)*0.015f,0,0.07f);
     if(ca->evadeT>0) p-=ca->evade; if(ca->hasRead==2&&ca->actT>0&&k==0) p-=0.30f; if(A[d].act==A_DIVE&&A[d].actT>0) p-=0.08f;
     if(c==S.qb&&S.type==PT_PASS&&!S.qbCrossed) p=0.85f+(da->tac-70)*0.003f;
-    if(R()<p){ float fp=clampi(0.012f+(da->str-ca->bt)*0.0003f,0.003f,0.04f); if(c==S.qb&&!S.qbCrossed) fp=0.045f; if(R()<fp) fumble(c,d); else tackled(c,d); return; }
+    if(R()<p){ float fp=clampi(0.05f+(da->str-ca->bt)*0.0005f,0.015f,0.1f); if(c==S.qb&&!S.qbCrossed) fp=0.12f; if(R()<fp) fumble(c,d); else tackled(c,d); return; }
     else { da->stun=0.55f; g_P[d].vx*=0.3f; g_P[d].vz*=0.3f; if(R()<0.4f) say("BROKEN TACKLE"); }
   }
 }
