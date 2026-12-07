@@ -24,7 +24,7 @@ int play_kick_meter(float *m,int *pressed,float *aim);
 static int userOff,userDef; static float playClock, snapTimer, resultT, bannerT; static char banner[64], banner2[64], flag[64];
 static int menuSel,menuForm,menuActive; static int camMode; static Cam cam; static int camInit; static float focusX,focusZ,tAnim;
 static int clockZero,pausedSel,halfShown; static StadiumCfg cfg; static float losBefore,ytgBefore; static int posBefore,downBefore;
-static const char *CAM_NAMES[3]={"BROADCAST","BEHIND PLAY","SIDELINE"};
+static const char *CAM_NAMES[3]={"BEHIND OFFENSE","BROADCAST","SIDELINE"};
 static char log_[8][64]; static int nlog;
 static int st_pass,st_comp,st_inc,st_int,st_sack,st_rush,st_rushyds,st_fum,st_passyds,st_pen,st_punts,st_fga,st_fgm,st_tdpass,st_tdrush;
 
@@ -119,7 +119,7 @@ static void finalize_play(void){
   char tb[96]=""; int dir=team_dir(posBefore);
   if(kind==K_2PT){ int good=(o.kind==PO_TD&&o.td_team==posBefore); o.kind=good?PO_2PT_GOOD:PO_2PT_FAIL; }
   float gain=dir*(o.spotX-losBefore);
-  if(pt==PT_PUNT||pt==PT_FG||pt==PT_XP||pt==PT_KICKOFF||pt==PT_ONSIDE) printf("[KL] %s t%d k%d g%d tb%d oob%d dist%d\n",(userOff&&posBefore==0)?"u":"",(int)pt,(int)o.kind,(int)gain,o.touchback,o.oob,(int)(50-dir*losBefore+17));
+  if(pt==PT_PUNT||pt==PT_FG||pt==PT_XP||pt==PT_KICKOFF||pt==PT_ONSIDE) printf("[KL] %s t%d k%d g%d tb%d oob%d dist%d\n",(userOff&&posBefore==0)?"u":(userDef&&posBefore!=0)?"d":"",(int)pt,(int)o.kind,(int)gain,o.touchback,o.oob,(int)(50-dir*losBefore+17));
   if(pt==PT_PASS||pt==PT_RUN){ int isp=(pt==PT_PASS); printf("[PL] %c%s k%d tov%d pass%d g%d gf%.2f\n",isp?'P':'R',(userOff&&posBefore==0)?"u":(userDef&&posBefore!=0)?"d":"",(int)o.kind,o.turnover,o.is_pass,(int)gain,gain); if(o.kind==PO_INCOMPLETE){ st_pass++; st_inc++; } else if(o.kind==PO_SCRIM||o.kind==PO_TD){ if(o.turnover){ if(isp) { st_pass++; st_int++; } else st_fum++; } else if(isp&&o.is_pass){ st_pass++; st_comp++; st_passyds+=(int)gain; if(o.kind==PO_TD) st_tdpass++; } else if(isp&&!o.is_pass){ st_sack++; st_rush++; st_rushyds+=(int)gain; } else { st_rush++; st_rushyds+=(int)gain; if(o.kind==PO_TD) st_tdrush++; } } else if(o.kind==PO_PENALTY) st_pen++; }
   if(pt==PT_PUNT) st_punts++; if(pt==PT_FG){ st_fga++; if(o.kind==PO_FG_GOOD) st_fgm++; }
   pend=rules_apply(&G,&o,pt);
@@ -253,6 +253,18 @@ static void draw_targets(void){
   int t[5]; play_targets(t); static const char *lb[4]={"X","O","S","T"}; static const uint32_t col[4]={RGBA(70,130,255,255),RGBA(255,70,70,255),RGBA(255,120,200,255),RGBA(60,200,120,255)};
   for(int k=0;k<4;k++){ if(t[k]<0) continue; float sx,sy; if(!g3_project(g_P[t[k]].x,2.9f,g_P[t[k]].z,&sx,&sy)) continue; gfx_rect(sx-7,sy-7,14,14,col[k]); gfx_text(sx-5,sy-9,RGBA(255,255,255,255),lb[k]); }
 }
+static void draw_routes(void){
+  if(!userOff||(curPT!=PT_PASS&&curPT!=PT_RUN)) return;
+  if(gs!=GS_PRESNAP&&gs!=GS_LIVE) return;
+  PlayLine L[16]; int n=play_route_lines(&OPLAYS[curOC.play],L,16);
+  static const uint32_t col[7]={RGBA(70,140,255,235),RGBA(255,70,70,235),RGBA(255,120,200,235),RGBA(60,210,110,235),RGBA(255,214,0,235),RGBA(255,150,30,235),RGBA(200,200,200,170)};
+  for(int k=0;k<n;k++){ PlayLine *p=&L[k]; float sx[6],sy[6]; int ok=1; for(int j=0;j<p->n;j++) if(!g3_project(p->x[j],0.15f,p->z[j],&sx[j],&sy[j])) ok=0; if(!ok) continue;
+    uint32_t c=col[p->btn]; float w=(p->kind==1)?2.f:3.f;
+    for(int j=0;j+1<p->n;j++) gfx_line(sx[j],sy[j],sx[j+1],sy[j+1],w,c);
+    int e=p->n-1; float dx=sx[e]-sx[e-1], dy=sy[e]-sy[e-1], l=sqrtf(dx*dx+dy*dy)+0.001f; dx/=l; dy/=l; float hs=(p->kind==1)?4.f:6.f;
+    gfx_tri(sx[e]+dx*hs,sy[e]+dy*hs,sx[e]-dx*hs-dy*hs*0.8f,sy[e]-dy*hs+dx*hs*0.8f,sx[e]-dx*hs+dy*hs*0.8f,sy[e]-dy*hs-dx*hs*0.8f,c);
+    if(p->kind==0&&p->btn<4&&gs==GS_PRESNAP){ static const char *lb[4]={"X","O","S","T"}; gfx_rect(sx[e]-6,sy[e]-17,12,12,c); gfx_text(sx[e]-4,sy[e]-16,RGBA(255,255,255,255),lb[p->btn]); } }
+}
 static void draw_menu(void){
   gfx_rect(268,40,208,208,RGBA(8,8,14,225)); gfx_rect(268,40,208,3,g_team[G.poss].kit.helmet);
   char b[64];
@@ -295,13 +307,13 @@ void gamescene_draw(void){
   focusX+=(fx-focusX)*0.1f; focusZ+=(fz-focusZ)*0.1f;
   int dir=team_dir(G.poss); Cam t; float px=focusX+lead*0.3f, pz=focusZ; int behindDir=userDef?-dir:dir;
   switch(camMode){
-    case 0: t=(Cam){{px*0.9f,27,50},{px*0.9f,0,1},32}; break;
-    case 1: t=(Cam){{px-behindDir*15,10.5f,pz*0.8f},{px+behindDir*9,0.5f,pz*0.8f},50}; break;
+    case 1: t=(Cam){{px*0.9f,27,50},{px*0.9f,0,1},32}; break;
+    case 0: { float back=(gs==GS_LIVE)?13.f:16.f, hgt=(gs==GS_LIVE)?8.f:10.f; t=(Cam){{px-behindDir*back,hgt,pz*0.6f},{px+behindDir*(gs==GS_LIVE?11.f:17.f),0.3f,pz*0.5f},56}; } break;
     default: t=(Cam){{px,13,38},{px,0,2},40}; break; }
   if(!camInit){ cam=t; camInit=1; } else { float k=0.12f; for(int i=0;i<3;i++){ cam.eye[i]+=(t.eye[i]-cam.eye[i])*k; cam.target[i]+=(t.target[i]-cam.target[i])*k; } cam.fov+=(t.fov-cam.fov)*k; }
   stadium_draw_sky(); g3_begin(&cam); stadium_draw(&cam,tAnim); play_draw(&G); stadium_draw_weather(&cam,tAnim); g3_end();
   sceGuEnable(GU_BLEND);
-  draw_scorebug(); draw_targets();
+  draw_routes(); draw_scorebug(); draw_targets();
   { float km,ka; int kp; if(play_kick_meter(&km,&kp,&ka)){ float bx=140,by=232,bw=200; gfx_rect(bx-2,by-2,bw+4,14,RGBA(0,0,0,200)); gfx_rect(bx,by,bw,10,RGBA(40,40,50,255)); gfx_rect(bx+bw*0.8f,by,bw*0.2f,10,RGBA(40,140,60,255)); gfx_rect(bx,by,bw*km,10,kp?RGBA(255,214,0,255):RGBA(90,170,255,255)); gfx_rect(bx+bw*km-1,by-3,3,16,RGBA(255,255,255,255)); float ax=bx+bw*0.5f+ka*60; gfx_rect(ax-2,by-12,4,6,RGBA(255,120,60,255)); gfx_text(bx,by-24,RGBA(255,255,255,230),kp?"KICKED":"X AT THE PEAK  STICK UP/DOWN = AIM"); } }
   { int ua=play_user_actor(); if((gs==GS_LIVE||gs==GS_PRESNAP)&&ua>=0&&!auto_mode){ char nb[48]; snprintf(nb,sizeof nb,"#%d %s %s",g_P[ua].number,g_P[ua].nm,role_name[g_P[ua].role]); gfx_text(366,15,RGBA(255,214,0,230),nb); } }
   { char b[40]; snprintf(b,sizeof b,"CAM: %s",CAM_NAMES[camMode]); gfx_text(366,3,RGBA(220,220,220,200),b); }

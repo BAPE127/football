@@ -22,3 +22,5 @@ void play_set_focus(int role,int nth);           /* Road to Glory: control only 
 int  play_focus_index(void);
 void play_stat_info(int *carrier,int *tackler,int *catcher,int *thrower,int *intBy);
 void play_set_focus_auto(int a);               /* dev/assist: CPU plays the focus player too (stats still tracked) */
+typedef struct { int kind,btn,n; float x[6],z[6]; } PlayLine;   /* kind 0 route, 1 block, 2 run path; btn 0-3 = X/O/SQ/TRI receiver, 4 other, 5 runner, 6 block */
+int play_route_lines(const OPlay *op,PlayLine *out,int maxn);

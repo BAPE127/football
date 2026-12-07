@@ -15,6 +15,8 @@ void gfx_init(void);
 void gfx_begin(void);
 void gfx_end(void);   /* swap */
 void gfx_rect(float x,float y,float w,float h,uint32_t abgr);
+void gfx_line(float x0,float y0,float x1,float y1,float w,uint32_t abgr);
+void gfx_tri(float x0,float y0,float x1,float y1,float x2,float y2,uint32_t abgr);
 void gfx_rect_grad(float x,float y,float w,float h,uint32_t top,uint32_t bot);
 void gfx_text(float x,float y,uint32_t abgr,const char *s);
 int  gfx_text_width(const char *s);

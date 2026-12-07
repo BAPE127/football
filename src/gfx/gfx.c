@@ -1,3 +1,4 @@
+#include <math.h>
 #include <pspkernel.h>
 #include <pspdisplay.h>
 #include <pspgu.h>
@@ -62,6 +63,19 @@ void gfx_rect_grad(float x,float y,float w,float h,uint32_t top,uint32_t bot){
   sceGumDrawArray(GU_TRIANGLE_STRIP,GU_COLOR_8888|GU_VERTEX_32BITF|GU_TRANSFORM_3D,4,0,v);
 }
 void gfx_rect(float x,float y,float w,float h,uint32_t c){ gfx_rect_grad(x,y,w,h,c,c); }
+void gfx_line(float x0,float y0,float x1,float y1,float w,uint32_t c){
+  float dx=x1-x0, dy=y1-y0, l=sqrtf(dx*dx+dy*dy); if(l<0.01f) return; float nx=-dy/l*w*0.5f, ny=dx/l*w*0.5f;
+  VC *v = sceGuGetMemory(4*sizeof(VC));
+  v[0]=(VC){c,x0+nx,y0+ny,0}; v[1]=(VC){c,x0-nx,y0-ny,0}; v[2]=(VC){c,x1+nx,y1+ny,0}; v[3]=(VC){c,x1-nx,y1-ny,0};
+  sceGuDisable(GU_TEXTURE_2D);
+  sceGumDrawArray(GU_TRIANGLE_STRIP,GU_COLOR_8888|GU_VERTEX_32BITF|GU_TRANSFORM_3D,4,0,v);
+}
+void gfx_tri(float x0,float y0,float x1,float y1,float x2,float y2,uint32_t c){
+  VC *v = sceGuGetMemory(3*sizeof(VC));
+  v[0]=(VC){c,x0,y0,0}; v[1]=(VC){c,x1,y1,0}; v[2]=(VC){c,x2,y2,0};
+  sceGuDisable(GU_TEXTURE_2D); sceGuDisable(GU_CULL_FACE);
+  sceGumDrawArray(GU_TRIANGLES,GU_COLOR_8888|GU_VERTEX_32BITF|GU_TRANSFORM_3D,3,0,v);
+}
 int gfx_text_width(const char *s){ int w=0; for(;*s;s++){ unsigned char c=*s; if(c>=32&&c<128) w+=font_adv[c-32]; } return w; }
 void gfx_text(float x,float y,uint32_t col,const char *s){
   int n=0; for(const char*p=s;*p;p++) n++;

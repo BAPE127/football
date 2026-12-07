@@ -116,11 +116,11 @@ void play_prepare(const Game *g,PlayType pt,int form,int dform){
   /* difficulty: CPU gets rating offset handled in begin() via userOff/userDef */
 }
 static float qbDropDepth(void){ return g_P[S.qb].x*0; }
+static const float RT[RT_COUNT][3][2]={ {{35,0}}, {{2,0},{7,-5},{25,-11}}, {{9,0},{9,7},{9,14}}, {{11,0},{9,-1}}, {{11,0},{26,-8},{40,-12}}, {{11,0},{24,9},{34,13}}, {{-1,5},{1,9},{2,13}}, {{1,-4},{4,-14},{6,-24}}, {{7,0},{5.5f,0}}, {{0,0}}, {{-1.5f,4},{-1.5f,4}} };
+static const int RTN[RT_COUNT]={1,3,3,2,3,3,3,3,2,0,2};
 static void set_route(int i,RouteId id){
   Act *a=&A[i]; Player *p=&g_P[i]; float z0=p->z; int d=S.dir; float sgn=(z0>=0?1.f:-1.f); if(fabsf(z0)<1.0f) sgn=1;
-  static const float RT[RT_COUNT][3][2]={ {{35,0}}, {{2,0},{7,-5},{25,-11}}, {{9,0},{9,7},{9,14}}, {{11,0},{9,-1}}, {{11,0},{26,-8},{40,-12}}, {{11,0},{24,9},{34,13}}, {{-1,5},{1,9},{2,13}}, {{1,-4},{4,-14},{6,-24}}, {{7,0},{5.5f,0}}, {{0,0}}, {{-1.5f,4},{-1.5f,4}} };
-  static const int N[RT_COUNT]={1,3,3,2,3,3,3,3,2,0,2};
-  a->nw=N[id]; a->wp=0; a->sit=(id==RT_CURL||id==RT_HITCH||id==RT_SCREEN); a->sitT=0;
+    a->nw=RTN[id]; a->wp=0; a->sit=(id==RT_CURL||id==RT_HITCH||id==RT_SCREEN); a->sitT=0;
   for(int k=0;k<a->nw&&k<4;k++){ a->wx[k]=S.los+d*RT[id][k][0]; a->wz[k]=z0+sgn*RT[id][k][1]; }   /* lat>0 outward, <0 inward */
   (void)qbDropDepth;
 }
@@ -505,8 +505,10 @@ static void user_move(int i,const Pad *pd,float dt,float maxf){
   float ix=pd->lx/127.f, iy=-pd->ly/127.f; float mag=sqrtf(ix*ix+iy*iy); if(mag>1) mag=1;
   float fx=g_fx,fz=g_fz,rx=-fz,rz=fx;
   if((g_qa_fwd&2)&&teamOf(i)==S.def){ /* QA: emulated human defender: cover nearest receiver, then chase ball/carrier */
+    if(S.carrier==i){ float wx=(float)ballTeamDir(), wz=0.55f*sinf(S.t*2.2f+i); iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
+    else {
     float tx,tz; if(S.b.st==B_PASS){ tx=S.b.tx; tz=S.b.tz; } else if(S.carrier>=0&&S.carrier!=S.qb){ tx=g_P[S.carrier].x; tz=g_P[S.carrier].z; } else { float bd=1e9f; tx=g_P[S.qb].x; tz=g_P[S.qb].z; for(int k=0;k<11;k++){ if(A[k].job!=J_ROUTE) continue; float d2=sq(g_P[k].x-g_P[i].x)+sq(g_P[k].z-g_P[i].z); if(d2<bd){ bd=d2; tx=g_P[k].x; tz=g_P[k].z; } } }
-    float wx=tx-g_P[i].x, wz=tz-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=l>1.0f?1.f:0.f; }
+    float wx=tx-g_P[i].x, wz=tz-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=l>1.0f?1.f:0.f; } }
   else if((g_qa_fwd&4)&&teamOf(i)==S.off&&S.b.st==B_PASS&&i!=S.qb){ /* QA: emulated human receiver runs to the ball */
     float wx=S.b.tx-g_P[i].x, wz=S.b.tz-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=l>0.6f?1.f:0.f; }
   else if((g_qa_fwd&1)&&S.ballTeam==S.off){ float wx=(float)ballTeamDir(), wz=0.55f*sinf(S.t*2.2f+i); iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
@@ -735,4 +737,28 @@ void play_focus(float *x,float *z,float *lead){
   *lead=0; if(S.carrier>=0&&S.b.st==B_HELD&&S.snapped){ *x=g_P[S.carrier].x; *z=g_P[S.carrier].z; *lead=g_P[S.carrier].vx*0.5f; return; }
   if(S.snapped&&(S.b.st==B_PASS||S.b.st==B_KICK||S.b.st==B_FG||S.b.st==B_LOOSE)){ *x=S.b.x; *z=S.b.z; return; }
   *x=S.los; *z=0;
+}
+
+/* ---- route / assignment overlay (pre-snap preview from the selected play; live view while the pass is still unthrown) ---- */
+int play_route_lines(const OPlay *op,PlayLine *out,int maxn){
+  int n=0; int d=S.dir; float los=S.los;
+  if(!op||op->type==PT_PUNT||op->type==PT_FG||op->type==PT_XP||op->type==PT_KNEEL||op->type==PT_SPIKE||op->type==PT_KICKOFF||op->type==PT_ONSIDE) return 0;
+  if(S.snapped){
+    if(op->type!=PT_PASS||S.passThrown||S.b.st==B_PASS) return 0;
+    int btn=0; for(int i=0;i<11&&n<maxn;i++){ if(A[i].job!=J_ROUTE) continue; PlayLine *L=&out[n++]; L->kind=0; L->btn=btn<4?btn:4; btn++; L->n=0; L->x[L->n]=g_P[i].x; L->z[L->n++]=g_P[i].z; for(int w=A[i].wp;w<A[i].nw&&L->n<6;w++){ L->x[L->n]=A[i].wx[w]; L->z[L->n++]=A[i].wz[w]; } if(L->n<2) n--; }
+    return n; }
+  int wrn=0, btn=0, rbSeen=0;
+  for(int i=0;i<11&&n<maxn;i++){ Role r=g_P[i].role; if(r==R_OL||i==S.qb||r==R_QB) continue; int rid;
+    if(r==R_WR) rid=op->wr[wrn++%3]; else if(r==R_TE) rid=op->te; else rid=op->rb;
+    if(op->type==PT_RUN&&op->runKind==3) rid=RT_BLOCK; if(op->type==PT_RUN&&r==R_WR) rid=RT_BLOCK;
+    PlayLine *L=&out[n]; L->n=0;
+    if(op->type==PT_RUN&&(r==R_RB)&&!rbSeen){ rbSeen=1; float side=g_P[i].z>=0?1.f:-1.f; float hz=(op->runKind==1)?side*9.5f:0.f; L->kind=2; L->btn=5; L->x[0]=g_P[i].x; L->z[0]=g_P[i].z; L->x[1]=los+d*1.5f; L->z[1]=hz*0.5f+g_P[i].z*0.3f; L->x[2]=los+d*9.f; L->z[2]=hz; L->n=3; n++; continue; }
+    if(rid==RT_BLOCK){ L->kind=1; L->btn=6; L->x[0]=g_P[i].x; L->z[0]=g_P[i].z; L->x[1]=g_P[i].x+d*2.2f; L->z[1]=g_P[i].z; L->n=2; if(op->type==PT_RUN||r==R_TE||r==R_RB||r==R_FB) n++; continue; }
+    float z0=g_P[i].z, sgn=(z0>=0?1.f:-1.f); if(fabsf(z0)<1.0f) sgn=1;
+    L->kind=0; L->btn=btn<4?btn:4; btn++; L->x[0]=g_P[i].x; L->z[0]=z0; L->n=1;
+    for(int k=0;k<RTN[rid]&&k<4;k++){ L->x[L->n]=los+d*RT[rid][k][0]; L->z[L->n++]=z0+sgn*RT[rid][k][1]; }
+    if(L->n>=2) n++; else btn--;
+  }
+  if(op->type==PT_RUN){ for(int o=0;o<11&&n<maxn;o++){ if(g_P[o].role!=R_OL) continue; PlayLine *L=&out[n++]; L->kind=1; L->btn=6; L->x[0]=g_P[o].x; L->z[0]=g_P[o].z; L->x[1]=g_P[o].x+d*1.8f; L->z[1]=g_P[o].z; L->n=2; } }
+  return n;
 }
