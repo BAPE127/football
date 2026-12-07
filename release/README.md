@@ -12,6 +12,7 @@ Play Now, Dynasty, Road to Glory, Tournament, Team/Player/Roster/Uniform creator
 - Menus: D-pad move, X confirm, O back. Save Slots: X activate, Triangle twice erase.
 - In game: Start pause; D-pad Left/Right cycle camera (3 modes in the live view); L/R triggers cycle formations at the play-call menu; R held = sprint.
 - QB: X/O/Square/Triangle throw to the matching receiver icon; L throws the ball away. Ball carrier: Square juke, O spin, Triangle stiff-arm/block, X dive. Defense: Square switches player. Kick return: Triangle fair catch.
+- Kicking (punt, kickoff, onside, FG, XP): a meter appears; press X when the bar reaches the green peak zone; stick up/down aims. Kick return: stick to run, Triangle = fair catch.
 - Select toggles CPU auto-play in Dynasty/RTG/Tournament hubs (dev aid).
 - Exact button roles may differ on screen prompts; consult those.
 

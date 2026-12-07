@@ -34,7 +34,9 @@ static struct {
   float kickT; int kickGood; float kickDist; int touchbackKneel; int fairCatch; int onside;
   float inx,inz; char status[40]; float statusT; int penCheck; float firstQBpressure;
   int fumbleBy; float lastTackleCd;
+  int kUser,kPressed; float kQ,kAim,kPressT,kTgt;
 } S;
+int g_qa_kick=0; /* QA: 1 = emulated human kicker with good timing, 3 = poor timing */
 static float g_fx=1,g_fz=0; static int g_diff=1;
 static unsigned rs=12345;
 static float R(void){ rs=rs*1664525u+1013904223u; return ((rs>>8)&0xffff)/65535.f; }
@@ -341,20 +343,33 @@ static void resolve_catch(void){
 }
 
 /* ---------- kicking ---------- */
+/* ---- human kicking: timing meter (X at the peak = full quality) + stick aim ---- */
+static float kmeter(float t){ float ph=(t-0.35f)/1.3f; ph-=floorf(ph); return ph<0.5f?ph*2.f:(1.f-ph)*2.f; }
+static float kick_gate(float base){ if(!S.kUser) return base; float g=S.kPressed?S.kPressT+0.12f:3.2f; return g>base?g:base; }
+static float stick_aim_z(const Pad *pd){ float ix=pd->lx/127.f, iy=-pd->ly/127.f; float dz=g_fz*iy+g_fx*ix; return clampi(dz,-1,1); }
+static void kick_human_update(const Pad *pd){
+  int T=S.type; S.kUser=(S.userOff&&!S.focusOnly&&(T==PT_PUNT||T==PT_FG||T==PT_XP||T==PT_KICKOFF||T==PT_ONSIDE));
+  if(!S.kUser||S.kickT||S.kPressed||S.t<0.35f) return;
+  float m=kmeter(S.t); S.kAim=stick_aim_z(pd); int press=(pd->pressed&PSP_CTRL_CROSS)?1:0;
+  if(g_qa_kick){ if(S.kTgt<=0) S.kTgt=(g_qa_kick&2)?clampi(0.5f+Rr(-0.3f,0.3f),0.1f,1):clampi(0.85f+Rr(-0.15f,0.15f),0.3f,1); float ph=(S.t-0.35f)/1.3f; ph-=floorf(ph); if(ph<0.5f&&m>=S.kTgt) press=1; }
+  if(press){ S.kPressed=1; S.kPressT=S.t; S.kQ=m; }
+  else if(S.t>=3.15f){ S.kPressed=1; S.kPressT=S.t; S.kQ=0.3f; }
+}
+int play_kick_meter(float *m,int *pressed,float *aim){ if(!S.kUser||S.kickT||S.t<0.35f) return 0; *m=S.kPressed?S.kQ:kmeter(S.t); *pressed=S.kPressed; *aim=S.kAim; return 1; }
 static void launch_kick(void){
   int k=S.kicker; Player *p=&g_P[k]; Act *a=&A[k]; int d=S.dir;
   if(S.type==PT_PUNT){
-    float D=28+a->kpw*0.18f+Rr(-4,4); float T=3.2f+D*0.02f; float lz=p->z+Rr(-5,5);
+    float qk=S.kUser?S.kQ:0.85f; float D=(28+a->kpw*0.18f+Rr(-4,4))*(S.kUser?(0.80f+0.3f*qk):1.f); float T=3.2f+D*0.02f; float lz=S.kUser?clampi(p->z+S.kAim*16.f+Rr(-4,4)*(1.3f-qk),-34,34):p->z+Rr(-5,5);
     float lx=p->x+d*D; S.kickDist=D; S.b.st=B_KICK; S.b.fx=p->x; S.b.fy=1.0f; S.b.fz=p->z; S.b.tx=lx; S.b.tz=lz; S.b.ty=1.2f; S.b.T=T; S.b.t=0; S.b.H=1.6f*T*T; S.carrier=-1; S.kickT=1;
   } else if(S.type==PT_KICKOFF){
-    float D=58+a->kpw*0.10f+Rr(-5,5); float T=3.9f; float lz=Rr(-10,10); float lx=p->x+d*D;
+    float qk=S.kUser?S.kQ:0.85f; float D=(58+a->kpw*0.10f+Rr(-5,5))*(S.kUser?(0.82f+0.2f*qk):1.f); float T=3.9f; float lz=S.kUser?clampi(S.kAim*16.f+Rr(-6,6)*(1.3f-qk),-34,34):Rr(-10,10); float lx=p->x+d*D;
     S.b.st=B_KICK; S.b.fx=p->x; S.b.fy=0.5f; S.b.fz=p->z; S.b.tx=lx; S.b.tz=lz; S.b.ty=1.2f; S.b.T=T; S.b.t=0; S.b.H=1.6f*T*T; S.carrier=-1; S.kickT=1;
   } else if(S.type==PT_ONSIDE){
-    float D=Rr(11,14); float lz=Rr(-12,12); float T=1.0f;
+    float D=Rr(11,14); float lz=S.kUser?clampi(S.kAim*14.f+Rr(-4,4),-26,26):Rr(-12,12); float T=1.0f;
     S.b.st=B_KICK; S.b.fx=p->x; S.b.fy=0.4f; S.b.fz=p->z; S.b.tx=p->x+d*D; S.b.tz=lz; S.b.ty=0.4f; S.b.T=T; S.b.t=0; S.b.H=1.2f; S.carrier=-1; S.kickT=1; S.onside=1;
   } else { /* FG / XP */
     float goal=goalX(S.off); float dist_=fabsf(goal-p->x)+(S.type==PT_XP?0:0)+10.0f-0.0f; dist_=fabsf(goal-S.los)+17.f; if(S.type==PT_XP) dist_=33.f;
-    float pm=1.05f-(dist_-20)*0.0165f+(a->kac-75)*0.006f+(a->kpw-75)*0.004f; if(dist_>62) pm=0.03f; if(pm>0.985f) pm=0.985f; if(pm<0.02f) pm=0.02f;
+    float pm=1.05f-(dist_-20)*0.0165f+(a->kac-75)*0.006f+(a->kpw-75)*0.004f; if(S.kUser){ float qk=S.kQ; pm*=0.62f+0.43f*qk; float ax=fabsf(S.kAim); if(ax>0.35f) pm*=1.f-0.6f*(ax-0.35f); } if(dist_>62) pm=0.03f; if(pm>0.985f) pm=0.985f; if(pm<0.02f) pm=0.02f;
     S.kickGood=(R()<pm); float T=dist_/21.f; if(T<1.2f)T=1.2f; float tz=0; float ty=5.6f; float tx=goal+d*0.0f;
     if(!S.kickGood){ int mode=(int)(R()*3); if(mode==0){ tz=(R()<0.5f?-1:1)*Rr(3.8f,6); } else if(mode==1){ tz=Rr(-1.5f,1.5f); ty=1.0f; tx=goal-d*Rr(2,9); } else { tz=(R()<0.5f?-1:1)*Rr(3.2f,4.5f); } }
     else tz=Rr(-2,2);
@@ -614,13 +629,13 @@ static void kick_logic(const Pad *pd,float dt){
     if(T==PT_SPIKE&&S.t>0.4f&&S.t<0.5f){ player_set_clip(&g_P[S.qb],A_THROW); A[S.qb].act=A_THROW; A[S.qb].actT=0.6f; }
     if(!S.resolved&&S.t>(T==PT_KNEEL?1.0f:0.9f)){ S.out=(Outcome){0}; if(T==PT_KNEEL){ S.out.kind=PO_SCRIM; S.out.spotX=S.los-d*1.0f; snprintf(S.out.desc,sizeof S.out.desc,"KNEEL DOWN"); } else { S.out.kind=PO_INCOMPLETE; S.out.spotX=S.los; snprintf(S.out.desc,sizeof S.out.desc,"CLOCK SPIKED"); } S.resolved=1; S.dead=1; }
     return; }
-  int k=S.kicker;
+  int k=S.kicker; kick_human_update(pd);
   if(!S.kickT){
-    if(T==PT_PUNT){ if(S.t>=0.35f){ S.carrier=k; S.b.st=B_HELD; } if(S.t>=1.05f) launch_kick(); }
-    else if(T==PT_FG||T==PT_XP){ int h=S.qb; if(S.t>=0.3f){ S.carrier=h; S.b.st=B_HELD; } if(S.t>=0.9f&&S.carrier>=0) player_set_clip(&g_P[k],A_KICK); if(S.t>=1.15f){ S.b.x=g_P[h].x; S.b.z=g_P[h].z; launch_kick(); } }
+    if(T==PT_PUNT){ if(S.t>=0.35f){ S.carrier=k; S.b.st=B_HELD; } if(S.t>=kick_gate(1.05f)) launch_kick(); }
+    else if(T==PT_FG||T==PT_XP){ int h=S.qb; if(S.t>=0.3f){ S.carrier=h; S.b.st=B_HELD; } if(S.t>=kick_gate(1.15f)-0.25f&&S.carrier>=0) player_set_clip(&g_P[k],A_KICK); if(S.t>=kick_gate(1.15f)){ S.b.x=g_P[h].x; S.b.z=g_P[h].z; launch_kick(); } }
     else { /* kickoff / onside: kicker runs up */
-      float bx=S.b.x-d*0.0f; if(S.t>=0.3f&&S.t<1.3f) steer(k,bx,g_P[k].z,0.55f,dt); else brake(k,dt);
-      if(S.t>=1.3f){ S.b.x=g_P[k].x+d*0.5f; S.b.z=g_P[k].z; launch_kick(); } }
+      float bx=S.b.x-d*0.0f; if(S.t>=0.3f&&S.t<kick_gate(1.3f)) steer(k,bx,g_P[k].z,0.55f,dt); else brake(k,dt);
+      if(S.t>=kick_gate(1.3f)){ S.b.x=g_P[k].x+d*0.5f; S.b.z=g_P[k].z; launch_kick(); } }
     if(S.kickT){ for(int i=0;i<22;i++){ if(teamOf(i)==S.off&&A[i].job!=J_KICKER&&T!=PT_FG&&T!=PT_XP){ A[i].job=J_COVERKICK; if(A[i].eng>=0) disengage(i); } if(teamOf(i)==S.def&&A[i].job!=J_RETURN){ if(T==PT_PUNT||T==PT_KICKOFF||T==PT_ONSIDE) { if(A[i].eng>=0) disengage(i); A[i].job=J_BLOCKRET; } } } if(S.kicker>=0) A[S.kicker].job=(T==PT_FG||T==PT_XP)?J_IDLE:J_COVERKICK; S.carrier=-1; }
     return; }
   /* ball in flight after launch */

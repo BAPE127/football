@@ -20,6 +20,7 @@ enum { K_SCRIM,K_KICKOFF,K_XP,K_2PT };
 static int gs, kind, auto_mode, diff_lvl=1, qlen_i=2, kickopt=0, stad_i=0, night_i=0, wx_i=0, kit0=0, kit1=1, optSel;
 static const int QLENS[]={1,2,3,5,7,10};
 static Game G; static Next pend; static PlayType curPT; static OCall curOC; static DCall curDC; static int offForm,defForm;
+int play_kick_meter(float *m,int *pressed,float *aim);
 static int userOff,userDef; static float playClock, snapTimer, resultT, bannerT; static char banner[64], banner2[64], flag[64];
 static int menuSel,menuForm,menuActive; static int camMode; static Cam cam; static int camInit; static float focusX,focusZ,tAnim;
 static int clockZero,pausedSel,halfShown; static StadiumCfg cfg; static float losBefore,ytgBefore; static int posBefore,downBefore;
@@ -118,6 +119,7 @@ static void finalize_play(void){
   char tb[96]=""; int dir=team_dir(posBefore);
   if(kind==K_2PT){ int good=(o.kind==PO_TD&&o.td_team==posBefore); o.kind=good?PO_2PT_GOOD:PO_2PT_FAIL; }
   float gain=dir*(o.spotX-losBefore);
+  if(pt==PT_PUNT||pt==PT_FG||pt==PT_XP||pt==PT_KICKOFF||pt==PT_ONSIDE) printf("[KL] %s t%d k%d g%d tb%d oob%d dist%d\n",(userOff&&posBefore==0)?"u":"",(int)pt,(int)o.kind,(int)gain,o.touchback,o.oob,(int)(50-dir*losBefore+17));
   if(pt==PT_PASS||pt==PT_RUN){ int isp=(pt==PT_PASS); printf("[PL] %c%s k%d tov%d pass%d g%d gf%.2f\n",isp?'P':'R',(userOff&&posBefore==0)?"u":(userDef&&posBefore!=0)?"d":"",(int)o.kind,o.turnover,o.is_pass,(int)gain,gain); if(o.kind==PO_INCOMPLETE){ st_pass++; st_inc++; } else if(o.kind==PO_SCRIM||o.kind==PO_TD){ if(o.turnover){ if(isp) { st_pass++; st_int++; } else st_fum++; } else if(isp&&o.is_pass){ st_pass++; st_comp++; st_passyds+=(int)gain; if(o.kind==PO_TD) st_tdpass++; } else if(isp&&!o.is_pass){ st_sack++; st_rush++; st_rushyds+=(int)gain; } else { st_rush++; st_rushyds+=(int)gain; if(o.kind==PO_TD) st_tdrush++; } } else if(o.kind==PO_PENALTY) st_pen++; }
   if(pt==PT_PUNT) st_punts++; if(pt==PT_FG){ st_fga++; if(o.kind==PO_FG_GOOD) st_fgm++; }
   pend=rules_apply(&G,&o,pt);
@@ -300,6 +302,7 @@ void gamescene_draw(void){
   stadium_draw_sky(); g3_begin(&cam); stadium_draw(&cam,tAnim); play_draw(&G); stadium_draw_weather(&cam,tAnim); g3_end();
   sceGuEnable(GU_BLEND);
   draw_scorebug(); draw_targets();
+  { float km,ka; int kp; if(play_kick_meter(&km,&kp,&ka)){ float bx=140,by=232,bw=200; gfx_rect(bx-2,by-2,bw+4,14,RGBA(0,0,0,200)); gfx_rect(bx,by,bw,10,RGBA(40,40,50,255)); gfx_rect(bx+bw*0.8f,by,bw*0.2f,10,RGBA(40,140,60,255)); gfx_rect(bx,by,bw*km,10,kp?RGBA(255,214,0,255):RGBA(90,170,255,255)); gfx_rect(bx+bw*km-1,by-3,3,16,RGBA(255,255,255,255)); float ax=bx+bw*0.5f+ka*60; gfx_rect(ax-2,by-12,4,6,RGBA(255,120,60,255)); gfx_text(bx,by-24,RGBA(255,255,255,230),kp?"KICKED":"X AT THE PEAK  STICK UP/DOWN = AIM"); } }
   { int ua=play_user_actor(); if((gs==GS_LIVE||gs==GS_PRESNAP)&&ua>=0&&!auto_mode){ char nb[48]; snprintf(nb,sizeof nb,"#%d %s %s",g_P[ua].number,g_P[ua].nm,role_name[g_P[ua].role]); gfx_text(366,15,RGBA(255,214,0,230),nb); } }
   { char b[40]; snprintf(b,sizeof b,"CAM: %s",CAM_NAMES[camMode]); gfx_text(366,3,RGBA(220,220,220,200),b); }
   const char *st=play_status(); if(st[0]&&gs==GS_LIVE){ gfx_rect(140,100,200,24,RGBA(0,0,0,170)); gfx_text(240-gfx_text_width(st)/2,104,RGBA(255,255,255,255),st); }
