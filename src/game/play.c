@@ -251,7 +251,7 @@ int play_phase_is_pass(void){ return S.type==PT_PASS&&S.passThrown==0&&S.carrier
 /* ---------- movement helpers ---------- */
 static void steer(int i,float tx,float tz,float sf,float dt){
   Act *a=&A[i]; Player *p=&g_P[i]; if(a->stun>0) return;
-  float dx=tx-p->x, dz=tz-p->z, d=sqrtf(dx*dx+dz*dz); float want=a->vmax*sf; if(d<0.05f) want=0;
+  float dx=tx-p->x, dz=tz-p->z, d=sqrtf(dx*dx+dz*dz); float want=a->vmax*sf*((i==S.carrier&&S.type!=PT_KICKOFF&&S.type!=PT_PUNT)?0.93f:1.0f); if(d<0.05f) want=0;
   float nx=d>0.001f?dx/d:0, nz=d>0.001f?dz/d:0; float dvx=nx*want-p->vx, dvz=nz*want-p->vz;
   float lim=a->acc*dt*(0.55f+0.5f*a->agi/100.f); float dl=sqrtf(dvx*dvx+dvz*dvz);
   if(dl>lim&&dl>0){ dvx*=lim/dl; dvz*=lim/dl; }
@@ -330,7 +330,7 @@ static void resolve_catch(void){
   /* pass interference chance */
   if(bestR>=0&&bestD>=0&&dd<0.9f&&R()<0.05f){ S.out=(Outcome){.kind=PO_PENALTY,.pen_team=S.def,.pen_yds=0,.pen_type=4,.pen_auto_first=1}; snprintf(S.out.desc,sizeof S.out.desc,"PASS INTERFERENCE, DEFENSE"); S.out.spotX=lx; S.resolved=1; S.dead=1; S.b.st=B_DEAD; return; }
   if(bestR>=0){
-    float p=0.28f+A[bestR].hnd/100.f*0.62f; if(bestD>=0&&dd<1.2f) p-=0.16f+(A[bestD].cov-70)*0.003f; if(dr>1.2f) p-=0.1f; if(p<0.06f)p=0.06f; if(p>0.97f)p=0.97f;
+    float air=sqrtf(sq(lx-S.b.fx)+sq(lz-S.b.fz)); float p=0.36f+A[bestR].hnd/100.f*0.60f-clampi((air-11.f)*0.010f,0,0.30f); if(bestD>=0&&dd<1.2f) p-=0.16f+(A[bestD].cov-70)*0.003f; if(dr>1.2f) p-=0.1f; if(p<0.06f)p=0.06f; if(p>0.97f)p=0.97f;
     if(R()<p){ if(oob){ say("INCOMPLETE"); S.out=(Outcome){0}; S.out.kind=PO_INCOMPLETE; S.out.spotX=lx; S.resolved=1; S.dead=1; S.b.st=B_DEAD; return; }
       S.catcher=bestR; give_ball(bestR); S.out.is_pass=1; S.passResolved=1; S.b.st=B_HELD; say("COMPLETE"); player_set_clip(&g_P[bestR],A_CATCH); A[bestR].act=A_CATCH; A[bestR].actT=0.3f; if(S.userOff&&!S.focusOnly) S.userAct=bestR; return; }
     if(bestD>=0&&dd<2.4f&&R()<0.45f+A[bestD].hnd*0.003f){ S.intBy=bestD; give_ball(bestD); S.turned=1; S.b.st=B_HELD; printf("[EVT] INT\n"); say("INTERCEPTED!"); if(S.userDef&&!S.focusOnly) S.userAct=bestD; else if(S.userOff) { float bd=1e9f; for(int i=11;i<22;i++){ float d2=dist(i,bestD); (void)d2; } } return; }
@@ -405,7 +405,7 @@ static void defender_ai(int i,float dt){
   if(a->react>0) a->react-=dt;
   if(carrierActive&&S.carrier>=0){
     Player *c=&g_P[S.carrier]; if(teamOf(i)!=S.ballTeam){ float d=sqrtf(sq(c->x-p->x)+sq(c->z-p->z)); float lead=clampi(d/(a->vmax+0.1f),0,1.4f);
-      if(a->react<=0&&a->hasRead==0){ a->hasRead=1; a->react=0.12f+(100-a->awr)*0.004f; }
+      if(a->react<=0&&a->hasRead==0){ a->hasRead=1; a->react=0.05f+(100-a->awr)*0.003f; }
       (void)lead; if(a->react<=0||d<4){ float tx,tz; intercept(i,S.carrier,&tx,&tz); steer(i,tx,tz,1.0f,dt); return; } }
   }
   if(S.b.st==B_PASS&&teamOf(i)==S.def){
@@ -445,7 +445,7 @@ static void offense_ai(int i,float dt){
     int t=a->tgt; int run=(a->job==J_RBLOCK);
     if(a->eng>=0){ a->engT+=dt; Player *o=&g_P[a->eng]; steer(i,o->x-(run?0.0f:0.0f)+0,o->z,0.0f,dt); brake(i,dt);
       /* push */ a->tick+=dt; if(a->tick>=0.15f){ a->tick=0; int e=a->eng; float diff=(A[e].shed*0.6f+A[e].str*0.4f)-(a->blk*0.7f+a->str*0.3f);
-        float pf=run?0.085f+diff/600.f:0.02f+diff/900.f; if(g_P[i].role==R_WR||g_P[i].role==R_RB||g_P[i].role==R_FB) pf+=0.03f; if(pf<0.004f)pf=0.004f; if(pf>0.2f)pf=0.2f;
+        float pf=run?0.048f+diff/700.f:0.02f+diff/900.f; if(g_P[i].role==R_WR||g_P[i].role==R_RB||g_P[i].role==R_FB) pf+=0.03f; if(pf<0.004f)pf=0.004f; if(pf>0.2f)pf=0.2f;
         if(R()<pf){ A[e].free=1; A[e].react=0.1f; a->cd=0.7f; disengage(i); } }
       if(run&&a->eng>=0){ Player *o=&g_P[a->eng]; float dirx=d; float lat=(S.holeZ-o->z); lat=lat>0?1.f:-1.f; steer(a->eng,o->x+dirx*3,o->z+lat*1.2f,0.0f,dt); o->vx=dirx*1.0f; o->vz=lat*0.45f; p->vx=o->vx*0.9f; p->vz=o->vz*0.9f; }
       else if(a->eng>=0){ Player *o=&g_P[a->eng]; o->vx*=0.2f; o->vz*=0.2f; }
@@ -505,9 +505,9 @@ static void carrier_actions(int i,const Pad *pd){
 static void tackle_check(void){
   int c=S.carrier; if(c<0||S.b.st!=B_HELD||S.resolved) return; int ct=teamOf(c); Player *cp=&g_P[c]; Act *ca=&A[c]; (void)cp;
   int cand[8],nc=0;
-  for(int i=0;i<22;i++){ if(teamOf(i)==ct||A[i].stun>0||A[i].eng>=0&&0) continue; float r=1.1f+((A[i].act==A_DIVE&&A[i].actT>0)?0.9f:0); if(dist(i,c)<r&&nc<8) cand[nc++]=i; }
+  for(int i=0;i<22;i++){ if(teamOf(i)==ct||A[i].stun>0||A[i].eng>=0) continue; float r=1.35f+((A[i].act==A_DIVE&&A[i].actT>0)?0.9f:0); if(dist(i,c)<r&&nc<8) cand[nc++]=i; }
   for(int k=0;k<nc;k++){ int d=cand[k]; Act *da=&A[d]; if(da->cd>0) continue; da->cd=0.3f;
-    float p=0.62f+(da->tac-ca->bt)*0.004f+0.12f*(nc-1); float s=spd(c); p-=clampi((s-5.f)*0.015f,0,0.07f);
+    float p=0.72f+(da->tac-ca->bt)*0.004f+0.12f*(nc-1); float s=spd(c); p-=clampi((s-5.f)*0.015f,0,0.07f);
     if(ca->evadeT>0) p-=ca->evade; if(ca->hasRead==2&&ca->actT>0&&k==0) p-=0.30f; if(A[d].act==A_DIVE&&A[d].actT>0) p-=0.08f;
     if(c==S.qb&&S.type==PT_PASS&&!S.qbCrossed) p=0.85f+(da->tac-70)*0.003f;
     if(R()<p){ float fp=clampi(0.05f+(da->str-ca->bt)*0.0005f,0.015f,0.1f); if(c==S.qb&&!S.qbCrossed) fp=0.12f; if(R()<fp) fumble(c,d); else tackled(c,d); return; }
@@ -555,7 +555,7 @@ static void scrimmage_logic(const Pad *pd,float dt){
           int best=-1; float bv=-1e9f,bo=0; int screen=(S.op->rb==RT_SCREEN);
           for(int e=0;e<S.nelig;e++){ int r=S.elig[e]; if(A[r].wp<1&&S.t<1.4f&&!screen) continue; float px=g_P[r].x+g_P[r].vx*0.5f,pz=g_P[r].z+g_P[r].vz*0.5f; float op=1e9f;
             for(int k=11;k<22;k++){ float dd=sqrtf(sq(g_P[k].x-px)+sq(g_P[k].z-pz)); if(dd<op) op=dd; }
-            float depth=d*(g_P[r].x-S.los); float v=op+depth*0.04f-(fabsf(g_P[r].z)>24?3:0); if(S.focusOnly&&S.callBall&&r==S.userAct) v+=7.f; if(v>bv){bv=v;best=r;bo=op;} }
+            float depth=d*(g_P[r].x-S.los); float v=op-depth*0.02f-(fabsf(g_P[r].z)>24?3:0); if(S.focusOnly&&S.callBall&&r==S.userAct) v+=7.f; if(v>bv){bv=v;best=r;bo=op;} }
           float thr=2.2f+(100-qa->awr)*0.012f;
           if(screen&&S.t>1.3f){ for(int e=0;e<S.nelig;e++) if(A[S.elig[e]].sit&&g_P[S.elig[e]].role!=R_WR) best=S.elig[e]; throw_to(best,0); }
           else if(best>=0&&bo>thr&&S.t>=S.readT) throw_to(best,0);
