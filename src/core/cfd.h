@@ -18,6 +18,9 @@ void gfx_rect(float x,float y,float w,float h,uint32_t abgr);
 void gfx_rect_grad(float x,float y,float w,float h,uint32_t top,uint32_t bot);
 void gfx_text(float x,float y,uint32_t abgr,const char *s);
 int  gfx_text_width(const char *s);
+void gfx_font_bind(void);
+int  gfx_glyph_adv(int c);
+void gfx_2d_begin(void);
 #define RGBA(r,g,b,a) ((uint32_t)(r)|((uint32_t)(g)<<8)|((uint32_t)(b)<<16)|((uint32_t)(a)<<24))
 
 /* input */

@@ -1,6 +1,6 @@
 [CFD] frame=60
+Screenshot saved to: test_out/p2_a.png
 [CFD] frame=120
-Frame stats: 301 flips in 5 emulated seconds, wall 0.3s, per second: 61 60 60 60 60
-Frame stats: 150 switches to a different framebuffer, per second: 30 30 30 30 30
-Screenshot saved to: test_out/input_5s.png
+Frame stats: 301 flips in 5 emulated seconds, wall 0.6s, per second: 61 60 60 60 60
+Frame stats: 102 switches to a different framebuffer, per second: 30 17 15 20 20
 TIMEOUT (emulated)

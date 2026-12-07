@@ -8,7 +8,7 @@
 #include "../core/cfd.h"
 #include "font_data.h"
 
-static unsigned int __attribute__((aligned(16))) list[262144/4];
+static unsigned int __attribute__((aligned(16))) list[262144];  /* 1 MB display list */
 static unsigned int *font_tex;
 typedef struct { float u,v; uint32_t c; float x,y,z; } V;  /* GU_TEXTURE_32BITF|GU_COLOR_8888|GU_VERTEX_32BITF */
 typedef struct { uint32_t c; float x,y,z; } VC;
@@ -29,7 +29,7 @@ void gfx_init(void){
   sceGuViewport(2048,2048,SCR_W,SCR_H);
   sceGuDepthRange(65535,0);
   sceGuScissor(0,0,SCR_W,SCR_H);
-  sceGuEnable(GU_SCISSOR_TEST);
+  sceGuEnable(GU_SCISSOR_TEST); sceGuEnable(GU_CLIP_PLANES);
   sceGuDisable(GU_DEPTH_TEST);
   sceGuBlendFunc(GU_ADD,GU_SRC_ALPHA,GU_ONE_MINUS_SRC_ALPHA,0,0);
   sceGuEnable(GU_BLEND);
@@ -41,6 +41,7 @@ void gfx_init(void){
 }
 void gfx_begin(void){
   sceGuStart(GU_DIRECT, list);
+  sceGuDepthMask(GU_FALSE); sceGuDisable(GU_DEPTH_TEST); sceGuClearDepth(0);
   sceGuClearColor(0xff140c08); sceGuClear(GU_COLOR_BUFFER_BIT|GU_DEPTH_BUFFER_BIT);
   sceGumMatrixMode(GU_PROJECTION); sceGumLoadIdentity();
   sceGumOrtho(0,SCR_W,SCR_H,0,-1,1);
@@ -79,4 +80,15 @@ void gfx_text(float x,float y,uint32_t col,const char *s){
   sceGuTexFunc(GU_TFX_MODULATE,GU_TCC_RGBA);
   sceGuTexFilter(GU_NEAREST,GU_NEAREST);
   sceGumDrawArray(GU_SPRITES,GU_TEXTURE_32BITF|GU_COLOR_8888|GU_VERTEX_32BITF|GU_TRANSFORM_3D,k,0,v);
+}
+
+void gfx_font_bind(void){
+  sceGuEnable(GU_TEXTURE_2D); sceGuTexMode(GU_PSM_8888,0,0,0); sceGuTexImage(0,256,128,256,font_tex);
+  sceGuTexFunc(GU_TFX_MODULATE,GU_TCC_RGBA); sceGuTexFilter(GU_NEAREST,GU_NEAREST); sceGuTexWrap(GU_CLAMP,GU_CLAMP);
+}
+int gfx_glyph_adv(int c){ return (c>=32&&c<128)?font_adv[c-32]:8; }
+void gfx_2d_begin(void){
+  sceGuDisable(GU_DEPTH_TEST); sceGuDepthMask(GU_TRUE); sceGuEnable(GU_BLEND); sceGuDisable(GU_FOG);
+  sceGumMatrixMode(GU_PROJECTION); sceGumLoadIdentity(); sceGumOrtho(0,SCR_W,SCR_H,0,-1,1);
+  sceGumMatrixMode(GU_VIEW); sceGumLoadIdentity(); sceGumMatrixMode(GU_MODEL); sceGumLoadIdentity();
 }
