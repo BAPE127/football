@@ -393,7 +393,7 @@ static void run_ai(int i,float dt){
     for(int d=0;d<22;d++){ if(teamOf(d)==S.ballTeam||(g_P[d].clip==A_FALL&&A[d].stun>0.3f)) continue; float rx=g_P[d].x-p->x, rz=g_P[d].z-p->z; float al=rx*hx+rz*hz; if(al<-1.f||al>11.f) continue; float lat=fabsf(rx*hz-rz*hx); if(lat<2.6f) sc+=(2.6f-lat)*(1.f-al/12.f)*2.2f; }
     float zt=p->z+hz*6; if(fabsf(zt)>24.f) sc+=(fabsf(zt)-24.f)*0.6f;
     if(sc<bestScore){bestScore=sc;bh=ang;} }
-  float hx=cosf(bh)*dir, hz=sinf(bh); steer(i,p->x+hx*6,p->z+hz*6,0.88f,dt);
+  float hx=cosf(bh)*dir, hz=sinf(bh); steer(i,p->x+hx*6,p->z+hz*6,(A[i].job==J_RETURN)?1.0f:0.88f,dt);
   /* AI evasive moves */
   Act *a=&A[i];
   if(a->evadeT<=0){ float dd; int n=nearest_def_to(p->x,p->z,NULL,&dd); if(n>=0&&dd<1.6f&&spd(i)>3.f&&R()<0.012f){ int spin=R()<0.4f; a->evade=spin?0.22f:0.24f; a->evadeT=1.1f; a->act=spin?A_SPIN:A_JUKE; a->actT=0.55f; player_set_clip(p,(AnimId)a->act); a->actT=0.55f;
@@ -505,7 +505,7 @@ static void user_move(int i,const Pad *pd,float dt,float maxf){
   float ix=pd->lx/127.f, iy=-pd->ly/127.f; float mag=sqrtf(ix*ix+iy*iy); if(mag>1) mag=1;
   float fx=g_fx,fz=g_fz,rx=-fz,rz=fx;
   if((g_qa_fwd&2)&&teamOf(i)==S.def){ /* QA: emulated human defender: cover nearest receiver, then chase ball/carrier */
-    if(S.carrier==i){ float wx=(float)ballTeamDir(), wz=0.55f*sinf(S.t*2.2f+i); iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
+    if(S.carrier==i){ float wx=(S.type==PT_KICKOFF||S.type==PT_PUNT||S.type==PT_ONSIDE)?(float)(-S.dir):(float)ballTeamDir(), wz=0.55f*sinf(S.t*2.2f+i); iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
     else {
     float tx,tz; if(S.b.st==B_PASS){ tx=S.b.tx; tz=S.b.tz; } else if(S.carrier>=0&&S.carrier!=S.qb){ tx=g_P[S.carrier].x; tz=g_P[S.carrier].z; } else { float bd=1e9f; tx=g_P[S.qb].x; tz=g_P[S.qb].z; for(int k=0;k<11;k++){ if(A[k].job!=J_ROUTE) continue; float d2=sq(g_P[k].x-g_P[i].x)+sq(g_P[k].z-g_P[i].z); if(d2<bd){ bd=d2; tx=g_P[k].x; tz=g_P[k].z; } } }
     float wx=tx-g_P[i].x, wz=tz-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=l>1.0f?1.f:0.f; } }
@@ -620,8 +620,8 @@ static void ball_and_carrier(const Pad *pd,float dt){
 static void kick_cover(int i,float dt){
   Act *a=&A[i]; Player *p=&g_P[i];
   if(S.carrier>=0&&teamOf(S.carrier)!=teamOf(i)){ float tx,tz; intercept(i,S.carrier,&tx,&tz); steer(i,tx,tz,1.0f,dt); return; }
-  if(S.type==PT_KICKOFF||S.type==PT_ONSIDE){ if(S.t<1.0f){ brake(i,dt); return; } float tz=p->z*0.9f; float tx=(S.b.st==B_KICK||S.b.st==B_LOOSE)?S.b.tx:p->x+S.dir*30; steer(i,tx,tz,0.97f,dt); }
-  else steer(i,S.b.tx,p->z*0.8f,0.9f,dt);
+  if(S.type==PT_KICKOFF||S.type==PT_ONSIDE){ if(S.t<1.0f){ brake(i,dt); return; } float tz=p->z*0.9f; float tx=(S.b.st==B_KICK||S.b.st==B_LOOSE)?S.b.tx:p->x+S.dir*30; steer(i,tx,tz,0.68f,dt); }
+  else steer(i,S.b.tx,p->z*0.8f,0.85f,dt);
 }
 static void kick_logic(const Pad *pd,float dt){
   int d=S.dir; int T=S.type;
@@ -656,7 +656,7 @@ static void kick_logic(const Pad *pd,float dt){
       if(dd<3.0f){
         int fair=0; if(T==PT_PUNT){ if(userRet) fair=S.fairCatch; else { for(int i=0;i<11;i++){ float cd=sqrtf(sq(g_P[i].x-g_P[rr].x)+sq(g_P[i].z-g_P[rr].z)); if(cd<5.2f) fair=1; } } }
         if(fair){ S.out=(Outcome){0}; S.out.kind=PO_PUNT; S.out.spotX=g_P[rr].x; S.out.turnover=1; snprintf(S.out.desc,sizeof S.out.desc,"FAIR CATCH"); S.resolved=1; S.dead=1; S.b.st=B_DEAD; say("FAIR CATCH"); return; }
-        give_ball(rr); S.turned=1; S.b.st=B_HELD; A[rr].act=A_CATCH; A[rr].actT=0.25f; return; }
+        printf("[KR] t%d catch %.1f lx %.1f\n",T,d*g_P[rr].x,d*lx); give_ball(rr); S.turned=1; S.b.st=B_HELD; A[rr].act=A_CATCH; A[rr].actT=0.25f; return; }
       S.b.st=B_LOOSE; S.b.vx=d*4; S.b.vz=Rr(-1,1); S.b.vy=3; S.b.t=0; S.fumbleBy=k; return;
     }
     return; }
