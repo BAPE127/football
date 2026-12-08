@@ -20,7 +20,7 @@ enum { K_SCRIM,K_KICKOFF,K_XP,K_2PT };
 static int gs, kind, auto_mode, diff_lvl=1, qlen_i=2, kickopt=0, stad_i=0, night_i=0, wx_i=0, kit0=0, kit1=1, optSel;
 static const int QLENS[]={1,2,3,5,7,10};
 static Game G; static Next pend; static PlayType curPT; static OCall curOC; static DCall curDC; static int offForm,defForm;
-int play_kick_meter(float *m,int *pressed,float *aim);
+int play_kick_meter(float *m,int *pressed,float *aim); extern int g_qa_kick;
 static int userOff,userDef; static float playClock, snapTimer, resultT, bannerT; static char banner[64], banner2[64], flag[64];
 static int menuSel,menuForm,menuActive; static int camMode; static Cam cam; static int camInit; static float focusX,focusZ,tAnim;
 static int clockZero,pausedSel,halfShown; static StadiumCfg cfg; static float losBefore,ytgBefore; static int posBefore,downBefore;
@@ -119,7 +119,7 @@ static void finalize_play(void){
   char tb[96]=""; int dir=team_dir(posBefore);
   if(kind==K_2PT){ int good=(o.kind==PO_TD&&o.td_team==posBefore); o.kind=good?PO_2PT_GOOD:PO_2PT_FAIL; }
   float gain=dir*(o.spotX-losBefore);
-  if(pt==PT_PUNT||pt==PT_FG||pt==PT_XP||pt==PT_KICKOFF||pt==PT_ONSIDE) printf("[KL] %s t%d k%d g%d tb%d oob%d dist%d\n",(!auto_mode&&posBefore==0)?"u":(!auto_mode)?"d":"",(int)pt,(int)o.kind,(int)gain,o.touchback,o.oob,(int)(50-dir*losBefore+17));
+  if(pt==PT_PUNT||pt==PT_FG||pt==PT_XP||pt==PT_KICKOFF||pt==PT_ONSIDE) printf("[KL] %s t%d k%d g%d tb%d oob%d dist%d tov%d\n",(!auto_mode&&posBefore==0)?"u":(!auto_mode)?"d":"",(int)pt,(int)o.kind,(int)gain,o.touchback,o.oob,(int)(50-dir*losBefore+17),o.turnover);
   if(pt==PT_PASS||pt==PT_RUN){ int isp=(pt==PT_PASS); printf("[PL] %c%s k%d tov%d pass%d g%d gf%.2f\n",isp?'P':'R',(userOff&&posBefore==0)?"u":(userDef&&posBefore!=0)?"d":"",(int)o.kind,o.turnover,o.is_pass,(int)gain,gain); if(o.kind==PO_INCOMPLETE){ st_pass++; st_inc++; } else if(o.kind==PO_SCRIM||o.kind==PO_TD){ if(o.turnover){ if(isp) { st_pass++; st_int++; } else st_fum++; } else if(isp&&o.is_pass){ st_pass++; st_comp++; st_passyds+=(int)gain; if(o.kind==PO_TD) st_tdpass++; } else if(isp&&!o.is_pass){ st_sack++; st_rush++; st_rushyds+=(int)gain; } else { st_rush++; st_rushyds+=(int)gain; if(o.kind==PO_TD) st_tdrush++; } } else if(o.kind==PO_PENALTY) st_pen++; }
   if(pt==PT_PUNT) st_punts++; if(pt==PT_FG){ st_fga++; if(o.kind==PO_FG_GOOD) st_fgm++; }
   pend=rules_apply(&G,&o,pt);
@@ -208,7 +208,7 @@ int gamescene_update(const Pad *p){
       if(p->pressed&PSP_CTRL_DOWN){ menuSel=(menuSel+1)%cnt; audio_play(SFX_BLIP); } if(p->pressed&PSP_CTRL_UP){ menuSel=(menuSel+cnt-1)%cnt; audio_play(SFX_BLIP); }
       int nf=(kind==K_KICKOFF)?1:(userOff?5:4);
       if(p->pressed&PSP_CTRL_LTRIGGER) menuForm=(menuForm+nf-1)%nf; if(p->pressed&PSP_CTRL_RTRIGGER) menuForm=(menuForm+1)%nf;
-      if(kind==K_KICKOFF){ curPT=(menuSel==1)?PT_ONSIDE:PT_KICKOFF; }
+      if(kind==K_KICKOFF){ curPT=(menuSel==1||(userOff&&g_qa_kick&4))?PT_ONSIDE:PT_KICKOFF; }
       else if(kind==K_XP&&userOff){ /* 0 = kick, 1 = go for two */ }
       else if(userOff){ curOC.play=menuSel; curOC.form=menuForm; PlayType t=OPLAYS[menuSel].type; if(t==PT_RUN||t==PT_PASS) curPT=t; else curPT=t; offForm=menuForm; if(G.ot||1){} }
       else if(userDef){ curDC.scheme=menuSel; curDC.form=menuForm; defForm=menuForm; }
