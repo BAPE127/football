@@ -358,6 +358,15 @@ static void kick_human_update(const Pad *pd){
 int play_kick_meter(float *m,int *pressed,float *aim){ if(!S.kUser||S.kickT||S.t<0.35f) return 0; *m=S.kPressed?S.kQ:kmeter(S.t); *pressed=S.kPressed; *aim=S.kAim; return 1; }
 static void launch_kick(void){
   int k=S.kicker; Player *p=&g_P[k]; Act *a=&A[k]; int d=S.dir;
+  if(S.type==PT_PUNT||S.type==PT_FG||S.type==PT_XP){ /* kick blocking: free rushers near the kicker/holder, plus extra risk if a human holds the kick */
+    int hold=(S.type==PT_PUNT)?k:(S.qb>=0?S.qb:k); int nfree=0; for(int i=11;i<22;i++){ if(A[i].eng<0&&A[i].free&&dist(i,hold)<3.2f) nfree++; }
+    float late=(S.kUser&&S.t>1.5f)?(S.t-1.5f)*0.06f:0.f; float pb=((S.type==PT_PUNT)?0.016f:(S.type==PT_FG)?0.024f:0.005f)+0.09f*nfree+late; if(pb>0.6f) pb=0.6f;
+    int blk=(R()<pb); printf("[KB] t%d nfree %d p %.3f blk %d\n",S.type,nfree,pb,blk);
+    if(blk){ S.out=(Outcome){0}; S.resolved=1; S.dead=1; S.b.st=B_DEAD; S.kickT=1; S.carrier=-1;
+      if(S.type==PT_PUNT){ S.out.kind=PO_SCRIM; S.out.turnover=1; S.out.spotX=g_P[k].x-d*Rr(0,4); snprintf(S.out.desc,sizeof S.out.desc,"PUNT BLOCKED"); }
+      else { S.out.kind=(S.type==PT_XP)?PO_XP_MISS:PO_FG_MISS; S.out.spotX=S.los; snprintf(S.out.desc,sizeof S.out.desc,"BLOCKED"); }
+      say(S.type==PT_PUNT?"PUNT BLOCKED!":"KICK BLOCKED!"); return; } }
+
   if(S.type==PT_PUNT){
     float qk=S.kUser?S.kQ:0.85f; float D=(28+a->kpw*0.18f+Rr(-4,4))*(S.kUser?(0.80f+0.3f*qk):1.f); float T=3.2f+D*0.02f; float lz=S.kUser?clampi(p->z+S.kAim*16.f+Rr(-4,4)*(1.3f-qk),-34,34):p->z+Rr(-5,5);
     float lx=p->x+d*D; S.kickDist=D; S.b.st=B_KICK; S.b.fx=p->x; S.b.fy=1.0f; S.b.fz=p->z; S.b.tx=lx; S.b.tz=lz; S.b.ty=1.2f; S.b.T=T; S.b.t=0; S.b.H=1.6f*T*T; S.carrier=-1; S.kickT=1;
@@ -507,7 +516,7 @@ static void user_move(int i,const Pad *pd,float dt,float maxf){
   if((g_qa_fwd&2)&&teamOf(i)==S.def){ /* QA: emulated human defender: cover nearest receiver, then chase ball/carrier */
     if(S.carrier==i){ float wx=(S.type==PT_KICKOFF||S.type==PT_PUNT||S.type==PT_ONSIDE)?(float)(-S.dir):(float)ballTeamDir(), wz=0.55f*sinf(S.t*2.2f+i); iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
     else {
-    float tx,tz; if(S.b.st==B_PASS){ tx=S.b.tx; tz=S.b.tz; } else if(S.carrier>=0&&S.carrier!=S.qb){ tx=g_P[S.carrier].x; tz=g_P[S.carrier].z; } else { float bd=1e9f; tx=g_P[S.qb].x; tz=g_P[S.qb].z; for(int k=0;k<11;k++){ if(A[k].job!=J_ROUTE) continue; float d2=sq(g_P[k].x-g_P[i].x)+sq(g_P[k].z-g_P[i].z); if(d2<bd){ bd=d2; tx=g_P[k].x; tz=g_P[k].z; } } }
+    float tx,tz; if(S.b.st==B_PASS||S.b.st==B_KICK){ tx=S.b.tx; tz=S.b.tz; } else if(S.qb<0&&S.carrier<0){ tx=S.b.x; tz=S.b.z; } else if(S.carrier>=0&&S.carrier!=S.qb){ tx=g_P[S.carrier].x; tz=g_P[S.carrier].z; } else { float bd=1e9f; tx=g_P[S.qb].x; tz=g_P[S.qb].z; for(int k=0;k<11;k++){ if(A[k].job!=J_ROUTE) continue; float d2=sq(g_P[k].x-g_P[i].x)+sq(g_P[k].z-g_P[i].z); if(d2<bd){ bd=d2; tx=g_P[k].x; tz=g_P[k].z; } } }
     float wx=tx-g_P[i].x, wz=tz-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=l>1.0f?1.f:0.f; } }
   else if((g_qa_fwd&4)&&teamOf(i)==S.off&&S.b.st==B_PASS&&i!=S.qb){ /* QA: emulated human receiver runs to the ball */
     float wx=S.b.tx-g_P[i].x, wz=S.b.tz-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=l>0.6f?1.f:0.f; }
@@ -692,7 +701,7 @@ int play_update(const Pad *pd,float dt){
       run_ai(i,dt); continue; }
     if(mine){
       if(teamOf(i)==S.off){ if(S.b.st==B_PASS&&S.target==i) user_move(i,pd,dt,1.0f); else if(!isCarrier&&i!=S.qb) { user_move(i,pd,dt,1.0f); } else if(i==S.qb&&S.passThrown) brake(i,dt); continue; }
-      else { if(!(S.type==PT_KICKOFF||S.type==PT_PUNT||S.type==PT_ONSIDE)||S.b.st!=B_KICK||1){ user_move(i,pd,dt,(pd->held&PSP_CTRL_RTRIGGER)?1.0f:0.85f); a->look=0; if(a->job==J_RETURN&&S.b.st==B_KICK){ /* returner positions himself under the ball */ steer(i,S.b.tx,S.b.tz,0.0f,dt);} } continue; } }
+      else { if(!(S.type==PT_KICKOFF||S.type==PT_PUNT||S.type==PT_ONSIDE)||S.b.st!=B_KICK||1){ int stickIdle=(pd->lx<20&&pd->lx>-20&&pd->ly<20&&pd->ly>-20)&&!g_qa_fwd; if(a->job==J_RETURN&&S.b.st==B_KICK&&stickIdle){ /* returner with a neutral stick drifts under the ball (assist); any stick input takes over */ steer_arrive(i,S.b.tx,S.b.tz,0.85f,dt); } else user_move(i,pd,dt,(pd->held&PSP_CTRL_RTRIGGER)?1.0f:0.85f); a->look=0; } continue; } }
     if(a->job==J_RETURN){ if(S.carrier==i) { run_ai(i,dt); } else if(S.kickT&&(S.b.st==B_KICK||S.b.st==B_LOOSE)) steer_arrive(i,S.b.tx,S.b.tz,1.0f,dt); else brake(i,dt); continue; }
     if(a->job==J_COVERKICK){ kick_cover(i,dt); continue; }
     if(a->job==J_KICKER){ if(S.type==PT_KICKOFF||S.type==PT_ONSIDE) {} else brake(i,dt); continue; }

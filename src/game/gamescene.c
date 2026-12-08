@@ -119,7 +119,7 @@ static void finalize_play(void){
   char tb[96]=""; int dir=team_dir(posBefore);
   if(kind==K_2PT){ int good=(o.kind==PO_TD&&o.td_team==posBefore); o.kind=good?PO_2PT_GOOD:PO_2PT_FAIL; }
   float gain=dir*(o.spotX-losBefore);
-  if(pt==PT_PUNT||pt==PT_FG||pt==PT_XP||pt==PT_KICKOFF||pt==PT_ONSIDE) printf("[KL] %s t%d k%d g%d tb%d oob%d dist%d\n",(userOff&&posBefore==0)?"u":(userDef&&posBefore!=0)?"d":"",(int)pt,(int)o.kind,(int)gain,o.touchback,o.oob,(int)(50-dir*losBefore+17));
+  if(pt==PT_PUNT||pt==PT_FG||pt==PT_XP||pt==PT_KICKOFF||pt==PT_ONSIDE) printf("[KL] %s t%d k%d g%d tb%d oob%d dist%d\n",(!auto_mode&&posBefore==0)?"u":(!auto_mode)?"d":"",(int)pt,(int)o.kind,(int)gain,o.touchback,o.oob,(int)(50-dir*losBefore+17));
   if(pt==PT_PASS||pt==PT_RUN){ int isp=(pt==PT_PASS); printf("[PL] %c%s k%d tov%d pass%d g%d gf%.2f\n",isp?'P':'R',(userOff&&posBefore==0)?"u":(userDef&&posBefore!=0)?"d":"",(int)o.kind,o.turnover,o.is_pass,(int)gain,gain); if(o.kind==PO_INCOMPLETE){ st_pass++; st_inc++; } else if(o.kind==PO_SCRIM||o.kind==PO_TD){ if(o.turnover){ if(isp) { st_pass++; st_int++; } else st_fum++; } else if(isp&&o.is_pass){ st_pass++; st_comp++; st_passyds+=(int)gain; if(o.kind==PO_TD) st_tdpass++; } else if(isp&&!o.is_pass){ st_sack++; st_rush++; st_rushyds+=(int)gain; } else { st_rush++; st_rushyds+=(int)gain; if(o.kind==PO_TD) st_tdrush++; } } else if(o.kind==PO_PENALTY) st_pen++; }
   if(pt==PT_PUNT) st_punts++; if(pt==PT_FG){ st_fga++; if(o.kind==PO_FG_GOOD) st_fgm++; }
   pend=rules_apply(&G,&o,pt);
