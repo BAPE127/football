@@ -16,6 +16,7 @@ typedef struct { uint32_t magic,ver; int size,nr,user,qlen_i,diff,autop,round,fi
 static Tn T;
 enum { TS_START,TS_SETUP,TS_PICK,TS_BRACKET,TS_PLAY,TS_RESULT };
 static int ts,sel,view,hasSave,sizeI=1,fieldI=0,userU; static char msg[64]; static int msgT; static char res[2][96]; static int pendM;
+static int scrollOff;
 static const int SIZES[3]={8,16,32}; static const int QL[]={1,2,3,5,7,10};
 const char *save_path(const char *f); void save_mkdir(void);
 #define TFILE save_path("TOURN.DAT")
@@ -61,7 +62,8 @@ int tourney_update(const Pad *p){
     if(p->pressed&PSP_CTRL_CROSS){ if(sel==2){ ts=TS_PICK; teamselect_open(0,0,userU); } else if(sel==3){ build(userU); tsave(); ts=TS_BRACKET; sel=0; view=0; } } return 0; }
   if(ts==TS_PICK){ int o; int r=teamselect_update(p,&o); if(r<0) ts=TS_SETUP; else if(r>0){ userU=o; ts=TS_SETUP; } return 0; }
   /* bracket */
-  if(p->pressed&PSP_CTRL_RTRIGGER&&view<T.nr-1) view++; if(p->pressed&PSP_CTRL_LTRIGGER&&view>0) view--;
+  { int nmv=nmatch(view); int mx=nmv>8?nmv-8:0; if(p->pressed&PSP_CTRL_DOWN&&scrollOff<mx) scrollOff++; if(p->pressed&PSP_CTRL_UP&&scrollOff>0) scrollOff--; }
+  if(p->pressed&PSP_CTRL_RTRIGGER&&view<T.nr-1){ view++; scrollOff=0; } if(p->pressed&PSP_CTRL_LTRIGGER&&view>0){ view--; scrollOff=0; }
   if(p->pressed&PSP_CTRL_SELECT){ T.autop^=1; if(T.autop) T.qlen_i=0; say(T.autop?"AUTO-PLAY ON (CPU plays your games)":"AUTO-PLAY OFF"); }
   if(p->pressed&PSP_CTRL_CIRCLE){ tsave(); return 1; }
   if(T.done){ if(p->pressed&PSP_CTRL_CROSS){ ts=TS_START; sel=0; hasSave=has_save(); } return 0; }
@@ -84,11 +86,11 @@ void tourney_draw(void){
     for(int i=0;i<4;i++){ item(40,50+i*32,400,28,i==sel,rn[i]); if(v[i][0]) gfx_text(430-gfx_text_width(v[i]),50+i*32+7,i==sel?BLK:WHITE,v[i]); } emblem_draw(200,190,40,&g_univ[userU]); footer("UP/DOWN select  L/R change  X choose  O back"); return; }
   if(ts==TS_RESULT){ bg("TOURNAMENT"); gfx_rect(60,70,360,110,RGBA(0,0,0,170)); gfx_text(240-gfx_text_width(res[0])/2,95,WHITE,res[0]); gfx_text(240-gfx_text_width(res[1])/2,125,GOLD,res[1]); footer("X continue"); return; }
   snprintf(b,sizeof b,"TOURNAMENT  -  %s",T.done?"COMPLETE":rndname(T.round)); bg(b); snprintf(b,sizeof b,"< %s >",rndname(view)); gfx_text(8,30,GOLD,b);
-  int nm=nmatch(view); int shown=nm>8?8:nm; int off=0; (void)off;
-  for(int i=0;i<nm&&i<8;i++){ int a=T.slot[view][2*i],c=T.slot[view][2*i+1]; float y=48+i*23; int mine=(a==T.user||c==T.user); gfx_rect(4,y,472,21,mine?RGBA(255,196,0,70):RGBA(255,255,255,i&1?10:20));
+  int nm=nmatch(view); int shown=nm>8?8:nm; (void)shown; int mxo=nm>8?nm-8:0; if(scrollOff>mxo) scrollOff=mxo;
+  for(int i=scrollOff;i<nm&&i<scrollOff+8;i++){ int row=i-scrollOff; int a=T.slot[view][2*i],c=T.slot[view][2*i+1]; float y=48+row*23; int mine=(a==T.user||c==T.user); gfx_rect(4,y,472,21,mine?RGBA(255,196,0,70):RGBA(255,255,255,i&1?10:20));
     for(int s=0;s<2;s++){ int t=s?c:a; float x=s?250:10; if(t<0){ gfx_text(x,y+4,GREY,"TBD"); continue; } int win=T.played[view][i]&&((s==0)==(T.sa[view][i]>T.sb[view][i])); gfx_rect(x,y+3,5,15,g_univ[t].c1); gfx_text(x+9,y+4,win?GOLD:WHITE,g_univ[t].name);
       if(T.played[view][i]){ snprintf(b,sizeof b,"%d",s?T.sb[view][i]:T.sa[view][i]); gfx_text((s?466:228)-gfx_text_width(b),y+4,win?GOLD:GREY,b); } } }
-  if(nm>8) gfx_text(8,236,GREY,"(first 8 matches shown)");
+  if(nm>8){ snprintf(b,sizeof b,"MATCHES %d-%d OF %d  (UP/DOWN scroll)",scrollOff+1,scrollOff+8,nm); gfx_text(8,236,GREY,b); }
   if(T.done){ snprintf(b,sizeof b,"CHAMPION: %s",g_univ[T.champ].name); gfx_rect(0,214,480,18,RGBA(60,40,0,230)); gfx_text(8,216,GOLD,b); }
   int m,o,h; int ug=!T.done&&user_match(&m,&o,&h);
   footer(T.done?"X new tournament  L/R round  O save+exit":ug?"X PLAY  SQ sim rd  TRI sim all  SEL auto  L/R rd":"X sim round  TRI sim all  L/R round  O exit");
