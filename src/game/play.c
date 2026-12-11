@@ -362,9 +362,10 @@ static void launch_kick(void){
   int k=S.kicker; Player *p=&g_P[k]; Act *a=&A[k]; int d=S.dir;
   if(S.type==PT_PUNT||S.type==PT_FG||S.type==PT_XP){ /* kick blocking: free rushers near the kicker/holder, plus extra risk if a human holds the kick */
     int hold=(S.type==PT_PUNT)?k:(S.qb>=0?S.qb:k); int nfree=0; for(int i=11;i<22;i++){ if(A[i].eng<0&&A[i].free&&dist(i,hold)<3.2f) nfree++; }
-    float late=(S.kUser&&S.t>1.5f)?(S.t-1.5f)*0.06f:0.f; float pb=((S.type==PT_PUNT)?0.016f:(S.type==PT_FG)?0.024f:0.005f)+0.09f*nfree+late; if(pb>0.6f) pb=0.6f;
-    if(S.userDef&&!S.focusOnly&&S.userAct>=0&&S.userAct!=S.ret){ float dh=dist(S.userAct,hold); float ph=0; if(dh<2.2f) ph=0.35f; else if(dh<4.0f) ph=0.12f; if(dh<4.0f&&A[S.userAct].act==A_DIVE&&A[S.userAct].actT>0) ph+=0.25f; if((S.type==PT_FG||S.type==PT_XP)&&A[S.userAct].act==A_DIVE&&A[S.userAct].actT>0.3f&&fabsf(g_P[S.userAct].z-g_P[hold].z)<5.5f&&fabsf(S.dir*(g_P[S.userAct].x-S.los))<3.5f&&ph<0.15f) ph=0.15f; /* leaping block at the line */ if(ph>pb) pb=ph; }
-    float dbg=(S.userDef&&S.userAct>=0)?dist(S.userAct,hold):-1.f; int ebg=(S.userDef&&S.userAct>=0)?A[S.userAct].eng:-9; int blk=(R()<pb); printf("[KB] dh %.1f eng %d t%d nfree %d p %.3f blk %d ud %d uD %d uA %d\n",dbg,ebg,S.type,nfree,pb,blk,(S.userDef&&S.userAct>=0&&S.userAct!=S.ret),S.userDef,S.userAct);
+    float late=(S.kUser&&S.t>(S.type==PT_PUNT?2.2f:1.5f))?(S.t-(S.type==PT_PUNT?2.2f:1.5f))*0.06f:0.f; float pb=((S.type==PT_PUNT)?0.016f:(S.type==PT_FG)?0.024f:0.005f)+0.09f*nfree+late; if(pb>0.6f) pb=0.6f;
+    if(S.userDef&&!S.focusOnly&&S.userAct>=0&&S.userAct!=S.ret){ float dh=dist(S.userAct,hold); float ph=0; if(dh<2.2f) ph=0.35f; else if(dh<4.0f) ph=0.12f; else if(dh<5.2f) ph=0.05f; if(dh<5.2f&&A[S.userAct].act==A_DIVE&&A[S.userAct].actT>0) ph+=0.10f; if((S.type==PT_FG||S.type==PT_XP)&&A[S.userAct].act==A_DIVE&&A[S.userAct].actT>0.3f&&fabsf(g_P[S.userAct].z-g_P[hold].z)<5.5f&&fabsf(S.dir*(g_P[S.userAct].x-S.los))<3.5f&&ph<0.15f) ph=0.15f; /* leaping block at the line */ if(ph>pb) pb=ph; }
+    float dbg=(S.userDef&&S.userAct>=0)?dist(S.userAct,hold):-1.f; int ebg=(S.userDef&&S.userAct>=0)?A[S.userAct].eng:-9; int blk=(R()<pb); if(S.userDef&&S.userAct>=0) printf("[KBX] t=%.2f user %d x=%.1f z=%.1f hold %d x=%.1f z=%.1f stun %.2f act %d actT %.2f\n",S.t,S.userAct,g_P[S.userAct].x,g_P[S.userAct].z,hold,g_P[hold].x,g_P[hold].z,A[S.userAct].stun,A[S.userAct].act,A[S.userAct].actT);
+    printf("[KB] dh %.1f eng %d t%d nfree %d p %.3f blk %d ud %d uD %d uA %d\n",dbg,ebg,S.type,nfree,pb,blk,(S.userDef&&S.userAct>=0&&S.userAct!=S.ret),S.userDef,S.userAct);
     if(blk){ S.out=(Outcome){0}; S.resolved=1; S.dead=1; S.b.st=B_DEAD; S.kickT=1; S.carrier=-1;
       if(S.type==PT_PUNT){ S.out.kind=PO_SCRIM; S.out.turnover=1; S.out.spotX=g_P[k].x-d*Rr(0,4); snprintf(S.out.desc,sizeof S.out.desc,"PUNT BLOCKED"); }
       else { S.out.kind=(S.type==PT_XP)?PO_XP_MISS:PO_FG_MISS; S.out.spotX=S.los; snprintf(S.out.desc,sizeof S.out.desc,"BLOCKED"); }
@@ -451,9 +452,12 @@ static void defender_ai(int i,float dt){
     float bd=7.f; int bt=-1; for(int k=0;k<11;k++){ if(A[k].job!=J_ROUTE) continue; float d=sqrtf(sq(g_P[k].x-ax)+sq(g_P[k].z-az)); if(d<bd){bd=d;bt=k;} }
     if(bt>=0){ ax=ax*0.4f+(g_P[bt].x+S.dir*1.2f)*0.6f; az=az*0.4f+g_P[bt].z*0.6f; }
     float d=sqrtf(sq(ax-p->x)+sq(az-p->z)); steer(i,ax,az,d>1.0f?0.92f:0.35f,dt); break; }
-  case J_BLOCKRET: { /* kick return blockers: engage nearest coverage player */
+  case J_BLOCKRET: { /* kick return blockers: engage nearest coverage player, hold the block until beaten */
+    if(a->eng>=0){ a->engT+=dt; Player *o=&g_P[a->eng]; steer(i,o->x,o->z,0.0f,dt); brake(i,dt); o->vx*=0.55f; o->vz*=0.55f; a->tick+=dt;
+      if(a->tick>=0.15f){ a->tick=0; int e=a->eng; float diff=(A[e].shed*0.6f+A[e].str*0.4f)-(a->blk*0.7f+a->str*0.3f); float pf=0.05f+diff/700.f; if(g_P[i].role==R_RB||g_P[i].role==R_WR||g_P[i].role==R_CB) pf+=0.02f; if(pf<0.01f) pf=0.01f; if(pf>0.22f) pf=0.22f; if(R()<pf){ A[e].free=1; A[e].react=0.1f; a->cd=0.8f; disengage(i); } }
+      break; }
     int best=-1; float bd=1e9f; for(int k=0;k<11;k++){ if(k==S.kicker) continue; float dd=sqrtf(sq(g_P[k].x-p->x)+sq(g_P[k].z-p->z)); if(dd<bd&&A[k].eng<0){bd=dd;best=k;} }
-    if(best>=0&&S.b.t>0.5f){ steer(i,g_P[best].x,g_P[best].z,0.85f,dt); if(bd<1.1f&&a->eng<0&&A[best].eng<0){ a->eng=best; A[best].eng=i; a->engT=0; } }
+    if(best>=0&&S.b.t>0.5f){ steer(i,g_P[best].x,g_P[best].z,0.85f,dt); if(bd<1.1f&&a->eng<0&&A[best].eng<0&&a->cd<=0){ a->eng=best; A[best].eng=i; a->engT=0; a->tick=0; } }
     else steer(i,a->zx!=0?a->zx:p->x,p->z,0.3f,dt); break; }
   case J_IDLE: default: brake(i,dt); break; }
 }
@@ -524,7 +528,7 @@ static void user_move(int i,const Pad *pd,float dt,float maxf){
   if((g_qa_fwd&2)&&teamOf(i)==S.def){ /* QA: emulated human defender: cover nearest receiver, then chase ball/carrier */
     if(S.carrier==i){ float wx=(S.type==PT_KICKOFF||S.type==PT_PUNT||S.type==PT_ONSIDE)?(float)(-S.dir):(float)ballTeamDir(), wz=0.55f*sinf(S.t*2.2f+i); iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
     else {
-    if((S.type==PT_FG||S.type==PT_XP||S.type==PT_PUNT)&&i!=S.ret){ int hold=(S.type==PT_PUNT)?S.kicker:S.qb; float wx=g_P[hold].x-g_P[i].x, wz=g_P[hold].z-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; if((l<3.4f||((S.type==PT_FG||S.type==PT_XP)&&S.t>0.85f))&&A[i].actT<=0&&!S.kickT){ A[i].act=A_DIVE; A[i].actT=0.7f; } wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
+    if((S.type==PT_FG||S.type==PT_XP||S.type==PT_PUNT)&&i!=S.ret){ int hold=(S.type==PT_PUNT)?S.kicker:S.qb; float wx=g_P[hold].x-g_P[i].x, wz=g_P[hold].z-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; if((l<(S.type==PT_PUNT?5.2f:3.4f)||((S.type==PT_FG||S.type==PT_XP)&&S.t>0.85f))&&A[i].actT<=0&&!S.kickT){ A[i].act=A_DIVE; A[i].actT=0.7f; } wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=1; }
     else {
     float tx,tz; if(S.b.st==B_PASS||S.b.st==B_KICK){ tx=S.b.tx; tz=S.b.tz; } else if(S.qb<0&&S.carrier<0){ tx=S.b.x; tz=S.b.z; } else if(S.carrier>=0&&S.carrier!=S.qb){ tx=g_P[S.carrier].x; tz=g_P[S.carrier].z; } else { float bd=1e9f; tx=g_P[S.qb].x; tz=g_P[S.qb].z; for(int k=0;k<11;k++){ if(A[k].job!=J_ROUTE) continue; float d2=sq(g_P[k].x-g_P[i].x)+sq(g_P[k].z-g_P[i].z); if(d2<bd){ bd=d2; tx=g_P[k].x; tz=g_P[k].z; } } }
     float wx=tx-g_P[i].x, wz=tz-g_P[i].z; float l=sqrtf(wx*wx+wz*wz)+1e-4f; wx/=l; wz/=l; iy=wx*fx+wz*fz; ix=wx*rx+wz*rz; mag=l>1.0f?1.f:0.f; } } }
@@ -638,8 +642,9 @@ static void ball_and_carrier(const Pad *pd,float dt){
 
 static void kick_cover(int i,float dt){
   Act *a=&A[i]; Player *p=&g_P[i];
+  if(a->eng>=0){ brake(i,dt*0.6f); return; }   /* held by a return blocker */
   if(S.carrier>=0&&teamOf(S.carrier)!=teamOf(i)){ float tx,tz; intercept(i,S.carrier,&tx,&tz); steer(i,tx,tz,1.0f,dt); return; }
-  if(S.type==PT_KICKOFF||S.type==PT_ONSIDE){ if(S.t<1.0f){ brake(i,dt); return; } float tz=p->z*0.9f; float tx=(S.b.st==B_KICK||S.b.st==B_LOOSE)?S.b.tx:p->x+S.dir*30; steer(i,tx,tz,0.68f,dt); }
+  if(S.type==PT_KICKOFF||S.type==PT_ONSIDE){ if(S.t<1.0f){ brake(i,dt); return; } float tz=p->z*0.9f; float tx=(S.b.st==B_KICK||S.b.st==B_LOOSE)?S.b.tx:p->x+S.dir*30; steer(i,tx,tz,0.62f,dt); }
   else steer(i,S.b.tx,p->z*0.8f,0.85f,dt);
 }
 static void kick_logic(const Pad *pd,float dt){
@@ -651,10 +656,10 @@ static void kick_logic(const Pad *pd,float dt){
     if(!S.resolved&&S.t>(T==PT_KNEEL?1.0f:0.9f)){ S.out=(Outcome){0}; if(T==PT_KNEEL){ S.out.kind=PO_SCRIM; S.out.spotX=S.los-d*1.0f; snprintf(S.out.desc,sizeof S.out.desc,"KNEEL DOWN"); } else { S.out.kind=PO_INCOMPLETE; S.out.spotX=S.los; snprintf(S.out.desc,sizeof S.out.desc,"CLOCK SPIKED"); } S.resolved=1; S.dead=1; }
     return; }
   int k=S.kicker; kick_human_update(pd);
-  if(g_qa_fwd&8&&S.userDef&&S.type==PT_PUNT&&S.t<0.05f&&S.userAct==S.ret){ float bd=1e9f; int b=-1; for(int i=11;i<22;i++){ if(A[i].job!=J_RUSH) continue; float dd=dist(i,S.kicker); if(dd<bd){bd=dd;b=i;} } if(b>=0) S.userAct=b; }
-  if(S.userDef&&!S.kickT&&S.type==PT_PUNT&&S.snapped&&(pd->pressed&PSP_CTRL_SQUARE)){ if(S.userAct==S.ret){ float bd=1e9f; int b=-1; for(int i=11;i<22;i++){ if(A[i].job!=J_RUSH) continue; float dd=dist(i,S.kicker); if(dd<bd){bd=dd;b=i;} } if(b>=0) S.userAct=b; } else S.userAct=S.ret; }
+  if(g_qa_fwd&8&&S.userDef&&S.type==PT_PUNT&&S.t<0.05f&&S.userAct==S.ret){ float bd=-1.f; int b=-1; for(int i=11;i<22;i++){ if(A[i].job!=J_RUSH||i==S.ret) continue; float dd=fabsf(g_P[i].z); if(dd<12.f&&dd>bd){bd=dd;b=i;} } if(b>=0) S.userAct=b; }
+  if(S.userDef&&!S.kickT&&S.type==PT_PUNT&&S.snapped&&(pd->pressed&PSP_CTRL_SQUARE)){ if(S.userAct==S.ret){ float bd=-1.f; int b=-1; for(int i=11;i<22;i++){ if(A[i].job!=J_RUSH||i==S.ret) continue; float dd=fabsf(g_P[i].z); if(dd<12.f&&dd>bd){bd=dd;b=i;} } if(b>=0) S.userAct=b; } else S.userAct=S.ret; }
   if(!S.kickT){
-    if(T==PT_PUNT){ if(S.t>=0.35f){ S.carrier=k; S.b.st=B_HELD; } if(S.t>=kick_gate(1.4f)) launch_kick(); }
+    if(T==PT_PUNT){ if(S.t>=0.35f){ S.carrier=k; S.b.st=B_HELD; } if(S.t>=kick_gate(1.9f)) launch_kick(); }
     else if(T==PT_FG||T==PT_XP){ int h=S.qb; if(S.t>=0.3f){ S.carrier=h; S.b.st=B_HELD; } if(S.t>=kick_gate(1.15f)-0.25f&&S.carrier>=0) player_set_clip(&g_P[k],A_KICK); if(S.t>=kick_gate(1.15f)){ S.b.x=g_P[h].x; S.b.z=g_P[h].z; launch_kick(); } }
     else { /* kickoff / onside: kicker runs up */
       float bx=S.b.x-d*0.0f; if(S.t>=0.3f&&S.t<kick_gate(1.3f)) steer(k,bx,g_P[k].z,0.55f,dt); else brake(k,dt);
